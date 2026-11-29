@@ -54,3 +54,15 @@ stories attributed to their home section. Flagged, not fixed here.
   via ?fixture=1); harmless. Delete before deploy if you prefer a clean site/.
 - Textures are small base64 PNG tiles; pencil SVG filters only on tiny one-off
   elements (never page-wide — that hangs the renderer).
+
+## Cactus intro and extras (Nov 2026)
+Paper stop-motion intro in `site/intro/`: a cactus skater rides in, ollies onto the
+masthead logo and pops into it (~2.2 s, every load). Extras: the corner sun is a
+full slowly-turning sun, clicking the logo replays the intro, a skater back-to-top
+button, and three paper sparrows that fly in at the paper burst; one lands on the
+left of the menu bar (tap or move near it and it flies off, returns later).
+- Remove: delete the 4 lines marked `cactus intro` / `cactus extras` in `site/index.html`.
+- Tune: `SETTINGS` at the top of `intro/intro.js`, `EXTRAS` at the top of `intro/extras.js`.
+- Respects the device "reduce motion" setting (nothing plays). Positions are measured
+  live from the logo and menu bar, so layout changes in style.css are followed.
+- A 4 s CSS fallback reveals the logo and sun even if the scripts fail.

@@ -1,0 +1,22 @@
+/* Daily Cactus intro: a paper cactus skates through the masthead and becomes the logo.
+   While html.dc-intro is set, the real logo and sun wait hidden; a 4s safety reveal
+   brings them back even if intro.js never runs. */
+@keyframes dcReveal{to{visibility:visible}}
+html.dc-intro .masthead-cactus,
+html.dc-intro .corner-sun{visibility:hidden;animation:dcReveal 0s 4s forwards}
+
+.dc-skater{position:absolute;left:0;top:0;z-index:50;pointer-events:none;
+  transform-origin:0 0;will-change:transform;user-select:none}
+.dc-bit{position:absolute;z-index:49;pointer-events:none;border-radius:1px;
+  box-shadow:0 1px 1px rgba(38,34,27,.18)}
+
+/* ---------- extras (extras.js) ---------- */
+.dc-bird{position:absolute;left:0;top:0;z-index:48;pointer-events:none;transform-origin:0 0;user-select:none}
+.dc-perch{position:absolute;left:0;top:0;z-index:6;pointer-events:auto;cursor:pointer;user-select:none}
+.dc-top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:60;border:0;background:none;padding:0;cursor:pointer;width:64px;height:72px;
+  opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .2s steps(3,end),transform .25s steps(4,end)}
+.dc-top.on{opacity:1;transform:none;pointer-events:auto}
+.dc-top img{width:100%;height:100%;object-fit:contain;display:block}
+.dc-top:focus-visible{outline:2px solid #1F4A2C;outline-offset:3px;border-radius:6px}
+@media(max-width:699px){.dc-top{width:52px;height:58px}}

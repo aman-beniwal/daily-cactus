@@ -8,6 +8,8 @@
 <!-- ?v= is a cache-buster: without it a returning visitor's browser
      serves the OLD app.js/style.css after a deploy. Bump on renderer changes. -->
 <link rel="stylesheet" href="style.css?v=20261123b">
+<script>document.documentElement.classList.add("dc-intro")</script><!-- cactus intro -->
+<link rel="stylesheet" href="intro/intro.css"><!-- cactus intro -->
 </head>
 <body>
 
@@ -97,6 +99,8 @@
   <footer class="colo" id="colophon"></footer>
 </div>
 
+<script src="intro/intro.js"></script><!-- cactus intro -->
+<script src="intro/extras.js"></script><!-- cactus extras -->
 <script src="app.js?v=20261123b"></script>
 </body>
 </html>
