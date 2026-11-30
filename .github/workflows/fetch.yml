@@ -39,7 +39,7 @@ jobs:
         # trafilatura/readability-lxml/certifi: B1 full-text enrichment step
         # (invoked from build_digest.py). requests/lxml come in as transitive
         # deps of trafilatura.
-        run: pip install feedparser pyyaml trafilatura readability-lxml certifi
+        run: pip install --prefer-binary feedparser pyyaml trafilatura readability-lxml certifi
 
       - name: Fetch feeds
         id: fetch

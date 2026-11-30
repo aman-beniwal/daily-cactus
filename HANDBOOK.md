@@ -279,3 +279,7 @@ paper never leads with them); GitHub's scheduler can start jobs up to ~2 h late.
   New / Back again (quiet 5+ days, then seen again; the line opens "4th time in 3 weeks (last seen …)")
   / Growing / Ongoing, set by `thread_status` in `newsroom.py`. Writer rules rewritten as six numbered
   rules in `prompts/writer.md`. Old papers' building/established/returning map to Growing/Ongoing/"Seen before".
+- **Installs use `pip install --prefer-binary`** (30 Nov 2026) in `tests.yml`, `fetch.yml`, `newsroom.yml`.
+  On 29 Nov, Tests failed because lxml 6.2.1 was on PyPI as source only for a few seconds and the runner
+  tried to build it. Prefer-binary takes the newest version that has a ready-built package instead.
+  If a run ever fails at the install step anyway, just re-run it.
