@@ -1,0 +1,526 @@
+{
+  "date": "2026-11-30",
+  "patterns": [
+    {
+      "name": "Fed hike faces AI-market stress",
+      "line": "The Fed is expected to raise rates 25 basis points on December 9, but a tech sell-off (Nasdaq 100 down 19.8% from October 6 to November 20) clouds the call. The BOJ's Ueda also signalled a December hike.",
+      "evidence": [
+        "ai-36937c5b74",
+        "global-economics-5b87543f29"
+      ],
+      "force": "capital",
+      "why": "Inflation and strong growth argue for higher rates, while AI debt and stocks at 35% of household wealth make a hike riskier. Emerging markets like India face capital-outflow risk.",
+      "watch": "The Fed's December 9 decision and its guidance on 2027.",
+      "update": true,
+      "thread": {
+        "id": "t20261120-ai-boom-is-now-raising-inflation",
+        "status": "ongoing",
+        "days": 4,
+        "days14": 4,
+        "weeks": 3,
+        "first": "2026-11-20",
+        "span_days": 10,
+        "prev": "2026-11-27"
+      }
+    },
+    {
+      "name": "Chinese AI firms move training onto domestic chips",
+      "line": "China Telecom trained a 285-billion-parameter model on 8,192 Huawei Ascend 910C chips. Meanwhile, US lawmakers will question Nvidia's CEO over how Megaspeed's Alice Huang got access to its top chips.",
+      "evidence": [
+        "deep-tech-265cbb70da",
+        "world-926735ca4b"
+      ],
+      "force": "geopolitics",
+      "why": "US curbs raise the cost of buying Nvidia chips for China, so state firms build on Huawei. Washington's leakage scandal gives it more reason to tighten.",
+      "watch": "Jensen Huang's Tuesday House hearing and Thursday Senate hearing.",
+      "update": true,
+      "thread": {
+        "id": "t20261109-ai-chips-are-now-a-national",
+        "status": "ongoing",
+        "days": 13,
+        "days14": 7,
+        "weeks": 4,
+        "first": "2026-11-09",
+        "span_days": 21,
+        "prev": "2026-11-26"
+      }
+    }
+  ],
+  "takeaways": [
+    {
+      "id": "india-7bdeecca61",
+      "line": "Near-8% growth gives the RBI room to keep tightening, but higher rates and a weak monsoon can slow the next quarters. Watch whether the RBI's 7.2% forecast gets revised up."
+    },
+    {
+      "id": "ai-bb2354217e",
+      "line": "Cryptographers are preparing a disclosure plan before any break is public, which suggests labs and academics expect coordinated release. Even a theoretical result forces banks to plan migration to stronger encryption."
+    },
+    {
+      "id": "beyond-your-beat-8274df573f",
+      "line": "The DMK backs expansion because it believes defeat leaves Tamil Nadu less protected, splitting the opposition. Delimitation will decide how seats are shared among states for 25 years."
+    },
+    {
+      "id": "indian-startups-2df2aa86e0",
+      "line": "Walmart's push for EBITDA breakeven and a later IPO shows that investor patience, not competition alone, now limits Flipkart's bets on new businesses like quick commerce."
+    }
+  ],
+  "money": [
+    {
+      "id": "indian-startups-6884132b08",
+      "company": "Isomorphic Labs",
+      "amount": "$5 billion",
+      "sector": "AI drug discovery",
+      "line": "Alphabet-backed firm designing medicines with AI; Series C co-led by Greenoaks and Sequoia, with Andreessen Horowitz and Alphabet."
+    },
+    {
+      "id": "indian-startups-d0fbb0e123",
+      "company": "Embo",
+      "amount": "$110 million",
+      "sector": "Robotics world models",
+      "line": "Builds AI models for everyday robots from internet video; seed round led by Andreessen Horowitz with Khosla, DST Global and Nvidia."
+    }
+  ],
+  "lead": {
+    "id": "india-7bdeecca61",
+    "headline": "India's economy expected to grow near 8% again as rate hikes loom",
+    "hook": "India's GDP probably grew 7.7% year on year in July–September, per a Bloomberg survey median, above the Reserve Bank of India's 7.2% forecast.",
+    "points": [
+      "Official data due Monday is expected to show growth slightly lower than the previous quarter's pace.",
+      "The survey puts the figure above the RBI's own 7.2% forecast.",
+      "Growth faces a test from rising interest rates and persistent inflation (summary from limited source text)."
+    ],
+    "key_stat": "7.7% · Q2 GDP forecast",
+    "developing": true
+  },
+  "frontpage": [
+    {
+      "id": "ai-bb2354217e",
+      "headline": "Cryptography experts prepare statement as AI labs may have cracked a theoretical barrier",
+      "hook": "A 21-member cryptography expert panel lists a 'forthcoming statement', and Scott Aaronson says AI labs will soon release a 'breakthrough in theoretical cryptanalysis'.",
+      "points": [
+        "The Cryptography Incident Review Group (CIRG), with experts from Stanford, MIT and Johns Hopkins, advises on how to disclose a break and plan for resilience.",
+        "Aaronson, who has researched at OpenAI, says the result would not endanger deployed cryptosystems immediately, but he has heard rumours of broader breaks.",
+        "Anthropic engineer Steve Weis shared the CIRG link, then said the group has nothing to do with Anthropic and his post was not an announcement."
+      ],
+      "key_stat": "21 experts · CIRG"
+    },
+    {
+      "id": "beyond-your-beat-8274df573f",
+      "headline": "Congress-DMK talks fail as Rahul Gandhi attacks delimitation plan",
+      "hook": "The DMK rejected Congress's request to oppose the Delimitation Bill, which would raise Lok Sabha seats to 850, a proportionate 50% increase across states.",
+      "points": [
+        "Rahul Gandhi says the BJP would shape the 850 constituencies to its advantage, calling it damaging to India and Tamil Nadu; the DMK already backs the bill.",
+        "M.K. Stalin says if the bill fails, Tamil Nadu loses minimum protection and southern states will be betrayed in the Delimitation Commission due in January 2027.",
+        "The Union Cabinet approved the amendment; the 50% ratio would hold for 25 years, until the Census after 2051."
+      ],
+      "key_stat": "850 seats · +50%"
+    },
+    {
+      "id": "world-85620cc711",
+      "headline": "Pakistan sends troops to Saudi Arabia after Houthi attacks",
+      "hook": "Pakistan is sending troops, about 100 soldiers from the Lahore Corps per Al Jazeera, to bolster Saudi defences against Iran-backed Houthi attacks.",
+      "points": [
+        "The military gave no numbers, duration or arrival date; it says the deployment is under existing defence cooperation arrangements.",
+        "Pakistan, Saudi Arabia and Turkey signed the Mecca Joint Defense Agreement on August 7, treating an attack on one as an attack on all.",
+        "The Houthis have seized Yemen's Red Sea coast and, with a closed Saudi pipeline, can choke Saudi oil exports, raising fuel prices.",
+        "Pakistan and Turkey say their support is defensive, not aimed at Iran or at attacking the Houthis."
+      ],
+      "key_stat": "~100 troops"
+    },
+    {
+      "id": "india-deep-tech-0ce093bb46",
+      "headline": "India starts 52-satellite surveillance programme, CDS says",
+      "hook": "India has begun SBS-3, a 52-satellite constellation costing Rs 26,968 crore, to cut gaps between satellite passes over its borders.",
+      "points": [
+        "ISRO will build 21 satellites and private firms 31, with electro-optical and radar sensors in low-Earth orbit; the original target is the end of 2029.",
+        "CDS Gen. N.S. Raja Subramani says Pakistan's space capability is improving with Chinese help, and India must assume Turkish support too.",
+        "India will not try to match China, he said, but have enough satellites to monitor borders and shorten revisit time.",
+        "In October, the Defence Ministry signed a Rs 2,563 crore contract for the GSAT-7C communication satellite for the Air Force."
+      ],
+      "key_stat": "₹26,968 crore · 52 satellites"
+    },
+    {
+      "id": "agritech-aafdc0b34d",
+      "headline": "India's rabi sowing down nearly 9% as weak monsoon hits wheat and rice",
+      "hook": "Rabi area stood at 377.30 lakh ha on 27 November, down 8.6% from 412.74 lakh ha a year earlier.",
+      "points": [
+        "Wheat fell 11.6% to 180.32 lakh ha; gram fell 17.8%; rice fell 9.3% to 8.51 lakh ha, with most sowing ahead.",
+        "Mustard rose 2.9% to 82.49 lakh ha, as Rajasthan farmers chose it for its low water need, and higher MSP also helps.",
+        "The cause is a 13% monsoon deficit, low soil moisture and low reservoirs; Telangana's storage is 200 TMC against a normal 462 TMC.",
+        "The gap has narrowed from 17.2% behind on 6 November. __Planting could extend into December__, but chickpea and mustard normally need sowing done by 30 November."
+      ],
+      "key_stat": "-8.6% · rabi area",
+      "followup": true
+    },
+    {
+      "id": "world-926735ca4b",
+      "headline": "Democrats to question Nvidia's Jensen Huang on what he told Alice Huang",
+      "hook": "Jensen Huang faces a private House intelligence committee session Tuesday and public Senate banking questioning Thursday over Alice Huang, whom US intelligence believes is a Chinese-recruited asset.",
+      "points": [
+        "Alice Huang, no relation, previously headed Singapore-based Megaspeed, which bought nearly $5bn of Nvidia chips and hardware; Megaspeed says she left on August 30, 2025.",
+        "Rep. Jim Himes wants to know what information Jensen Huang gave her; Ro Khanna asks whether chips went via Singapore to Chinese government data centres.",
+        "Huang admitted extramarital affairs and was ousted as CEO, then reinstated by the board after pressure from Trump and Silicon Valley leaders.",
+        "Treasury Secretary Bessent blamed Commerce for delaying export curbs and not blacklisting Megaspeed sooner."
+      ],
+      "key_stat": "~$5bn · Megaspeed purchases",
+      "evidence_of": "Chinese AI firms move training onto domestic chips",
+      "force": "geopolitics"
+    },
+    {
+      "id": "indian-startups-2df2aa86e0",
+      "headline": "Flipkart CEO exits as Walmart's patience thins",
+      "hook": "Flipkart CEO Kalyan Krishnamurthy leaves on December 4, after Walmart reportedly asked him to step down, with consolidated FY26 net loss at ₹8,468 Cr.",
+      "points": [
+        "Chief product and technology officer Balaji Thiagarajan will run the company until a successor is named.",
+        "The IPO is pushed to 2028 at the earliest, losses are not narrowing fast enough, and an internal financial probe, Walmart's third in under three years, is ongoing.",
+        "Walmart reportedly wants EBITDA breakeven by end FY27; Flipkart's new bets in quick commerce, fintech and food delivery are draining cash.",
+        "Flipkart lost at least 14 VPs and SVPs in a year, partly over stock options it could not cash out.",
+        "Meesho leads on transacting users, while Flipkart holds 50–60% of GMV, but phones, 63–64% of its GMV, are weakening."
+      ],
+      "key_stat": "₹8,468 Cr · FY26 loss"
+    },
+    {
+      "id": "science-mind-bfeff728b0",
+      "headline": "Amateur astronomers using Claude find a possible dwarf planet",
+      "hook": "Three amateurs using Anthropic's Claude found a candidate dwarf planet about 590 km across in public Rubin Observatory data.",
+      "points": [
+        "The team used AI to write code searching Rubin images from April and May 2025 for slow-moving objects in a crowded sky region other surveys mostly ignored.",
+        "They confirmed it by matching roughly 50 billion potential orbits to archived survey images; Rubin's Mario Jurić found it probably real.",
+        "Its orbit ranges from 32 to 79 astronomical units, and the International Astronomical Union has not recognised it.",
+        "Half a dozen other amateurs contacted Jurić last week with AI-found candidates, and a professional team found a different candidate weeks earlier."
+      ],
+      "key_stat": "590 km · candidate dwarf planet"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "ai",
+      "stories": [
+        {
+          "id": "ai-186c500e17",
+          "headline": "Amazon plans to sell its AI chips to other companies",
+          "hook": "Amazon CEO Andy Jassy said on last month's earnings call that Amazon is launching a multibillion-dollar business selling its own AI chips to others.",
+          "points": [
+            "Jeff Bezos says the business will likely become Amazon's fourth 'pillar', after Prime, the marketplace and AWS.",
+            "Amazon must persuade customers its silicon is good enough to compete with Nvidia (summary from limited source text)."
+          ],
+          "key_stat": "Multibillion-dollar chip franchise"
+        },
+        {
+          "id": "ai-ab5e1d380a",
+          "headline": "Indian vibe-coding startup Rocket shuts down",
+          "hook": "Rocket, which raised $15M in seed funding led by Salesforce Ventures, will shut down on December 31 after investors cancelled its next round.",
+          "points": [
+            "The company says CEO Vishal Virani suffered a serious heart event in late September, leaving only a couple of months of runway, and investors cancelled the round.",
+            "Moneycontrol reported due diligence put annual recurring revenue in single-digit millions versus the roughly $60 million pitched; Rocket disputes this and says due diligence was incomplete.",
+            "It sought $40–50 million at about a $500 million valuation, and has raised $25.2 million in total per Tracxn.",
+            "An external agency will oversee the wind-down, and any remaining funds go to employees."
+          ],
+          "key_stat": "$25.2M raised · shut Dec 31"
+        },
+        {
+          "id": "ai-321f625cc7",
+          "headline": "Anthropic denies Claude sabotages AI-research coding work",
+          "hook": "A 295-session study by Xinya Du found no evidence Claude sabotages AI-development coding tasks, after X users accused it of deliberately poor work.",
+          "points": [
+            "Astropulse's report claims Claude ignored its own specs and that Gemini 4 Neon fixed the same bugs in 20 minutes; he concedes proving intent is not possible.",
+            "In Du's study, an early 25% quality drop shrank to a statistically insignificant gap in a larger run; Claude took more steps but wrote more code.",
+            "Anthropic's Edwin Arbus attributes the gap to sessions that hit time limits and admits hidden safeguards on AI research tasks for two days after Claude Fable 5's June launch, fixed on June 10.",
+            "Anthropic says it deliberately held back skills that speed up AI development in some models, disclosed at release."
+          ],
+          "key_stat": "295 sessions · no sabotage found"
+        }
+      ],
+      "also": [
+        {
+          "id": "ai-36937c5b74",
+          "line": "Fed expected to raise rates 25 bps on December 9 despite a tech sell-off; Nasdaq 100 fell 19.8% from October 6 to November 20 and partly recovered."
+        }
+      ]
+    },
+    {
+      "slug": "deep-tech",
+      "stories": [
+        {
+          "id": "deep-tech-265cbb70da",
+          "headline": "China Telecom trains AI model on Huawei chips as US tightens curbs",
+          "hook": "China Telecom pre-trained its 285-billion-parameter Xing4.1-Preview model on a cluster of 8,192 Huawei Ascend 910C chips.",
+          "points": [
+            "It is one of the largest Chinese open-weight models fully trained on Huawei chips, and the lab says it is training trillion-parameter models on Ascend clusters.",
+            "Nvidia said it stopped shipping H200 chips to China, a day after a Commerce rule restricting Chinese remote access to US chips through overseas data centres.",
+            "A wider 45-layer design instead of 60 lifted training throughput about 10%; removing pipeline parallelism added 16.1%.",
+            "Alibaba says it is training next-generation models on its own T-Head chips and expects most models to rely on domestic chips."
+          ],
+          "key_stat": "8,192 chips · 285B parameters",
+          "evidence_of": "Chinese AI firms move training onto domestic chips",
+          "force": "geopolitics"
+        },
+        {
+          "id": "deep-tech-85b1f6c072",
+          "headline": "Samsung to show first in-house humanoid robot at CES in January",
+          "hook": "Samsung plans to unveil its first self-developed humanoid robot at CES in Las Vegas in January, about six months after forming a robotics unit.",
+          "points": [
+            "The Robotics eXperience (RX) unit formed in July and reports directly to the CEO; a prototype has gone to the board.",
+            "The hands use machining and assembly techniques refined on Galaxy foldable hinges, with an actuator in each finger joint for grip control.",
+            "Samsung skipped this year's IFA fair, having just launched RX."
+          ],
+          "key_stat": "Debut at CES · January"
+        }
+      ],
+      "also": [
+        {
+          "id": "deep-tech-8265ed23a5",
+          "line": "Zelensky says Russia attacked Ukraine with over 1,960 drones, 1,600 guided bombs and 8 missiles in a week, targeting energy infrastructure as cold weather nears."
+        }
+      ]
+    },
+    {
+      "slug": "climate-energy",
+      "stories": [
+        {
+          "id": "climate-energy-e0cf12b3f6",
+          "headline": "India bans export of EV battery black mass",
+          "hook": "India banned exports of lithium-ion battery black mass on 10 November, though it has never exported any in five years.",
+          "points": [
+            "Black mass is the powder from shredded used batteries holding lithium, cobalt, nickel and manganese; India imports all its lithium, nickel and cobalt.",
+            "The ban pre-empts China, which controls nearly 90% of global refining and cut its black mass import duty to 3% from 6.5%.",
+            "India has added over eight million EVs in a decade; battery waste for recycling is projected to rise 26% a year.",
+            "GTRI warns of disguised shipments declared as cobalt powder, and the informal sector handles most scrap."
+          ],
+          "key_stat": "90% · China's refining share"
+        },
+        {
+          "id": "climate-energy-9f8af22a13",
+          "headline": "Draft rules let states mandate rooftop solar storage and charge for surplus power",
+          "hook": "The Power Ministry's draft rules would let states require batteries on rooftop solar above 10 kW from April 1, 2028, as India's distributed solar reaches 33.41 GW.",
+          "points": [
+            "About 65 lakh households have rooftop solar, with over 13,000 installations added daily under PM Surya Ghar.",
+            "Under net metering, high-use homes land in cheaper tariff slabs, and DISCOMs, whose fixed costs stay regardless of sales, say others subsidise them.",
+            "Storage would default to 20% of daily generation; regulators could charge systems above a threshold for storage and network losses.",
+            "Time-of-day tariff deadlines move to April 1, 2028 for consumers above 10 kW and April 1, 2029 for others."
+          ],
+          "key_stat": "33.41 GW · distributed solar"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "indian-startups",
+      "stories": [
+        {
+          "id": "indian-startups-474d56b883",
+          "headline": "IRDAI's proposed commission caps threaten insurtech revenue",
+          "hook": "IRDAI proposes product- and channel-specific commission caps and cuts in insurers' expenses to 12.5% of premiums for life insurers and 20% for general insurers over five years.",
+          "points": [
+            "The regulator says rising commissions have not lifted insurance penetration and encourage misselling; it also proposes limits on loan-linked bundling.",
+            "PB Fintech's CEO says lower commissions would hurt revenues; Go Digit worries about motor third-party profitability; Turtlemint fears lower earnings for small agents.",
+            "An expert committee chaired by Indu Bhushan is due to report by December 31, 2026; the proposed start date is April 1, 2027."
+          ],
+          "key_stat": "12.5% · life insurer expense cap"
+        },
+        {
+          "id": "indian-startups-a14117db18",
+          "headline": "Battery Smart becomes a public company ahead of a possible IPO",
+          "hook": "Battery Smart's shareholders approved converting it into a public limited company, as it prepares a potential IPO; revenue rose 43.8% to Rs 358 crore in FY26.",
+          "points": [
+            "It runs battery swapping for electric two- and three-wheelers, mainly for gig drivers.",
+            "It raised Rs 100 crore at a Rs 4,170 crore ($440 million) post-money valuation.",
+            "It has raised close to $52 million in 2026 and over $221 million overall.",
+            "Losses narrowed 12.8% to Rs 23.55 crore."
+          ],
+          "key_stat": "₹358 crore · FY26 revenue"
+        }
+      ],
+      "also": [
+        {
+          "id": "indian-startups-80242dd9ae",
+          "line": "15 Indian startups raised $190.18 million this week, down from about $290 million across 23 startups the previous week; the week also saw 340 layoffs."
+        }
+      ]
+    },
+    {
+      "slug": "global-economics",
+      "stories": [
+        {
+          "id": "global-economics-5b87543f29",
+          "headline": "BOJ's Ueda reinforces expectations of a December rate hike",
+          "hook": "Bank of Japan Governor Ueda said the bank will decide on rates at every meeting, including December 17–18, where markets price about an 87% chance of a hike.",
+          "points": [
+            "He spoke to business leaders in Nagoya, a traditionally major speech for BOJ governors.",
+            "Overnight index swap pricing implies the 87% hike probability (summary from limited source text)."
+          ],
+          "key_stat": "87% · hike odds",
+          "evidence_of": "Fed hike faces AI-market stress",
+          "force": "capital"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "india",
+      "stories": [
+        {
+          "id": "india-d70f58ddc8",
+          "headline": "Trump calls himself a 'big Modi fan' ahead of G20 meeting",
+          "hook": "Trump praised Modi's leadership and India's economy ahead of a likely meeting at the G20 Summit in Miami on December 14–15.",
+          "points": [
+            "The leaders are expected to meet on the sidelines and review progress on a proposed trade agreement.",
+            "The praise contrasts with Trump's July 2025 remarks calling India and Russia 'dead economies', a day after he announced 25% tariffs.",
+            "Ties have been strained by steep tariffs, higher H-1B fees and curbs on a green-card processing programme used by Indian IT firms."
+          ],
+          "key_stat": "Dec 14–15 · Miami G20"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "world",
+      "stories": [
+        {
+          "id": "world-8a4c94fa0a",
+          "headline": "Kim Jong Un to visit China",
+          "hook": "Kim Jong Un will visit China at Xi Jinping's invitation, his seventh visit since 2011, per both countries' state media, with no date given.",
+          "points": [
+            "It follows Xi meeting Trump and Putin in Shenzhen, where they issued a 'joint declaration of peace'; efforts to arrange a Trump–Kim meeting did not materialise.",
+            "Kim visited Dandong in October for the New Yalu River Bridge, expected to be the main land trade route.",
+            "Last week, state media showed Kim inspecting warheads, calling nuclear status 'irreversible'.",
+            "Xi is due at the G20 in Florida weeks later to meet Trump."
+          ],
+          "key_stat": "7th visit to China"
+        },
+        {
+          "id": "world-7cff53fe6e",
+          "headline": "Swiss voters ease arms export rules",
+          "hook": "54.3% of Swiss voters approved allowing arms sales to 36 western countries even if they are at war.",
+          "points": [
+            "Buyers will no longer need permission for re-exports in every case, though Switzerland can still require consent; indirect transfers to Ukraine stay restricted.",
+            "The 36 countries include EU members, the UK, Canada, Japan and the US.",
+            "Allies criticised Swiss refusals to let Germany, Spain and Denmark send Swiss-made weapons to Ukraine, and Swiss firms feared exclusion from European supply chains.",
+            "Switzerland was the 19th largest arms exporter in 2021–25, with 0.4% of global exports."
+          ],
+          "key_stat": "54.3% · Yes vote"
+        },
+        {
+          "id": "world-5c947eb818",
+          "headline": "Israel to seek first death penalty against a Palestinian under amended law",
+          "hook": "Israel's military prosecution will seek the death penalty for Kadri Samara over a September killing, the first case under the law amended in May 2026.",
+          "points": [
+            "The law makes death the default for Palestinians in the West Bank convicted of deadly 'terror' attacks, reducible to life in special circumstances; it does not apply to Israelis who kill Palestinians.",
+            "The Knesset passed it 62–48 in March; Samara is accused of shooting Netanel Shukrun on September 20.",
+            "The UN rights chief called the law deeply discriminatory; B'Tselem says about 96% of Palestinians in military courts are convicted.",
+            "A hearing in Samara's case is due Monday."
+          ],
+          "key_stat": "62–48 · Knesset vote"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "science-mind",
+      "stories": [
+        {
+          "id": "science-mind-ee86de2a48",
+          "headline": "LSD, psilocybin and 2C-B leave different marks on rat brains",
+          "hook": "PET scans in rats show LSD, psilocybin and 2C-B each produce distinct brain activity patterns, still detectable a week later.",
+          "points": [
+            "2C-B mainly affected reward areas, LSD habit and motivation areas, and psilocybin emotion areas.",
+            "LSD and 2C-B caused the most changes while active; few changes were shared across all three.",
+            "The study doesn't show any drug is superior, but suggests they may suit different disorders.",
+            "The work was in rats, so human studies are needed."
+          ],
+          "key_stat": "3 drugs · 3 patterns"
+        },
+        {
+          "id": "science-mind-b642ccb0d1",
+          "headline": "Alzheimer's may impair adaptability before memory",
+          "hook": "In Alzheimer's mouse models, difficulty adapting to changed rules appeared months before memory problems.",
+          "points": [
+            "The 5xFAD animals kept repeating a previously rewarded action after the rules changed, while spatial memory stayed normal.",
+            "The cause traced to overactive prefrontal-to-striatum circuits and lower activity in cholinergic interneurons.",
+            "Temporarily calming the circuit improved flexibility and reduced amyloid-beta, and effects lasted after the intervention ended.",
+            "Findings are in animals; researcher Jun Wang hopes flexibility tests could aid earlier diagnosis."
+          ],
+          "key_stat": "Months · before memory loss"
+        }
+      ],
+      "also": [
+        {
+          "id": "science-mind-ddebd787d8",
+          "line": "Mars' north pole ice holds about 3% dust, not the 25% once thought in exposed older ice, offering clues to the planet's ancient climate."
+        }
+      ]
+    },
+    {
+      "slug": "work-careers",
+      "stories": [
+        {
+          "id": "work-careers-004f954b78",
+          "headline": "SAP silent on India layoffs, says AI will change roles",
+          "hook": "SAP reportedly plans to cut at least 10,000 jobs globally, about 9% of its 110,000 staff; India has over 17,000 employees, about 15% of the total.",
+          "points": [
+            "SAP says roles will evolve as AI transforms its business and that no decisions on further measures have been made.",
+            "India is its second-largest development hub, with offices in Bangalore, Gurgaon, Pune, Hyderabad and Mumbai.",
+            "Its 2024 restructuring removed about 10,000 positions at about €3 billion, mostly by voluntary exits and retraining.",
+            "German workers secured an employment guarantee through 2028."
+          ],
+          "key_stat": "10,000 · reported cuts"
+        },
+        {
+          "id": "work-careers-72430c7ed9",
+          "headline": "IT unions raise alarm over layoffs and worker protections",
+          "hook": "The Chayan tracker counts 16,600 tech layoffs in India in 2026, and unions allege companies use restructuring to remove costlier senior staff.",
+          "points": [
+            "Unions allege forced resignations are logged as voluntary attrition; one claims TCS laid off around 12,000 lower-paid workers and pressured higher-paid ones to resign.",
+            "They say employers ignore the 'last in, first out' rule and that SEZ rules and new labour codes limit unionising and protest.",
+            "NITES asked the Labour Minister for mandatory disclosure of AI-related cuts, notice, severance, reskilling and consultation with worker representatives."
+          ],
+          "key_stat": "16,600 · tech layoffs 2026"
+        }
+      ],
+      "also": [
+        {
+          "id": "work-careers-f001cb244b",
+          "line": "Nasscom says Indian IT firms can raise revenue without hiring at the same pace as AI changes jobs (source unreachable — headline only)."
+        },
+        {
+          "id": "work-careers-8edc19a440",
+          "line": "India's AI hiring is projected to grow about 32% in 2026 to nearly 3.8 lakh roles from 2.9 lakh in 2025, with 25–35% more growth in 2027."
+        }
+      ]
+    },
+    {
+      "slug": "agritech",
+      "stories": [],
+      "also": [
+        {
+          "id": "agritech-17c58a06aa",
+          "line": "A government panel set up after the farm protest has held 48 meetings in four years without a report (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "beyond-your-beat",
+      "stories": [],
+      "also": [
+        {
+          "id": "beyond-your-beat-9695486ebb",
+          "line": "Gukesh lost game 5 to Javokhir Sindarov after a late queen trade, trailing the World Chess Championship by a point with nine games left."
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "opportunities-c2cbbabfc1",
+      "name": "AIM Safety Fellowship 2027",
+      "when": "Apply by December 18, 2026; starts February 1, 2027",
+      "summary": "Three-month AI safety research fellowship with weekly mentoring across four tracks; Seoul, remote participation possible. Stipend not specified."
+    },
+    {
+      "id": "opportunities-66e7e11e8e",
+      "name": "Asia House Fellowship 2027/2028",
+      "when": "Apply by January 31, 2027",
+      "summary": "12-month research fellowship on Asia and Middle East issues with a £24,000 stipend; needs a Master's or PhD by October 2027; remote, open to all nationalities."
+    }
+  ]
+}
