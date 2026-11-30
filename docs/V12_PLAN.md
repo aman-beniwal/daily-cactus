@@ -53,3 +53,13 @@ itself without needing outside context.
 1. A separate "Opportunities" product (weekly digest from Unstop/Luma/Opportunity Desk, its own page).
 2. A 2-minute "Today in 5 lines" at the very top for busy mornings.
 3. ~~A monthly self-audit script~~ (built in v12.1: `scripts/monthly_check.py`).
+
+## Recap research pass (30 Nov 2026, before go-live)
+Checked against Economist "The world this week", Finshots Weekly, Axios Sunday, Guardian/NYT/HT news quizzes,
+and retrieval-practice studies (Roediger & Butler 2011; Adesope 2017 meta-analysis; Smith & Karpicke 2014;
+Cognitive Research 2023 news-quiz study; Reuters Institute DNR 2025 on news fatigue). The design held
+(lead first, fixed order, ~5 min, quiz with tap-to-reveal, 3/5 questions). Prompt refined: storylines state
+the net change (not the headline again); numbers prefer a before/after pair; quiz asks for recall
+(figure, name, cause) and the answer carries one clause on why it matters.
+Idea not built (owner to decide): "Last week's watch list": check last Sunday's "Coming up" items against
+what happened (a small scorecard).
