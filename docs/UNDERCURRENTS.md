@@ -61,7 +61,7 @@ Papers from before 23 Nov 2026 carry the old names. The renderer maps them: buil
 
 ## 7. On the page
 Each item shows its number, name, force chip and status chip, then the line, "Why it matters", optional "Connects to", optional "Watch", and the list of today's stories.
-"Other takeaways" was retired on 30 Nov 2026 (v12); older papers still show theirs. On Sundays code adds **"The week's threads"**: the trends active this week, and the ones that went quiet (no model call).
+"Other takeaways" was briefly retired on 30 Nov 2026 (v12) and restored the same day (v12.1): 0-3 a day, only big stories outside Undercurrents, each with a bold context line and a "So what:" line; never on a follow-up, never repeated within 3 papers. On Sundays code adds **"The week's threads"**: the trends active this week, and the ones that went quiet (no model call).
 
 ## 8. Changing this safely
 - Change the words in `prompts/writer.md` and the rules in `newsroom.py` together, then update this file.

@@ -73,6 +73,11 @@ block) and L3 force (`force`); pattern memory comes from the last 14 days of `dr
 60 days of `drafts/` AND `trial/drafts/` (`thread_ledger` in `newsroom.py`). Keep
 `trial/` until at least 20 Jan 2027, or thread history changes.
 **v12 (30 Nov 2026, `docs/V12_PLAN.md`):** breadth first. AI/startups/deep tech capped at a third of
-cards (code), new Rajasthan & Jaipur and Sport sections, no Opportunities section, no "Other takeaways".
+cards (code), new Rajasthan & Jaipur and Sport sections, no Opportunities section.
 Same url = always a repeat; unpublished drafts count for repeats; follow-ups labelled `SEEN`. An
 Undercurrents thread rests 2 days after it is shown. Cards carry `where`; money rows carry `hq`.
+**v12.1 (same day):** "Other takeaways" kept but strict: 0-3, each with a `context` line, none on `SEEN`
+stories, none repeated within 3 papers (`drop_repeat_takeaways`). Sundays get "The Week" (last Sunday:
+"The Month") from one optional extra call (`add_recap`, `prompts/recap.md`); it must never block the
+paper. Monthly scorecard: `scripts/monthly_check.py` via `monthly.yml` on the 1st (no model calls);
+deep review by hand per `docs/MONTHLY_REVIEW.md`. HANDBOOK section 15.

@@ -311,6 +311,7 @@ opportunities not useful. What changed:
   thread ran on 9 of 11 days). Chips, data centres and Nvidia count toward the 2-item AI cap. Writer must
   name countries and actors and gloss jargon.
 - **"Other takeaways" retired** (lines lacked context, repeated across days, least grounded part).
+  *Restored in v12.1 (same day) at the owner's request: 0-3, each with a context line. See section 15.*
 - **Opportunities & Events left the paper** (owner's call). `fetch_opportunities.py` still runs in
   `fetch.yml` (unused) so it can seed a separate product; remove it from the workflow when that is decided.
 - **Cards:** every lead/front card shows its section tag and a place chip (`where`, written by the writer);
@@ -321,3 +322,24 @@ opportunities not useful. What changed:
   "recently liked / disliked" lines in TASTE.md.
 - **Intro skater** keeps one size (1.35x logo) from entry to landing.
 - **Feeds:** Indian Express India (failed on 26 of 30 days on GitHub: bot page) now comes via Google News.
+
+## 15. v12.1: takeaways with context, Sunday recap, monthly self-check (30 Nov 2026)
+Owner's second round of feedback on v12. What changed:
+- **Rounded figures are not updates.** Editor prompt: "8.6% then nearly 9%" is the same fact.
+- **"Other takeaways" are back, stricter:** 0-3 a day (zero is normal), only big stories outside
+  Undercurrents, never on a `SEEN` follow-up. Each has a `context` line (<=25 words: what, where, who)
+  shown in bold, then "So what:". Code caps them (`MAX_TAKEAWAYS = 3`) and `drop_repeat_takeaways()`
+  drops one on a story that already had a takeaway in the last 3 papers.
+- **"The Week" / "The Month" (Sunday recap).** On Sundays one extra small call (`add_recap()`, Sonnet, low
+  effort, `prompts/recap.md`) writes a short recap shown first in the paper: headline, 5 storylines (7 for
+  the month) with place and "so what", numbers to remember, trends (month only), a "Test yourself" quiz
+  (tap to reveal) and what is coming up. The last Sunday of the month is the monthly one (built from the
+  month's lead + front page and the earlier weekly recaps). Optional: if it fails, the paper publishes
+  without it. About 15-18k input tokens per Sunday. First weekly: 6 Dec 2026; first monthly: 27 Dec 2026.
+- **Monthly self-check.** `scripts/monthly_check.py` (plain code, no Claude usage) writes a scorecard to
+  `reports/monthly/<YYYY-MM>.md`. `.github/workflows/monthly.yml` runs it on the 1st at 09:00 IST, commits
+  the report and opens an issue (GitHub emails the owner). The deep review is done by hand when the owner
+  has spare usage: say "run the monthly review for YYYY-MM" (guide: `docs/MONTHLY_REVIEW.md`).
+- **Back-to-top skater:** carries a visible "back to top" label; the ride climbs, rolls off the right edge,
+  then comes back after the next scroll (checked on desktop and phone width).
+- **Tests:** `tests/test_v12.py` (recap, takeaway repeats, monthly check).

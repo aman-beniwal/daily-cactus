@@ -33,7 +33,15 @@ itself without needing outside context.
       "recently liked/disliked" lines.
 - [x] Intro skater: one size.
 - [x] Tests (63 pass), dry run of fetch + ranking with the new sources, page checked on new and old papers.
+- [x] v12.1: rounded figures are not updates (editor prompt).
+- [x] v12.1: "Other takeaways" restored, 0-3 with a `context` line; none on SEEN stories; no repeat within 3 papers.
+- [x] v12.1: Sunday recap "The Week" / last Sunday "The Month" (`add_recap`, optional call). Layout checked
+      with sample data; real model output not yet seen (first run Sun 6 Dec 2026).
+- [x] v12.1: monthly scorecard script + `monthly.yml` (1st of month, opens an issue) + `docs/MONTHLY_REVIEW.md`.
+- [x] v12.1: back-to-top skater label + roll-off exit (checked in browser, desktop and 375px).
+- [x] v12.1 tests: `tests/test_v12.py` (68 pass in total).
 - [ ] After merge: watch 3 papers (breadth mix, Rajasthan quality, Sport quality, thread rests, no repeats).
+- [ ] Check the first weekly recap (6 Dec): storylines not merging unrelated cards, quiz answers correct.
 
 ## Watch list (first week)
 - Rajasthan query noise (legal-news sites, retail openings). Tighten the query if >1 weak pick a day.
@@ -44,4 +52,4 @@ itself without needing outside context.
 ## Ideas not built (owner to decide)
 1. A separate "Opportunities" product (weekly digest from Unstop/Luma/Opportunity Desk, its own page).
 2. A 2-minute "Today in 5 lines" at the very top for busy mornings.
-3. A monthly self-audit script: section mix, repeats, thread rotation, printed as a scorecard.
+3. ~~A monthly self-audit script~~ (built in v12.1: `scripts/monthly_check.py`).
