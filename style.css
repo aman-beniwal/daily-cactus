@@ -223,6 +223,9 @@ nav#nav .sep{color:rgba(244,238,221,.5)}   /* separators visible on green */
 .tab{display:inline-block;font-family:var(--stamp);font-size:11px;letter-spacing:2px;
   text-transform:uppercase;color:#000;padding:4px 14px 3px;border-radius:3px;
   background:var(--tabc,var(--clay))}
+/* v12: where the story happens (plain outline chip, next to the section tag) */
+.where{display:inline-block;font-family:var(--stamp);font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--ink);border:1.2px solid var(--faded);padding:2px 9px;border-radius:3px}
 .badge-dev{display:inline-block;font-family:var(--stamp);font-size:11px;letter-spacing:1.5px;
   text-transform:uppercase;color:var(--ink);background:var(--stone);padding:3px 10px 2px;
   border-radius:3px}
@@ -451,6 +454,7 @@ html{scroll-behavior:smooth}
 .money-card td{border-bottom:1px solid var(--rule);padding:6px 8px 6px 0;vertical-align:top}
 .money-card .m-amt{white-space:nowrap;font-weight:600}
 .money-card .m-co{white-space:nowrap}
+.money-card .m-hq{display:block;font-size:12px;color:var(--faded);white-space:normal}
 @media (max-width:640px){.money-card .m-line{min-width:180px}}
 
 /* ---------- v10.1 (20 Nov 2026): numbered "What's changing", thread line, icon bar ---------- */
@@ -483,6 +487,8 @@ html{scroll-behavior:smooth}
 .patterns-card .takeaways{margin-top:14px;padding-top:12px;border-top:2px solid var(--ink)}
 .patterns-card .takeaways ul{margin:6px 0 0;padding-left:18px;font-size:15px}
 .patterns-card .takeaways li{margin-bottom:6px}
+.patterns-card .takeaways .tk-ctx{font-weight:600}
+.patterns-card .takeaways .tk-so{font-style:italic}
 .patterns-card .takeaways a.sk{font-size:13px;white-space:nowrap}
 .story p.thread{margin:6px 0 10px;font-size:13.5px;line-height:1.4}
 .story p.thread a{color:var(--faded);text-decoration:none}
@@ -569,3 +575,23 @@ html{scroll-behavior:smooth}
   .corner-sun{width:clamp(72px,9vw,100px)}
   .masthead{padding-top:14px}
 }
+
+/* ---------- v12.1 (30 Nov 2026): Sunday recap ("The Week" / "The Month") ---------- */
+.recap-card{padding:20px 24px}
+.recap-card .bp-sub{margin:-2px 0 10px;font-size:14px;font-style:italic;color:var(--faded)}
+.recap-card .rc-head{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 14px}
+.recap-card h4{margin:18px 0 8px}
+.recap-card .rc-list{margin:0;padding-left:22px}
+.recap-card .rc-list li{margin-bottom:12px}
+.recap-card .rc-list p{margin:3px 0;font-size:15px}
+.recap-card .rc-t{font-weight:600;font-size:16px}
+.recap-card .rc-so{font-style:italic;color:var(--faded)}
+.recap-card .rc-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.recap-card .rc-num{border:1.2px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:14px}
+.recap-card .rc-num b{display:block;font-size:18px;margin-bottom:2px}
+.recap-card .rc-trends,.recap-card .rc-ahead{margin:0;padding-left:18px;font-size:15px}
+.recap-card .rc-trends li,.recap-card .rc-ahead li{margin-bottom:6px}
+.recap-card .rc-hint{margin:0 0 6px;font-size:13px;color:var(--faded)}
+.recap-card .rc-q{border-bottom:1px solid var(--rule);padding:6px 0;font-size:15px}
+.recap-card .rc-q summary{cursor:pointer}
+.recap-card .rc-q p{margin:6px 0 2px 18px;font-weight:600}

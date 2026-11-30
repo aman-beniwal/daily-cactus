@@ -11,8 +11,8 @@
    ================================================================ */
 const SETTINGS = {
   enabled: true,
-  skaterSize: 1.7,     // skater height while riding, x logo height
-  landingSize: 1.15,   // skater height when it lands, x logo height (then it pops into the logo)
+  skaterSize: 1.35,    // skater height, x logo height. ONE size for the whole ride (30 Nov 2026:
+                       // it used to ride in at 1.7 and shrink to 1.15 mid-air, which looked wrong)
   speed: 1,            // 1 = normal, 2 = twice as fast, 0.5 = half speed
   fps: 12,             // stop-motion steps per second
   swingSun: true,      // sun swings into its corner
@@ -53,9 +53,9 @@ const SETTINGS = {
     const L = logo.getBoundingClientRect(), Wr = word.getBoundingClientRect();
     logo.style.animation = "none"; logo.style.visibility = "hidden";   // hold the logo until the pop
 
-    // Sizes: big while riding, shrinks in the air to the logo's size, then becomes the logo.
+    // One size from entry to landing; only the final paper puff shrinks it into the logo.
     const Hbig = L.height * SETTINGS.skaterSize;
-    const Hland = L.height * SETTINGS.landingSize;
+    const Hland = Hbig;
     // Enter from the screen edge on the logo's outer side, so the skater never crosses the title.
     const logoRight = (L.left + L.width / 2) >= (Wr.left + Wr.width / 2);
     const dir = logoRight ? -1 : 1;                      // -1 = moving left (sprite mirrored)

@@ -36,6 +36,8 @@ const SECTION_COLOR = {
   "beyond-your-beat": "violet",
   "opportunities": "sea",
   "work-careers": "sea",
+  "rajasthan": "marigold",
+  "sport": "leaf",
 };
 const COLOR_FALLBACK_ORDER = ["clay", "slate", "leaf", "rose", "olive", "marigold",
   "teal", "steel", "saffron", "horizon", "violet", "sea"];
@@ -111,7 +113,9 @@ function writeVote(v) {
 window.daily.thumb = function (btn) {
   if (btn.dataset.sent === "1") return;
   const vote = { id: btn.dataset.storyId, vote: btn.dataset.vote,
-                 date: btn.dataset.date, at: new Date().toISOString() };
+                 date: btn.dataset.date, at: new Date().toISOString().slice(0, 16) };
+  // v12: keep a short headline so the weekly fold can learn topics, not just sections
+  if (btn.dataset.h) vote.h = btn.dataset.h;
   btn.dataset.sent = "1";
   btn.classList.add("sent");
   // Mark the sibling too — a card gets one verdict, not both.
@@ -132,20 +136,26 @@ window.daily.thumb = function (btn) {
 };
 
 // One prefilled issue carrying the whole batch, instead of one issue per vote.
+// v12 (30 Nov 2026): the button failed for the owner with ~20 votes. Now: no
+// `labels=` (the label never existed; taste.yml matches the title), the batch is
+// ALWAYS copied to the clipboard as a backup, and a batch too long for a link
+// opens an issue that asks for a paste. The page opens in the same tab on phones
+// (pop-up blockers), a new tab elsewhere.
 window.daily.exportVotes = function () {
   const votes = readVotes();
   if (!votes.length) return;
-  const body = encodeURIComponent(
-    "```json\n" + JSON.stringify(votes, null, 0) + "\n```");
+  const json = "```json\n" + JSON.stringify(votes) + "\n```";
   const title = encodeURIComponent(`feedback batch — ${votes.length} votes`);
-  const url = `https://github.com/aman-beniwal/daily-cactus/issues/new` +
-    `?labels=feedback&title=${title}&body=${body}`;
-  if (url.length > 7000 && navigator.clipboard) {
-    navigator.clipboard.writeText(JSON.stringify(votes)).catch(() => {});
-    alert(`${votes.length} votes copied to the clipboard — too many for a URL.`);
-    return;
-  }
-  window.open(url, "_blank", "noopener");
+  const base = `https://github.com/aman-beniwal/daily-cactus/issues/new?title=${title}&body=`;
+  let url = base + encodeURIComponent(json);
+  const tooLong = url.length > 6000;
+  if (tooLong) url = base + encodeURIComponent("Paste the copied votes here (they are on your clipboard), then press Create.\n\n");
+  try { if (navigator.clipboard) navigator.clipboard.writeText(json).catch(() => {}); } catch (e) { /* ignore */ }
+  const phone = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+  if (phone) { window.location.href = url; return; }
+  const w = window.open(url, "_blank");
+  if (!w) window.location.href = url;        // pop-up blocked: go there in this tab
+  else if (tooLong) alert(`${votes.length} votes copied. Paste them into the GitHub page that just opened.`);
 };
 
 window.daily.clearVotes = function () {
@@ -180,7 +190,8 @@ function storyId(date, scope, idx) {
   return `${date}/${scope}/${idx}`;
 }
 function thumbsHTML(id, headline, date) {
-  const a = `data-story-id="${esc(id)}" data-date="${esc(date)}" onclick="daily.thumb(this)"`;
+  const h = stripMarkers(headline || "").slice(0, 70);
+  const a = `data-story-id="${esc(id)}" data-date="${esc(date)}" data-h="${esc(h)}" onclick="daily.thumb(this)"`;
   return `<span class="thumbs">
     <button aria-label="More like this" data-vote="up" ${a}>
       <svg viewBox="0 0 16 16"><use href="#thumb-up"/></svg></button>
@@ -214,10 +225,9 @@ function askPrompt(s) {
   const body = Array.isArray(s.points) && s.points.length
     ? [s.hook || "", ...s.points.map((p) => `- ${p}`)].filter(Boolean).join("\n")
     : String(s.summary || "");
-  return `I'm reading this article:\n${s.url || ""}\n\n` +
-    `${stripMarkers(s.headline)}\n${stripMarkers(body)}\n\n` +
-    `Help me understand the second-order implications, especially for India. ` +
-    `Push back on anything the summary overstates.`;
+  // v12 (30 Nov 2026): no canned question; the reader types their own after it.
+  return `Article: ${stripMarkers(s.headline)}\n${s.url || ""}\n\n` +
+    `Summary:\n${stripMarkers(body)}\n\n`;
 }
 
 window.daily.askCopy = function (btn) {
@@ -252,7 +262,7 @@ function askAIHTML(s) {
     ? `<a class="ib" href="https://chatgpt.com/?q=${q}&hints=search" target="_blank" rel="noopener" title="Ask ChatGPT about this story">${icon("gpt")}<span class="ib-lab">ChatGPT</span></a>` +
       `<a class="ib" href="${claudeHref}" target="_blank" rel="noopener" title="Ask Claude about this story">${icon("cld")}<span class="ib-lab">Claude</span></a>`
     : "";
-  return links + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy a question about this story">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
+  return links + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
 }
 function iconBarHTML(s, id, date) {
   const src = s.url
@@ -600,16 +610,47 @@ function patternsHTML(patterns, urlAnchors, takeaways, weekThreads) {
   }).join("");
   const tk = hasT
     ? `<div class="takeaways"><h4>Other takeaways</h4><ul>${takeaways.map((t) =>
-        `<li>${esc(t.line)} ${t.url ? link(t, "&darr;&nbsp;story") : ""}</li>`).join("")}</ul></div>`
+        // v12.1: papers from 1 Dec 2026 carry `context` (what happened, where) before the so-what
+        `<li>${t.context ? `<span class="tk-ctx">${esc(t.context)}</span> ` : ""}` +
+        `${t.context ? `<span class="tk-so">So what: ${esc(t.line)}</span>` : esc(t.line)} ` +
+        `${t.url ? link(t, "&darr;&nbsp;story") : ""}</li>`).join("")}</ul></div>`
     : "";
   return `<section class="card patterns-card">${hasP ? `<p class="bp-sub">${UC_SUB}</p><ol class="pat-list">${rows}</ol>` : ""}${tk}${wk}</section>`;
+}
+
+// v12.1: Sunday recap. "The Week" on Sundays, "The Month" on the last Sunday of a month.
+function recapHTML(rc) {
+  if (!rc || !Array.isArray(rc.stories) || !rc.stories.length) return "";
+  const month = rc.kind === "month";
+  const stories = rc.stories.map((st) =>
+    `<li><div class="rc-t">${st.url ? `<a class="sk" href="${esc(st.url)}" target="_blank" rel="noopener">${esc(st.title)}</a>` : esc(st.title)}` +
+    `${st.where ? ` <span class="where">${esc(st.where)}</span>` : ""}</div>` +
+    `<p>${esc(st.line)}</p>${st.so_what ? `<p class="rc-so">So what: ${esc(st.so_what)}</p>` : ""}</li>`).join("");
+  const nums = (rc.numbers || []).map((n) =>
+    `<div class="rc-num"><b>${esc(n.figure)}</b><span>${esc(n.line)}</span></div>`).join("");
+  const trends = (rc.trends || []).map((t) => `<li><b>${esc(t.name)}</b>: ${esc(t.line)}</li>`).join("");
+  const quiz = (rc.quiz || []).map((q, i) =>
+    `<details class="rc-q"><summary>${i + 1}. ${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join("");
+  const ahead = (rc.ahead || []).map((a) => `<li><b>${esc(a.when)}</b> ${esc(a.what)}</li>`).join("");
+  return `<section class="card recap-card">` +
+    `<p class="bp-sub">${month ? "The month in five minutes: what moved, what to remember, what comes next."
+                                : "The week in five minutes: what moved, what to remember, what comes next."}</p>` +
+    `<p class="rc-head">${esc(rc.headline)}</p>` +
+    `<h4>${month ? "The storylines of the month" : "The stories that moved"}</h4><ol class="rc-list">${stories}</ol>` +
+    (nums ? `<h4>Numbers to remember</h4><div class="rc-nums">${nums}</div>` : "") +
+    (trends ? `<h4>How the trends moved</h4><ul class="rc-trends">${trends}</ul>` : "") +
+    (quiz ? `<h4>Test yourself</h4><p class="rc-hint">Answer in your head first, then tap to check.</p>${quiz}` : "") +
+    (ahead ? `<h4>Coming up</h4><ul class="rc-ahead">${ahead}</ul>` : "") +
+    `</section>`;
 }
 
 function moneyHTML(money) {
   if (!Array.isArray(money) || !money.length) return "";
   const rows = money.map((m) => {
     const name = m.url ? `<a class="sk" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.company)}</a>` : esc(m.company);
-    return `<tr><td class="m-co">${name}</td><td class="m-amt">${esc(m.amount)}</td>` +
+    // v12: where the company is based, under its name (absent in papers before 1 Dec 2026)
+    const hq = m.hq ? `<span class="m-hq">${esc(m.hq)}</span>` : "";
+    return `<tr><td class="m-co">${name}${hq}</td><td class="m-amt">${esc(m.amount)}</td>` +
       `<td class="m-sec">${esc(m.sector)}</td><td class="m-line">${esc(m.line)}</td></tr>`;
   }).join("");
   return `<section class="card money-card"><h4>Where the money went</h4>` +
@@ -659,6 +700,9 @@ function storyCardHTML(s, opts) {
       row1.push(`<span class="lead-badge">Lead<svg viewBox="0 0 80 34" aria-hidden="true"><use href="#lead-swash"/></svg></span>`);
     }
     if (opts.sectionName) row1.push(`<span class="tab" style="--tabc:var(--${tabVar})">${esc(opts.sectionName)}</span>`);
+    // v12 place chip; skipped when it only repeats the section ("India" in India)
+    if (s.where && String(s.where).toLowerCase() !== String(opts.sectionName || "").toLowerCase())
+      row1.push(`<span class="where">${esc(s.where)}</span>`);
     if (s.developing) row1.push(`<span class="badge-dev">Developing</span>`);
     if (s.badge) row1.push(`<span class="badge-custom">${esc(s.badge)}</span>`);
     const row2 = s.source ? `<div class="row2">${esc(cleanSource(s.source, s.url))}</div>` : "";
@@ -777,7 +821,7 @@ function briefHTML(brief, urlAnchors) {
 // the end in their original order; Opportunities always renders last, separately.
 const SECTION_ORDER = ["ai", "indian-startups", "deep-tech", "india-deep-tech",
   "climate-energy", "agritech", "health-tech", "global-economics", "india",
-  "world", "science-mind", "work-careers", "other-interests", "beyond-your-beat"];
+  "rajasthan", "world", "science-mind", "sport", "work-careers", "other-interests", "beyond-your-beat"];
 
 // ---------- main render ----------
 function renderEdition(ed) {
@@ -799,6 +843,8 @@ function renderEdition(ed) {
   const navItems = hasBigPic
     ? [`<a data-target="sec-bigpicture">Undercurrents</a>`, `<a data-target="sec-front">Front Page</a>`]
     : [`<a data-target="top">Front Page</a>`];
+  const recapTitle = ed.recap && ed.recap.stories ? (ed.recap.kind === "month" ? "The Month" : "The Week") : "";
+  if (recapTitle) navItems.unshift(`<a data-target="sec-recap">${recapTitle}</a>`);
   (ed.sections || []).forEach((s) => {
     if (s.stories && s.stories.length) navItems.push(`<a data-target="sec-${esc(s.slug)}">${esc(s.name)}</a>`);
   });
@@ -865,6 +911,10 @@ function renderEdition(ed) {
   (ed.patterns || []).forEach((p, i) => (p.evidence || []).forEach((e) => {
     if (e && e.url && !PAT_BY_URL.has(e.url)) PAT_BY_URL.set(e.url, { n: i + 1, name: p.name });
   }));
+  if (recapTitle) {
+    html += `<div class="sec-head bp-head" id="sec-recap"><h2 class="sec-title">${recapTitle}</h2><span class="sec-rule"></span></div>`;
+    html += recapHTML(ed.recap);
+  }
   const bigPic = patternsHTML(ed.patterns, urlAnchors, ed.takeaways, ed.week_threads);
   if (bigPic) {
     // 20 Nov 2026: The Big Picture is its own section, first in the paper and the
@@ -876,13 +926,14 @@ function renderEdition(ed) {
   }
   if (ed.lead) {
     html += `<div class="lead-wrap">${storyCardHTML(ed.lead, {
-      lead: true, slug: "front", sectionName: null,
+      lead: true, slug: sectionSlugForFrontpage(ed, ed.lead) || "front",
+      sectionName: sectionNameForFrontpage(ed, ed.lead),
       id: leadFbId, anchorId: leadId, date, seenImages })}</div>`;
   }
   if (ed.frontpage && ed.frontpage.length) {
     html += `<div class="pack">`;
     (ed.frontpage || []).forEach((s, i) => {
-      html += storyCardHTML(s, { lead: false, slug: "front", sectionName: sectionNameForFrontpage(ed, s), id: frontpageFbIds[i], anchorId: frontpageIds[i], date, seenImages });
+      html += storyCardHTML(s, { lead: false, slug: sectionSlugForFrontpage(ed, s) || "front", sectionName: sectionNameForFrontpage(ed, s), id: frontpageFbIds[i], anchorId: frontpageIds[i], date, seenImages });
     });
     html += `</div>`;
   }
@@ -967,13 +1018,30 @@ addEventListener("resize", () => { clearTimeout(_packT); _packT = setTimeout(pac
 
 // Best-effort section name for a frontpage story (frontpage stories carry no
 // slug of their own in the schema; look them up by url against the sections).
+// v12: names for a section slug when that section has no cards today.
+const SECTION_NAMES = {
+  "ai": "AI", "deep-tech": "Deep Tech", "climate-energy": "Climate & Energy",
+  "health-tech": "Health Tech", "agritech": "Agritech", "indian-startups": "Startups & Venture",
+  "india-deep-tech": "India Deep Tech", "global-economics": "Economy & Markets", "india": "India",
+  "world": "World & Geopolitics", "science-mind": "Science & Mind", "other-interests": "Culture & Life",
+  "work-careers": "Work & Careers", "beyond-your-beat": "Beyond Your Beat", "sport": "Sport",
+  "rajasthan": "Rajasthan", "longform": "Longform",
+};
+// The story id starts with its home section ("world-4a9ba1c2a8").
+function slugFromId(story) {
+  const m = /^([a-z-]+)-[0-9a-f]{10}$/.exec(String((story && story.id) || ""));
+  return m ? m[1] : null;
+}
 function sectionNameForFrontpage(ed, story) {
   for (const sec of ed.sections || []) {
     for (const s of sec.stories || []) {
       if (s.url && story.url && s.url === story.url) return sec.name;
     }
   }
-  return null;
+  const slug = slugFromId(story);
+  if (!slug) return null;
+  const sec = (ed.sections || []).find((x) => x.slug === slug);
+  return (sec && sec.name) || SECTION_NAMES[slug] || null;
 }
 
 // Home-section SLUG for a lead/frontpage story (matched by url), for the
@@ -984,7 +1052,7 @@ function sectionSlugForFrontpage(ed, story) {
       if (s.url && story.url && s.url === story.url) return sec.slug;
     }
   }
-  return null;
+  return slugFromId(story);
 }
 
 // pinDate: true when the reader picked this date (or arrived on a ?date= link),

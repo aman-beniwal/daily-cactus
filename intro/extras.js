@@ -64,24 +64,35 @@ const EXTRAS = {
 
   /* ---------- back-to-top ride ---------- */
   function backToTop() {
+    // 30 Nov 2026 (owner): new readers didn't know the skater is a button, so it carries a
+    // small "back to top" label; and the ride no longer ends abruptly: it climbs, then
+    // rolls off the right edge of the screen and comes back only after the next scroll.
     const b = document.createElement("button");
     b.className = "dc-top"; b.type = "button"; b.setAttribute("aria-label", "Back to top");
+    b.title = "Ride back to the top";
     const im = document.createElement("img"); im.src = SKATE[0]; im.alt = "";
-    b.appendChild(im); document.body.appendChild(b);
+    const lab = document.createElement("span"); lab.className = "dc-top-lab"; lab.textContent = "back to top";
+    b.appendChild(im); b.appendChild(lab); document.body.appendChild(b);
     let shown = false, riding = false;
     const show = on => { if (on === shown || riding) return; shown = on; b.classList.toggle("on", on); };
     addEventListener("scroll", () => show(scrollY > innerHeight * 1.2), { passive: true });
     b.addEventListener("click", () => {
       if (riding) return; riding = true;
-      const seq = [1, 2, 3, 3, 4, 4, 4];                 // crouch, pop, air...
+      lab.style.visibility = "hidden";
+      const seq = [1, 2, 3, 3, 4, 4, 4, 0, 0, 0];         // crouch, pop, air, then push off
       let i = 0;
       const t = setInterval(() => { im.src = SKATE[seq[Math.min(i, seq.length - 1)]]; i++; }, step * 1.2);
       scrollTo({ top: 0, behavior: "smooth" });
-      b.animate([{ transform: "translateY(0)" }, { transform: "translateY(-6px)", offset: .2 },
-                 { transform: `translateY(${-innerHeight}px)` }],
-                { duration: 900, easing: "steps(11, end)", fill: "forwards" }).onfinish = () => {
-        clearInterval(t); im.src = SKATE[0]; b.getAnimations().forEach(a => a.cancel());
-        riding = false; shown = true; show(false);
+      const up = -(innerHeight - b.offsetHeight - 40);      // climb to near the top of the screen
+      const off = b.offsetWidth + 40 + Math.max(14, innerWidth - b.getBoundingClientRect().right);
+      b.animate([{ transform: "translate(0, 0)" },
+                 { transform: "translate(0, -6px)", offset: .12 },
+                 { transform: `translate(0, ${up}px)`, offset: .6 },
+                 { transform: `translate(${off}px, ${up}px)` }],
+                { duration: 1500, easing: "steps(18, end)", fill: "forwards" }).onfinish = () => {
+        clearInterval(t); im.src = SKATE[0];
+        b.classList.remove("on"); shown = false;             // hide while off-screen, then reset quietly
+        setTimeout(() => { b.getAnimations().forEach(a => a.cancel()); lab.style.visibility = ""; riding = false; }, 300);
       };
     });
   }
