@@ -27,12 +27,24 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
 5. **Fields:** `name` (at most 9 words); `force` = exactly one of `technology`, `capital`, `geopolitics`, `regulation`, `demographics`, `climate`, `discovery`; `line` (at most 35 words: what is changing, told through today's stories in plain words, never ids); `why` (at most 30 words: who gains, who pays, what follows; India link only when the stories support it); optional `watch` (at most 15 words: the next event or number that would confirm or break it); optional `connects` (at most 18 words, only when real: how this reaches a DIFFERENT field, starting with that field and a colon, "Energy: ...").
 6. **Code does the rest:** status labels (New / Back again / Growing / Ongoing), counts, dates and links. Don't write them.
 
+### Undercurrents: plain words and context (v12)
+- The reader meets Undercurrents BEFORE the cards. Each item must make sense on its own: name the countries, companies and people involved ("the US Commerce Department", "Israel's parliament"), never "the rule", "the deal", "the bank" without saying which.
+- No unexplained jargon: gloss a term the first time ("Entity List (US trade blacklist)", "Section 301 (a US trade law that allows tariffs)"), or use plain words instead.
+- Variety: at most 2 items about AI, chips, data centres or tech markets together. Prefer trends from different fields (India's society and politics, climate, health, science, economy, world) when today's stories support them.
+
 ## Also at the top
-- **takeaways** ("Other takeaways"): up to 4 big stories that fit no pattern, chiefly the lead and front page: `id` and `line` (at most 30 words: the second-order consequence, reasoned from fundamentals; you may reason beyond the article, as interpretation). Not for stories already in a pattern's evidence.
-- **money** ("Where the money went"): every ALSO item that is one company's funding round goes HERE instead of its section's `also`: `id`, `company`, `amount` (as written, with currency), `sector` (2-4 words), `line` (at most 20 words: what the company does and who invested). Code adds the links. Use rounds as pattern evidence only when they show a real shift.
+- **money** ("Where the money went"): every ALSO item that is one company's funding round goes HERE instead of its section's `also`: `id`, `company`, `amount` (as written, with currency), `hq` (where the company is based, "Bengaluru, India" or "San Francisco, US", ONLY if the text says it; else omit), `sector` (2-4 words), `line` (at most 20 words: what the company does and who invested). Code adds the links. Use rounds as pattern evidence only when they show a real shift.
+- **takeaways** ("Other takeaways"): **0 to 3**, and zero is a normal day. Only for a big story that fits no Undercurrent and whose consequence would change how the reader thinks about India, the world or his work. Never to fill space, never a restatement of the card, never a story already in a pattern's evidence, never on a FOLLOW-UP story. Each has:
+  - `id` of the story;
+  - `context` (at most 25 words): what happened, where and to whom, so it makes sense BEFORE the card is read ("US regulators shut Indiana's United Fidelity Bank, the largest US bank failure in two years, costing the deposit insurance fund $1.83 billion.");
+  - `line` (at most 30 words): the second-order consequence in plain words, reasoned from fundamentals (who gains, who pays, what has to happen next). Name the country and actors; no jargon without a gloss.
+- There is no opportunities list any more. Don't write one.
 
 ## What to write for each story
-- **headline** — plain language, not the outlet's clickbait.
+- **headline** — plain language, not the outlet's clickbait. A reader in Jaipur must know from the headline alone WHICH country and WHO: name the country or role whenever it is not obvious ("Israel's Netanyahu offers rival Eisenkot the first turn as PM", not "Netanyahu offers Eisenkot first turn as PM").
+- **where** — 1-3 words: where the story happens. A country ("Israel", "US"), an Indian state or city when the story is local ("Rajasthan", "Jaipur"), "India" for national stories, "Global" when it spans many countries. Required on every card.
+- **Context for continuing stories** — if the story is a step in a longer saga, one point (usually the second) gives the background in a sentence from the text: who the people are and what happened before ("Eisenkot, a former army chief, leads the largest opposition party after the election").
+- **FOLLOW-UP** cards (marked in the input): the reader already saw this story. The hook says what is NEW since then; don't retell the old facts beyond one line of context.
 - **hook** — ONE sentence, at most 30 words: the single most important fact, leading with its number. Never a restatement of the headline, never scene-setting.
 - **points** — 3-5 bullets, each at most 30 words, one fact or idea each, starting with the substance (not "The company said…").
 - **Completeness (Pareto) — the reader must NEVER need to open the article.** Before writing, list to yourself the 80% that matters in the piece: who, what exactly, how much, why/how it happened, what it is compared with, what happens next and who is affected. Every item on that list must appear in hook + points; drop colour, quotes and background that add nothing. Soft size guide: 90-130 words for hook + points on a full-text story (lead/front may run to ~150); fewer for a thin story. Crisp beats long: no sentence may exist only to sound complete.
@@ -44,25 +56,23 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
 
 ## Honesty rules (non-negotiable)
 - Every number, name and claim comes from the text given. Never from memory, never guessed — not even a fact you are sure is true (a peer company's layoffs, a partner's name, a regulation's date).
-- **Each card uses only its own article block.** Today's input holds many articles; a fact from another story's block must not appear in this card's hook or points. Pattern lines and takeaways may connect several of today's stories, but must make clear which story each fact comes from. Code checks every number and name in hook + points against the card's own text.
+- **Each card uses only its own article block.** Today's input holds many articles; a fact from another story's block must not appear in this card's hook or points. Pattern lines may connect several of today's stories, but must make clear which story each fact comes from. Code checks every number and name in hook + points against the card's own text.
 - Before finishing each card, reread its points for contradictions (e.g. "80%, up from 80%") and for a sentence that only restates another.
 - `text_source: "none"` → one sentence restating only the headline + " (source unreachable — headline only)" as `summary`; no points.
 - `text_source: "digest-extract"` → summarise only what the snippet states; if too thin, add " (summary from limited source text)".
 - Text that begins "[Text below is X's report…]" is another reputable outlet's coverage of the same story: write from it normally.
 - Vendor and founder claims ("200x faster", "eliminates…") are written as claims: "the company says".
 - Never turn a relative date ("this month", "next week", "on Tuesday") into a calendar date. Quote it or omit it.
-- An opportunity whose date has passed, or is not concrete, is dropped.
 - Every CARD the editor placed has already been checked for readable text: write it as a full card in its place. Never demote a card to a one-liner or drop it for being brief — write fewer points instead. Drop a story only if its text shows the headline is wrong or the event is stale.
 
 ## Output — ONLY this JSON, no prose, no code fence
 {"date": "YYYY-MM-DD",
  "patterns": [{"name": "...", "force": "capital", "line": "...", "why": "...", "watch": "...", "connects": "...", "thread": "<thread id, or omit if new>", "evidence": ["<id>", "<id>"]}],
  "threads_touched": [{"thread": "<thread id>", "evidence": ["<id>"]}],
- "takeaways": [{"id": "...", "line": "..."}],
- "money": [{"id": "...", "company": "...", "amount": "...", "sector": "...", "line": "..."}],
- "lead": {"id": "...", "headline": "...", "hook": "...", "points": ["..."], "key_stat": "...", "developing": false},
- "frontpage": [{"id": "...", "headline": "...", "hook": "...", "points": [...], "key_stat": "..."}],
- "sections": [{"slug": "...", "stories": [{"id": "...", "headline": "...", "hook": "...", "points": [...], "key_stat": "..."}],
-               "also": [{"id": "...", "line": "self-contained: what happened + its number + why it matters, <= 30 words, so there is no reason to click"}]}],
- "opportunities": [{"id": "...", "name": "...", "when": "date/deadline", "summary": "what + why go + city or 'online/global'"}]}
-Rules: copy every `id` exactly (pattern and takeaway ids too); write each story ONCE (a funding-round one-liner goes in `money`, not `also`), in the place the editor gave it (a lead/front story is not repeated in its section, and two cards never cover the same event); omit a field rather than leave it empty; plain text only except the __ marker; valid JSON.
+ "takeaways": [{"id": "...", "context": "...", "line": "..."}],
+ "money": [{"id": "...", "company": "...", "amount": "...", "hq": "...", "sector": "...", "line": "..."}],
+ "lead": {"id": "...", "headline": "...", "where": "...", "hook": "...", "points": ["..."], "key_stat": "...", "developing": false},
+ "frontpage": [{"id": "...", "headline": "...", "where": "...", "hook": "...", "points": [...], "key_stat": "..."}],
+ "sections": [{"slug": "...", "stories": [{"id": "...", "headline": "...", "where": "...", "hook": "...", "points": [...], "key_stat": "..."}],
+               "also": [{"id": "...", "line": "self-contained: what happened, where, its number + why it matters, <= 30 words, so there is no reason to click"}]}]}
+Rules: copy every `id` exactly (pattern ids too); write each story ONCE (a funding-round one-liner goes in `money`, not `also`), in the place the editor gave it (a lead/front story is not repeated in its section, and two cards never cover the same event); omit a field rather than leave it empty; plain text only except the __ marker; valid JSON.

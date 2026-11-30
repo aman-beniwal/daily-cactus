@@ -663,6 +663,9 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
         repeat = memory.check(e.get("title", ""), (e.get("summary") or "")[:300], url) if memory is not None else None
         if repeat and repeat['followup']:
             e['followup'] = True
+            # v12: tell the editor what already ran (the `seen` label was never
+            # set, so follow-ups reached the editor looking brand new).
+            e['_seen'] = f"{repeat['date']}: {repeat['headline'].replace('==', '')[:90]}"
         if (repeat and not repeat['followup']) or (not repeat and (url in used_urls or (k and k in used_keys))):
             cross_day_dropped += 1
             continue

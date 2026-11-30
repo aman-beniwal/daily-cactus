@@ -426,6 +426,14 @@ class RecentMemory:
     def check(self, title, text='', url=None):
         """Return repeat/followup evidence against the matching published cards."""
         fp = sm.fingerprint(title, text)
+        # v12: the SAME article (same url) is always a rerun, whatever its text
+        # now says (30 Nov 2026: BigMint's rabi piece ran on 29 and 30 Nov
+        # because its feed headline said "nearly 9%" and the card said "8.6%").
+        if url:
+            same_url = [(date, head) for date, head, old_url, _o, _s in self.fingerprints if old_url == url]
+            if same_url:
+                date, head = max(same_url)
+                return {'date': date, 'headline': head, 'followup': False}
         matches = [(date, head, old) for date, head, old_url, old, source in self.fingerprints
                    if (url and url == old_url) or max(sm.same_story(fp, old),
                                                      sm.same_story(fp, source)) >= sm.MATCH]

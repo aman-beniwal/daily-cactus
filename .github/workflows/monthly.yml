@@ -1,0 +1,75 @@
+# v12.1 (30 Nov 2026) — monthly self-check. Runs scripts/monthly_check.py (plain code,
+# NO model calls, zero Claude usage) on the 1st of each month, commits the scorecard to
+# reports/monthly/<YYYY-MM>.md and opens an issue, so GitHub emails the owner. The deeper
+# review with Claude Code is done by hand when the owner has spare weekly usage:
+# docs/MONTHLY_REVIEW.md.
+
+name: Monthly self-check
+
+on:
+  schedule:
+    - cron: '30 3 1 * *'    # 1st of the month, 03:30 UTC == 09:00 IST (GitHub may start it late)
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month to check, YYYY-MM (blank = last month)'
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout published editions
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: existing_editions
+          sparse-checkout: editions
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install --prefer-binary pyyaml
+
+      - name: Build the scorecard
+        id: check
+        env:
+          EDITIONS_DIR: existing_editions/editions
+          MONTH: ${{ github.event.inputs.month }}
+        run: python3 scripts/monthly_check.py $MONTH
+
+      - name: Commit the report
+        run: |
+          git config user.name  "Daily Cactus Bot"
+          git config user.email "bot@dailycactus.local"
+          git add reports/monthly
+          git diff --staged --quiet || git commit -m "Monthly self-check ${{ steps.check.outputs.month }}"
+          git push
+
+      - name: Open the reminder issue
+        uses: actions/github-script@v7
+        env:
+          REPORT: ${{ steps.check.outputs.report }}
+          MONTH: ${{ steps.check.outputs.month }}
+          FLAGS: ${{ steps.check.outputs.flags }}
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync(process.env.REPORT, 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `Monthly self-check ${process.env.MONTH}: ${process.env.FLAGS} target(s) missed`,
+              body: body.slice(0, 60000) + '\n\n---\n**Next step (when you have spare weekly usage, within 1-2 days):** ' +
+                    'open Claude Code in the daily-cactus folder and say "run the monthly review for ' +
+                    process.env.MONTH + '". Guide: docs/MONTHLY_REVIEW.md. Close this issue when done.',
+            });

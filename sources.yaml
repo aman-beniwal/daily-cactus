@@ -18,7 +18,7 @@ sections:
 
   - name: "AI"
     slug: ai
-    max_stories: 10       # owner's main domain — raised 6->10 (Jul 2026)
+    max_stories: 6        # v12 (30 Nov 2026): 10->6, AI filled ~19% of cards; breadth
     window_hours: 72
     angle: "Capabilities, research, industry moves, India AI policy & tools. Separate substance from press releases."
     feeds:
@@ -50,7 +50,7 @@ sections:
 
   - name: "Deep Tech"
     slug: deep-tech
-    max_stories: 6        # +1 (Jul 2026 breadth raise); India-specific deep tech
+    max_stories: 4        # v12: 6->4 (breadth)
                           # now has its own section below
     window_hours: 72
     angle: "Semiconductors, space, robotics, drones/defence tech, quantum, advanced materials. Engineering reality over vaporware."
@@ -116,7 +116,7 @@ sections:
 
   - name: "Startups & Venture"
     slug: indian-startups
-    max_stories: 9        # owner's working arena — raised 6->9 (Jul 2026)
+    max_stories: 6        # v12: 9->6 (breadth)
     window_hours: 48
     angle: "INDIA FIRST: funding, M&A, IPOs, shutdowns, regulation, VC theses, D2C/quick-commerce. Plus at most 1-2 GLOBAL venture moves that change the landscape (mega-rounds, a VC trend, a category-defining exit). Numbers over narratives."
     feeds:
@@ -144,7 +144,7 @@ sections:
 
   - name: "India Deep Tech"
     slug: india-deep-tech
-    max_stories: 6
+    max_stories: 4        # v12: 6->4 (breadth)
     window_hours: 96
     angle: "NEW (Jul 2026). Indian deep-tech startups & ecosystem — space, defence, drones, semiconductors, robotics, quantum, climate hardware, biomanufacturing. Funding, iDEX/IN-SPACe/DRDO-ISRO tie-ups, production milestones, policy. The owner wants to WORK in this ecosystem: who's building, who's hiring, who just got funded matters. Deployment and hardware reality over press releases."
     feeds:
@@ -176,17 +176,23 @@ sections:
 
   - name: "India"
     slug: india
-    max_stories: 6        # +1 (Jul 2026 breadth raise)
-    angle: "Top national news + digital public infrastructure (UPI/ONDC/Aadhaar). Policy and economy over politics-as-soap-opera."
+    max_stories: 8        # v12 (30 Nov 2026): 6->8, India national affairs were under-covered
+    angle: "Top national news an informed Indian should know: Parliament and policy, courts, states, elections, society, education, health systems, infrastructure, digital public infrastructure (UPI/ONDC/Aadhaar), crime and justice when it matters nationally. Policy and consequence over politics-as-soap-opera."
     feeds:
       - https://www.thehindu.com/news/national/feeder/default.rss  # [OK]
-      - https://indianexpress.com/section/india/feed      # [VERIFIED 23 Sep 2026] (trailing-slash URL returned 0 items for 7+ days)
+      # v12 (30 Nov 2026): the direct Indian Express feed failed on GitHub's runners on 26 of 30 days
+      # (an HTML bot page, "mismatched tag"); the same desk via Google News works.
+      - https://news.google.com/rss/search?q=site:indianexpress.com/article/india+when:1d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] Indian Express India desk
+      - https://theprint.in/category/india/feed/            # [VERIFIED 30 Nov 2026] ThePrint India desk, ~20/day
+      - https://feeds.feedburner.com/ndtvnews-india-news    # [VERIFIED 30 Nov 2026] NDTV India
+      - https://indianexpress.com/section/explained/feed/   # [VERIFIED 30 Nov 2026 locally] IE Explained: the "why" angle
+      - https://www.thehindu.com/education/feeder/default.rss  # [VERIFIED 30 Nov 2026] education policy
       - https://www.theguardian.com/world/india/rss       # [VERIFIED 23 Sep 2026] moved here from Indian Startups
       - https://news.google.com/rss/search?q=India+(economy+OR+policy+OR+infrastructure+OR+trade+OR+diplomacy+OR+UPI+OR+ONDC+OR+Aadhaar+OR+%22digital+public+infrastructure%22)+when:1d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS]
 
   - name: "World & Geopolitics"
     slug: world
-    max_stories: 5
+    max_stories: 7        # v12: 5->7 (breadth)
     angle: "The handful of global things a well-informed person should know today, with a geopolitics & security lens: great-power moves, wars, India's neighbourhood, trade blocs. Geopolitics was the largest single slice (22%) of a month of top stories."
     feeds:
       - https://feeds.bbci.co.uk/news/world/rss.xml       # [OK]
@@ -263,6 +269,9 @@ sections:
       # Artist-to-India tours/concerts (the "Fred again.. India tour" recall fix).
       - https://news.google.com/rss/search?q=(%22India+tour%22+OR+%22India+concert%22+OR+%22performs+in+India%22+OR+%22coming+to+India%22+OR+%22Delhi+concert%22+OR+%22Mumbai+concert%22+OR+%22Jaipur+festival%22)+when:14d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] India tours
       # Science & ideas (psychology dropped — pop-psych noise).
+      - https://www.thehindu.com/entertainment/feeder/default.rss   # [VERIFIED 30 Nov 2026] v12: Indian film, art, music, theatre
+      # v12: events IN THE NEWS that he could attend (replaces the Opportunities section)
+      - https://news.google.com/rss/search?q=(concert+OR+tour+OR+festival+OR+exhibition+OR+%22coming+to+India%22)+(Jaipur+OR+Delhi+OR+Rajasthan)+when:7d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] events near him
 
   - name: "Work & Careers"
     slug: work-careers
@@ -275,46 +284,30 @@ sections:
       - https://sloanreview.mit.edu/feed/                            # [VERIFIED 24 Sep 2026] management practice
       - https://news.google.com/rss/search?q=(layoffs+OR+hiring+OR+%22H-1B%22+OR+%22work+visa%22+OR+%22future+of+work%22+OR+%22chief+of+staff%22+OR+%22founder%27s+office%22+OR+GCC+OR+%22global+capability+centre%22+OR+%22AI+jobs%22+OR+%22white-collar%22)+(India+OR+Indian)+when:4d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS]
 
-  - name: "Opportunities & Events"
-    slug: opportunities
-    max_stories: 8        # v8.3: shortlist 16 so the editor can pick 3-6
-    beta: true
-    window_hours: 1080   # 45 days — global must-attend events are announced far ahead.
-    angle: "BETA. Events & opportunities worth showing up to / applying to, in THREE tiers: (1) NATIONAL India events that matter; (2) LOCAL — Jaipur + Delhi/NCR + nearby (0-4 great ones); (3) GLOBAL — only the creamiest, must-attend. Plus fellowships/cohorts/hackathons. Includes OFFLINE events (summits, expos, exhibitions, seminars, festivals, sport). Examples: G7 in India, Olympics, India Art Fair, Jaipur Literature Festival. Only list items with a concrete date AND a working link; label clearly as beta."
-    # P7 (Jul 2026): the five Google News queries this section used to carry
-    # were replaced with scripts/fetch_opportunities.py (Unstop/10times/Luma/
-    # Devpost — see .github/workflows/fetch.yml), which build_digest.py merges
-    # in directly with REAL structured event_date/deadline fields. Verified
-    # live: the news queries returned only retrospective coverage ("Summit
-    # concludes...") and zero forward-dated items with a registration link —
-    # 3 consecutive editions published zero opportunities as a result.
-    # ONE query is kept below, clearly discovery-only: it catches named
-    # literary/cultural festivals (JLF, India Art Fair) that none of the four
-    # structured sources cover (they're hackathon/tech-conference/meetup
-    # boards) — never treat it as authoritative on dates, only as a lead to
-    # verify before restating a date the model itself derives from title text.
-    # 29 Jul 2026 — breadth raise. The structured boards (Unstop/10times/Luma/
-    # Devpost) are narrow by construction: over the 19-28 Jul editions the
-    # Unstop queries alone returned ~329 items and produced ONE selection.
-    # Google News queries were tried before and removed because they returned
-    # retrospective coverage ("Summit concludes...", exam recaps) with no
-    # forward date and no registration link. The queries below are therefore
-    # filtered on TENSE, not topic: every one is built around forward-looking
-    # language ("applications open", "registrations open", "apply by", "to be
-    # held", "early bird") and explicitly excludes retrospective words. That is
-    # the difference from the version that failed. build_digest.py's
-    # `_opportunity_is_past` + `extract_event_date` still drop anything whose
-    # date has already gone, so a retrospective slipping through is caught.
+  # v12 (30 Nov 2026): "Opportunities & Events" left the paper (owner's call: listings from
+  # Unstop/Luma/Opportunity Desk were not what he wanted; it may become its own product).
+  # fetch_opportunities.py still runs in fetch.yml and fills feeds/opportunities.json, unused.
+  # Events that are NEWS (tours, festivals, summits) now come through Other Interests and the
+  # Rajasthan section. The removed block is in git history (commit before v12).
+
+  - name: "Rajasthan & Jaipur"
+    slug: rajasthan
+    max_stories: 3        # v12 (30 Nov 2026): the reader lives in Jaipur; local news had no home
+    window_hours: 48
+    angle: "NEW v12. What matters in Rajasthan and Jaipur: state government and policy, water and climate, infrastructure and transport, economy and jobs, culture, festivals and events coming up. Skip gold prices, weather boilerplate, petty crime and horoscopes."
     feeds:
-      - https://news.google.com/rss/search?q=(%22Jaipur+Literature+Festival%22+OR+JLF+OR+%22Magnetic+Fields%22+OR+%22NH7+Weekender%22+OR+%22India+Art+Fair%22+OR+%22Venice+Biennale%22+OR+%22Art+Basel%22)+when:30d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] discovery-only — NEVER authoritative on dates
-      # Fellowships / cohorts / accelerators / grants — India, forward-dated only.
-      - https://news.google.com/rss/search?q=(%22applications+open%22+OR+%22call+for+applications%22+OR+%22apply+by%22+OR+%22last+date+to+apply%22+OR+%22applications+invited%22)+(fellowship+OR+cohort+OR+accelerator+OR+incubator+OR+residency+OR+grant+OR+scholarship)+India+-concludes+-concluded+-recap+-highlights+when:21d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] forward-dated
-      # Conferences / summits / expos — India, forward-dated only.
-      # trimmed 24 Sep 2026 (returned foreign festivals/retrospectives; structured boards cover events): https://news.google.com/rss/search?q=(%22registrations+open%22+OR+%22registration+is+open%
-      # AI / deep-tech specific, India — the reader's actual domain.
-      - https://news.google.com/rss/search?q=(%22applications+open%22+OR+%22registrations+open%22+OR+%22call+for+papers%22+OR+%22apply+by%22)+(AI+OR+%22deep+tech%22+OR+robotics+OR+semiconductor+OR+quantum+OR+climate+OR+space)+(summit+OR+conference+OR+fellowship+OR+hackathon+OR+challenge)+India+-concluded+-recap+when:21d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] forward-dated
-      # Global — only the creamiest; no India filter, so keep the bar high.
-      # trimmed 24 Sep 2026 (global fellowship query returned NGO/Africa listings, 0-4% picked): https://news.google.com/rss/search?q=(%22applications+open%22+OR+%22call+for+applications%
+      - https://timesofindia.indiatimes.com/rssfeeds/3012544.cms   # [VERIFIED 30 Nov 2026] TOI Jaipur city
+      - https://news.google.com/rss/search?q=(Jaipur+OR+Rajasthan)+(government+OR+minister+OR+policy+OR+water+OR+heat+OR+metro+OR+festival+OR+court+OR+farmers+OR+tourism+OR+election+OR+budget+OR+jobs)+-ITAT+-site:taxguru.in+-%22gold+rate%22+-horoscope+when:2d&hl=en-IN&gl=IN&ceid=IN:en  # [GNEWS] topic-filtered; tax-tribunal rulings and gold prices excluded
+
+  - name: "Sport"
+    slug: sport
+    max_stories: 3        # v12 (30 Nov 2026): sport only reached the paper via Beyond Your Beat
+    window_hours: 36
+    angle: "NEW v12. The sport an informed Indian would talk about today: India's cricket and other national teams, big results and records, major tournaments (World Cups, Olympics, Grand Slams, Premier League title races), athletes who made news. Results with the number that mattered; no transfer gossip or previews of minor games."
+    feeds:
+      - https://www.espncricinfo.com/rss/content/story/feeds/0.xml   # [VERIFIED 30 Nov 2026]
+      - https://www.thehindu.com/sport/feeder/default.rss            # [VERIFIED 30 Nov 2026]
+      - https://feeds.bbci.co.uk/sport/rss.xml                       # [VERIFIED 30 Nov 2026] global
 
   - name: "Beyond Your Beat"
     slug: beyond-your-beat

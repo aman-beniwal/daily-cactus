@@ -60,7 +60,7 @@ LOG = ROOT / "feeds" / "newsroom_log.jsonl"
 # --- usage guard (v8.2) -----------------------------------------------------
 # Hard ceilings per call: a runaway input (a bug, a huge page) is refused
 # BEFORE it is sent, so one bad day can't eat the weekly allowance.
-MAX_INPUT_CHARS = {"editor": 160_000, "writer": 340_000}   # ~40k / ~85k tokens (v10: up to 35 cards)
+MAX_INPUT_CHARS = {"editor": 160_000, "writer": 340_000, "recap": 160_000}   # ~40k / ~85k tokens (v10: up to 35 cards)
 SPIKE_FACTOR = 2.0          # today vs the median of the last 7 runs
 SPIKE_FLOOR_TOKENS = 90_000 # never alarm below this (normal day ~60k)
 ALERT_FILE = ROOT / "newsroom_alert.txt"   # the workflow turns this into an issue
@@ -83,7 +83,12 @@ STRONG_COMP = 10      # composite = S+N+C+Fit/2, max 14
 MAX_FRONT = 8
 MAX_ALSO = 2          # per section (v8.3: 20-30 one-liners pulled the reader into clicking)
 MAX_ALSO_TOTAL = 10
-MAX_OPPS = 6
+MAX_OPPS = 0         # v12 (30 Nov 2026): Opportunities & Events left the paper (owner's call);
+                     # events that are NEWS (a tour, a festival, a summit) run as cards in their section.
+# v12 breadth: AI + startups + deep tech filled ~40% of cards (9-30 Nov 2026). Code caps
+# that family's full cards at TECH_SHARE of the paper; the editor is told the same.
+TECH_FAMILY = {"ai", "deep-tech", "india-deep-tech", "indian-startups"}
+TECH_SHARE = 0.33
 
 
 # ---------------------------------------------------------------- model call
@@ -254,13 +259,41 @@ def recent_leads(days: int = 7):
     return out
 
 
+def recent_front(date: str, days: int = 3) -> list:
+    """v12: every lead + front-page headline of the last `days` papers (drafts,
+    so a paper not yet on gh-pages counts), so the editor can see a storyline
+    it ran yesterday even when the new article is worded differently."""
+    try:
+        today = datetime.date.fromisoformat(date)
+    except (TypeError, ValueError):
+        return []
+    out = []
+    for back in range(days, 0, -1):
+        day = (today - datetime.timedelta(days=back)).isoformat()
+        f = ROOT / "drafts" / f"{day}.json"
+        try:
+            dr = json.loads(f.read_text())
+        except Exception:                                        # noqa: BLE001
+            continue
+        cards = ([dr["lead"]] if isinstance(dr.get("lead"), dict) else []) + \
+            [c for c in dr.get("frontpage") or [] if isinstance(c, dict)]
+        out += [f"{day}: {str(c.get('headline', '')).replace('==', '')}" for c in cards if c.get("headline")]
+    return out
+
+
 def editor_input(digest: dict) -> str:
     parts = [f"DATE: {digest.get('date')}"]
     leads = recent_leads()
     if leads:
         parts.append("LEADS OF THE LAST 7 DAYS (do not repeat without a new fact):\n" + "\n".join(leads))
+    front = recent_front(digest.get("date"))
+    if front:
+        parts.append("FRONT PAGES OF THE LAST 3 DAYS (storylines the reader already has; "
+                     "a continuation needs a material new event):\n" + "\n".join(front))
     parts.append("CANDIDATES (ranked best-first within each section by code):")
     for sec in digest.get("sections", []):
+        if sec.get("slug") == "opportunities" and not MAX_OPPS:
+            continue
         parts.append(f"\n## {sec.get('name')} [slug: {sec.get('slug')}]")
         for s in sec.get("stories", []):
             bits = [s["id"], s.get("title", ""), s.get("source", "")]
@@ -283,7 +316,7 @@ def editor_input(digest: dict) -> str:
 
 
 PRIORITY = ["ai", "indian-startups", "india-deep-tech", "deep-tech", "global-economics",
-            "india", "world", "climate-energy", "work-careers", "health-tech", "agritech",
+            "india", "world", "rajasthan", "sport", "climate-energy", "work-careers", "health-tech", "agritech",
             "science-mind", "other-interests", "beyond-your-beat"]
 
 
@@ -338,6 +371,19 @@ def validate_selection(sel: dict, digest: dict) -> dict:
         placed.update(also)
         if stories or also:
             sections.append({"slug": s.get("slug"), "stories": stories, "also": also})
+    # v12 breadth: cap the AI/startup/deep-tech family. Lead and front stay; the
+    # family's weakest SECTION cards go first.
+    full = [lead] + front + [i for s in sections for i in s["stories"]]
+    cap = max(4, round(TECH_SHARE * len(full)))
+    tech = [i for i in full if known.get(i) in TECH_FAMILY]
+    if len(tech) > cap:
+        fixed = {lead, *front}
+        movable = sorted((i for i in tech if i not in fixed), key=comp)
+        cut = set(movable[:len(tech) - cap])
+        for s in sections:
+            s["stories"] = [i for i in s["stories"] if i not in cut]
+        if cut:
+            print(f"  breadth cap: {len(cut)} tech-family card(s) dropped ({len(tech)} > {cap})")
     # reading budget: drop the lowest-scored section stories first.
     # v10: past SOFT_FULL_CARDS, a section card must score >= STRONG_COMP
     # (the editor went straight to 35 on the first trial, 9 Nov 2026).
@@ -367,6 +413,8 @@ def validate_selection(sel: dict, digest: dict) -> dict:
     longform = [i for i in (sel.get("longform") or []) if ok(i)][:2]
     return sm.unique_selection({"date": digest.get("date"), "lead": lead, "frontpage": front, "sections": sections,
             "opportunities": opps, "longform": longform,
+            "seen": {i: s["seen"] for sec in digest.get("sections", []) for s in sec.get("stories", [])
+                     if s.get("seen")},
             "opp_when": {i: whens[i] for i in opps if i in whens},
             "lead_reason": sel.get("lead_reason", ""), "lead_contenders": sel.get("lead_contenders", []),
             "_scores": {i: comp(i) for i in known}, "_section_of": known}, digest)
@@ -584,12 +632,14 @@ def thread_ledger(drafts_dir, date: str, days: int = THREAD_DAYS) -> list:
                     th = next((o for o in out if any(same_pattern(n, pt["name"]) for n in o["names"])), None)
                 if th is None:
                     th = {"id": tid or mint_thread_id(pt["name"], day), "name": pt["name"], "names": [],
-                          "force": pt.get("force", ""), "days": [], "line": "", "last": day}
+                          "force": pt.get("force", ""), "days": [], "shown": [], "line": "", "last": day}
                     out.append(th)
                     idx[th["id"]] = th
                 if pt["name"] not in th["names"]:
                     th["names"].append(pt["name"])
                 hit(th, day, pt.get("line", ""), pt["name"], pt.get("force"))
+                if day not in th["shown"]:
+                    th["shown"].append(day)
             for tt in dr.get("threads_touched") or []:
                 th = idx.get((tt or {}).get("thread")) if isinstance(tt, dict) else None
                 if th:
@@ -723,8 +773,13 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
     elif recent:
         parts.append(patterns_input(recent))
 
+    seen = sel.get("seen") or {}
+
     def block(role, sid, section=None, extra=""):
         s = stories.get(sid) or {}
+        if sid in seen:
+            extra += (f" | FOLLOW-UP of a story the reader already had ({seen[sid]}): "
+                      "lead with what is NEW since then")
         head = (f"\n=== {role}{' | section: ' + section if section else ''} | id: {sid}\n"
                 f"headline: {s.get('headline', '')}\nsource: {s.get('source', '')} | "
                 f"published: {s.get('published', '')} | text_source: {s.get('text_source', 'none')}{extra}")
@@ -747,12 +802,158 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
     return "\n".join(parts)
 
 
-_AI_RX = re.compile(r"\bAI\b|artificial intelligence|\bLLMs?\b|chatbot", re.I)
-MAX_AI_PATTERNS, MAX_UPDATES, MAX_TAKEAWAYS = 2, 2, 4
+# v12: chips, data centres and Nvidia count as AI too (the US chip-export thread ran
+# as an Undercurrent on 9 of 11 days, 20-30 Nov 2026, under "geopolitics").
+_AI_RX = re.compile(r"\bAI\b|artificial intelligence|\bLLMs?\b|chatbot|\bchips?\b|semiconductor|"
+                    r"data cent(?:re|er)s?|nvidia|\bGPUs?\b|compute\b", re.I)
+MAX_AI_PATTERNS, MAX_UPDATES, MAX_TAKEAWAYS = 2, 2, 3   # v12.1: takeaways back, 0-3, only important ones
+THREAD_COOLDOWN_DAYS = 2   # v12: a thread shown as an item rests this many days before it can return
 
 
 def _headline_key(h: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", (h or "").replace("==", "").lower())
+
+
+def drop_repeat_takeaways(draft: dict, date: str, days: int = 3) -> list:
+    """v12.1: a takeaway on a story the paper already gave a takeaway in the last
+    `days` papers is dropped (COP31 got one on 23, 24 and 25 Nov 2026)."""
+    try:
+        today = datetime.date.fromisoformat(date)
+    except (TypeError, ValueError):
+        return []
+    old = []
+    for back in range(1, days + 1):
+        f = ROOT / "drafts" / f"{(today - datetime.timedelta(days=back)).isoformat()}.json"
+        try:
+            dr = json.loads(f.read_text())
+        except Exception:                                        # noqa: BLE001
+            continue
+        cards = {c.get("id"): c for c in sm.cards(dr)}
+        for tk in dr.get("takeaways") or []:
+            c = cards.get((tk or {}).get("id"))
+            if c:
+                old.append((c.get("id"), sm.card_fp(c)))
+    if not old:
+        return []
+    today_cards = {c.get("id"): c for c in sm.cards(draft)}
+    keep, dropped = [], []
+    for tk in draft.get("takeaways") or []:
+        c = today_cards.get(tk.get("id"))
+        fp = sm.card_fp(c) if c else None
+        if c and any(tk["id"] == oid or sm.same_story(fp, ofp) >= sm.MATCH for oid, ofp in old):
+            dropped.append(tk["id"])
+        else:
+            keep.append(tk)
+    if keep:
+        draft["takeaways"] = keep
+    else:
+        draft.pop("takeaways", None)
+    return dropped
+
+
+# ---------------------------------------------------------------- v12.1 Sunday recap
+RECAP_STORIES = {"week": 5, "month": 7}
+RECAP_QUIZ = {"week": 3, "month": 5}
+
+
+def recap_kind(date: str):
+    """'month' on the last Sunday of a month, 'week' on other Sundays, else None."""
+    d = datetime.date.fromisoformat(date)
+    if d.weekday() != 6:
+        return None
+    return "month" if (d + datetime.timedelta(days=7)).month != d.month else "week"
+
+
+def recap_input(date: str, kind: str, today_draft: dict | None = None):
+    """Compact text of the period's papers (drafts, so it includes today's)."""
+    d = datetime.date.fromisoformat(date)
+    if kind == "month":
+        days = [d.replace(day=i) for i in range(1, d.day + 1)]
+    else:
+        days = [d - datetime.timedelta(days=i) for i in range(6, -1, -1)]
+    parts = [f"PERIOD: {kind.upper()} ending {date} ({days[0].isoformat()} to {date})"]
+    ids, weekly = set(), []
+    for day in days:
+        ds = day.isoformat()
+        if ds == date and today_draft is not None:
+            dr = today_draft
+        else:
+            try:
+                dr = json.loads((ROOT / "drafts" / f"{ds}.json").read_text())
+            except Exception:                                    # noqa: BLE001
+                continue
+        cards = list(sm.cards(dr))
+        if kind == "month":            # a month is long: lead and front page carry it
+            cards = cards[:1 + len(dr.get("frontpage") or [])]
+        rows = []
+        for c in cards:
+            ids.add(c.get("id"))
+            rows.append(f"{c.get('id')} | {str(c.get('headline', '')).replace('==', '')} | "
+                        f"{c.get('where', '')} | {str(c.get('hook', '') or c.get('summary', '')).replace('==', '')}")
+        pats = [f"- {p.get('name')}: {p.get('line', '')}" + (f" | watch: {p['watch']}" if p.get("watch") else "")
+                for p in dr.get("patterns") or [] if isinstance(p, dict)]
+        parts.append(f"\n=== {ds} ({day.strftime('%A')})\n" + "\n".join(rows) +
+                     ("\nUndercurrents:\n" + "\n".join(pats) if pats else ""))
+        if kind == "month" and isinstance(dr.get("recap"), dict) and dr["recap"].get("kind") == "week":
+            weekly.append(f"Week to {ds}: {dr['recap'].get('headline', '')}\n" + "\n".join(
+                f"- {x.get('title')}: {x.get('line')}" for x in dr["recap"].get("stories") or []))
+    if weekly:
+        parts.append("\n=== EARLIER WEEKLY RECAPS THIS MONTH\n" + "\n\n".join(weekly))
+    return "\n".join(parts), ids
+
+
+def validate_recap(raw: dict, kind: str, known_ids: set) -> dict | None:
+    if not isinstance(raw, dict) or not str(raw.get("headline") or "").strip():
+        return None
+    txt = lambda x: str(x or "").strip()
+    out = {"kind": kind, "headline": txt(raw["headline"])}
+    stories = []
+    for st in raw.get("stories") or []:
+        if isinstance(st, dict) and txt(st.get("title")) and txt(st.get("line")):
+            row = {k: txt(st.get(k)) for k in ("title", "where", "line", "so_what") if txt(st.get(k))}
+            row["ids"] = [i for i in dict.fromkeys(st.get("ids") or []) if i in known_ids][:4]
+            stories.append(row)
+    out["stories"] = stories[:RECAP_STORIES[kind]]
+    if not out["stories"]:
+        return None
+    for key, fields, cap in (("numbers", ("figure", "line"), 5), ("trends", ("name", "line"), 5),
+                             ("quiz", ("q", "a"), RECAP_QUIZ[kind]), ("ahead", ("when", "what"), 4)):
+        rows = [{f: txt(x.get(f)) for f in fields} for x in raw.get(key) or []
+                if isinstance(x, dict) and all(txt(x.get(f)) for f in fields)]
+        if key == "trends" and kind == "week":
+            rows = []
+        if rows:
+            out[key] = rows[:cap]
+    return out
+
+
+def add_recap(draft: dict, date: str, model: str) -> None:
+    """v12.1: on Sundays, one small extra call writes 'The Week' (or 'The Month' on the
+    last Sunday). Optional: if it fails, the paper publishes without it."""
+    kind = recap_kind(date)
+    if not kind:
+        return
+    try:
+        text, ids = recap_input(date, kind, draft)
+        raw = call_claude("recap", (PROMPTS / "recap.md").read_text(), text, model, "low", date=date)
+        rc = validate_recap(raw, kind, ids)
+        if rc:
+            draft["recap"] = rc
+            print(f"  recap ({kind}): {len(rc['stories'])} storylines, {len(rc.get('quiz', []))} quiz questions")
+        else:
+            print("  recap: model output unusable, skipped")
+    except Exception as ex:                                      # noqa: BLE001
+        print(f"  recap skipped ({ex}); the paper publishes without it")
+
+
+def resting(th: dict, date: str) -> bool:
+    """True when the thread was SHOWN as an Undercurrent in the last THREAD_COOLDOWN_DAYS."""
+    try:
+        today = datetime.date.fromisoformat(date)
+    except (TypeError, ValueError):
+        return False
+    return any(0 < (today - datetime.date.fromisoformat(d)).days <= THREAD_COOLDOWN_DAYS
+               for d in th.get("shown", []))
 
 
 def drop_duplicate_cards(draft: dict) -> list:
@@ -847,6 +1048,12 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
             if not tid and len(ev) < 2:
                 print(f"  dropped new Big Picture item with one story: {pt['name']}")
                 continue
+            th = next((t for t in ledger if t["id"] == tid), None) if tid else None
+            if th and resting(th, draft.get("date") or sel["date"]):
+                # still counted (threads_touched), just not shown again so soon
+                print(f"  thread resting (shown in the last {THREAD_COOLDOWN_DAYS} days): {pt['name']}")
+                draft.setdefault("threads_touched", []).append({"thread": tid, "evidence": ev})
+                continue
             pt["update"] = bool(tid)
         is_ai = bool(_AI_RX.search(pt["name"]))
         upd = bool(pt.get("update"))
@@ -882,9 +1089,15 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
     tks = []
     for tk in draft.get("takeaways") or []:
         if isinstance(tk, dict) and tk.get("id") in allowed and tk.get("id") not in in_pattern \
+                and tk.get("id") not in (sel.get("seen") or {}) \
                 and str(tk.get("line") or "").strip() and tk["id"] not in {x["id"] for x in tks}:
-            tks.append({"id": tk["id"], "line": str(tk["line"]).strip()})
+            row = {"id": tk["id"], "line": str(tk["line"]).strip()}
+            if str(tk.get("context") or "").strip():
+                row["context"] = str(tk["context"]).strip()
+            tks.append(row)
     draft["takeaways"] = tks[:MAX_TAKEAWAYS]
+    if not draft["takeaways"]:
+        draft.pop("takeaways")
     # v11: stories that add to a known thread without a Big Picture item (feeds
     # the thread's day count, not shown on the page)
     known = {t["id"] for t in ledger or []}
@@ -990,9 +1203,13 @@ def main():
         draft = call_with_retry("writer", (PROMPTS / "writer.md").read_text(),
                                 writer_input(sel, selected, threads=ledger), a.writer_model, a.writer_effort, date=date)
         draft = validate_draft(draft, sel, ledger)
+        gone = drop_repeat_takeaways(draft, date)
+        if gone:
+            print(f"  dropped {len(gone)} takeaway(s) already given in the last 3 papers: {gone}")
         annotate_threads(draft, ledger, date)
     except Exception as ex:                                      # noqa: BLE001
         no_paper(date, "writer", ex)
+    add_recap(draft, date, a.writer_model)
     (drafts / f"{date}.json").write_text(json.dumps(draft, indent=2, ensure_ascii=False))
     usage_check(date)
     print(f"  wrote {(drafts / f'{date}.json').relative_to(ROOT)}")

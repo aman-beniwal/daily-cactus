@@ -276,10 +276,10 @@ def grounding(card, source_text):
 def new_development(new, old):
     """Only quantified facts or explicit verdicts allow a matched follow-up."""
     # Dates and bare counts/versions are too weak to turn a rerun into news.
-    def rounded(n):  # "Rs 64 crore" vs "Rs 63.8 crore" is not a new fact
+    def rounded(n):  # "Rs 64 crore" vs "Rs 63.8 crore", "nearly 9%" vs "8.6%": not a new fact
         value, _, unit = n.partition(':')
         return any(unit == o.partition(':')[2] and abs(Decimal(value) - Decimal(o.partition(':')[0]))
-                   <= Decimal(value) * Decimal('0.02') for o in old['numbers'])
+                   <= Decimal(value) * Decimal('0.06') for o in old['numbers'])
     new_numbers = {n for n in new['focus_numbers'] - old['numbers']
                    if n.split(':')[-1] not in ('number', 'year', 'month', 'day', 'hour') and not rounded(n)}
     return bool(new_numbers or new['focus_verdicts'] - old['verdicts'])

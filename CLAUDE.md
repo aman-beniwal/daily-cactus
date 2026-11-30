@@ -1,4 +1,4 @@
-# The Daily Cactus 🌵 — operational guide (v11, Nov 2026)
+# The Daily Cactus 🌵 — operational guide (v12, Nov 2026)
 
 A self-updating personal morning newspaper for one reader (Aman, Jaipur).
 GitHub Actions fetch and rank the news; two plain Claude calls on the owner's
@@ -7,7 +7,7 @@ to GitHub Pages. No laptop, no agent loop.
 
 > Humans: start with `HANDBOOK.md` (setup, operations, security, status).
 > Editorial evidence: `EDITORIAL_STANDARDS.md`. Undercurrents rules: `docs/UNDERCURRENTS.md`.
-> Plans: `docs/V9_PLAN.md`, `docs/V10_PLAN.md`, `docs/V11_THREADS_PLAN.md`.
+> Plans: `docs/V9_PLAN.md`, `docs/V10_PLAN.md`, `docs/V11_THREADS_PLAN.md`, `docs/V12_PLAN.md`.
 > History (routine era, v1-v7): `docs/archive/` — not how the system runs now.
 > The GitHub repo is the source of truth. The Mac folder is a git clone of it:
 > `git pull` before working, push from it when done. Never copy files in by hand.
@@ -17,7 +17,7 @@ to GitHub Pages. No laptop, no agent loop.
 fetch.yml (cron 02:47 IST; GitHub starts it ~05:00-06:30)
   fetch_feeds.py -> build_digest.py (+ editorial.py, storymatch.py: dedup, repeats,
   section fit, PR flags, opportunity filters) -> feeds/digest_lean.json + refs/<date>.json
-  fetch_markets.py -> feeds/markets.json · fetch_opportunities.py -> feeds/opportunities.json
+  fetch_markets.py -> feeds/markets.json · fetch_opportunities.py -> feeds/opportunities.json (unused since v12)
         |
 newsroom.yml -> scripts/newsroom.py
   EDITOR  prompts/editor.md   (one call: scores + picks; storymatch rejects duplicate picks)
@@ -72,3 +72,7 @@ block) and L3 force (`force`); pattern memory comes from the last 14 days of `dr
 **v11 threads:** Undercurrents statuses (New / Back again / Growing / Ongoing) come from
 60 days of `drafts/` AND `trial/drafts/` (`thread_ledger` in `newsroom.py`). Keep
 `trial/` until at least 20 Jan 2027, or thread history changes.
+**v12 (30 Nov 2026, `docs/V12_PLAN.md`):** breadth first. AI/startups/deep tech capped at a third of
+cards (code), new Rajasthan & Jaipur and Sport sections, no Opportunities section, no "Other takeaways".
+Same url = always a repeat; unpublished drafts count for repeats; follow-ups labelled `SEEN`. An
+Undercurrents thread rests 2 days after it is shown. Cards carry `where`; money rows carry `hq`.

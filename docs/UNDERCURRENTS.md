@@ -37,6 +37,9 @@ Rule of thumb: **the writer writes words, code does numbers.** The writer never 
 5. Stories that add to a thread without earning an item go in `threads_touched` (counted, not shown).
 
 Code drops: a new item with only 1 story, items over the AI or thread caps, anything past 5 items.
+v12: a thread SHOWN as an item in the last 2 days rests (`THREAD_COOLDOWN_DAYS`): its stories go to
+`threads_touched` (still counted) instead of a new item. The AI cap also counts chips, data centres,
+GPUs and Nvidia. Items must name countries and actors and gloss jargon (they are read before the cards).
 A "new" item whose name matches a known thread is attached to that thread.
 
 ## 5. Memory (threads)
@@ -58,7 +61,7 @@ Papers from before 23 Nov 2026 carry the old names. The renderer maps them: buil
 
 ## 7. On the page
 Each item shows its number, name, force chip and status chip, then the line, "Why it matters", optional "Connects to", optional "Watch", and the list of today's stories.
-"Other takeaways" (big stories that fit no trend) sits underneath. On Sundays code adds **"The week's threads"**: the trends active this week, and the ones that went quiet (no model call).
+"Other takeaways" was retired on 30 Nov 2026 (v12); older papers still show theirs. On Sundays code adds **"The week's threads"**: the trends active this week, and the ones that went quiet (no model call).
 
 ## 8. Changing this safely
 - Change the words in `prompts/writer.md` and the rules in `newsroom.py` together, then update this file.
@@ -68,4 +71,5 @@ Each item shows its number, name, force chip and status chip, then the line, "Wh
 ## Change log
 - 9 Nov 2026: "What's changing" block (v10).
 - 20 Nov 2026: renamed "The Big Picture"; threads with stable ids (v11).
+- 30 Nov 2026 (v12): 2-day rest for a shown thread; wider AI cap; "Other takeaways" retired; plain-words rule.
 - 23 Nov 2026: renamed **Undercurrents**. Statuses simplified to New / Back again / Growing / Ongoing. "Nth time in N weeks" line for returning trends. Writer rules rewritten as six numbered rules.

@@ -517,6 +517,9 @@ def build_story(item, refs, warnings, allow_read=True, text_source=None):
     # B3 optional fields — additive, renderer must degrade gracefully if absent.
     if item.get("key_stat"):
         story["key_stat"] = str(item["key_stat"]).strip()
+    # v12: where the story happens ("Israel", "US", "Jaipur, Rajasthan"), shown as a chip
+    if str(item.get("where") or "").strip():
+        story["where"] = str(item["where"]).strip()[:40]
     if item.get("editors_read"):
         if allow_read:
             story["editors_read"] = str(item["editors_read"]).strip()
@@ -573,7 +576,7 @@ def build_money(money, refs, warnings):
         if not r:
             warnings.append(f"money id {(m or {}).get('id') if isinstance(m, dict) else m!r} unknown — dropped")
             continue
-        out.append({k: str(m.get(k) or "").strip() for k in ("company", "amount", "sector", "line")}
+        out.append({k: str(m.get(k) or "").strip() for k in ("company", "amount", "sector", "hq", "line") if str(m.get(k) or "").strip()}
                    | {"url": r.get("url"), "source": r.get("source", "")})
     return out
 
@@ -629,6 +632,7 @@ def published_memory(date):
     memory = RecentMemory()
     today = datetime.date.fromisoformat(date)
     directory = pathlib.Path(os.environ.get('EDITIONS_DIR', str(EXISTING_EDITIONS_DIR)))
+    loaded = set()
     for path in sorted(directory.glob('*.json')):
         try:
             age = (today - datetime.date.fromisoformat(path.stem)).days
@@ -636,8 +640,22 @@ def published_memory(date):
             continue
         if 1 <= age <= 7:
             edition = load_json(path, default={}) or {}
+            loaded.add(path.stem)
             for card in sm.cards(edition):
                 memory.add(path.stem, card.get('headline', ''), card.get('url'), text=sm.card_text(card))
+    # v12: a day not yet on gh-pages still counts. On 25 Nov the 24 Nov and 25 Nov
+    # papers were assembled in one run, so the 25th repeated five 24th stories.
+    for path in sorted(DRAFTS.glob('*.json')) if DRAFTS.exists() else []:
+        try:
+            age = (today - datetime.date.fromisoformat(path.stem)).days
+        except ValueError:
+            continue
+        if 1 <= age <= 7 and path.stem not in loaded:
+            draft = load_json(path, default={}) or {}
+            refs = load_refs_for_date(path.stem)
+            for card in sm.cards(draft):
+                url = (refs.get(card.get('id')) or {}).get('url')
+                memory.add(path.stem, card.get('headline', ''), url, text=sm.card_text(card))
     return memory
 
 
@@ -738,12 +756,26 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
     for tk in draft.get("takeaways") or []:
         r = refs.get((tk or {}).get("id")) if isinstance(tk, dict) else None
         if r and str(tk.get("line") or "").strip():
-            takeaways.append({"line": str(tk["line"]).strip(), "url": r.get("url"),
-                              "title": r.get("title", "")})
+            row = {"line": str(tk["line"]).strip(), "url": r.get("url"), "title": r.get("title", "")}
+            if str(tk.get("context") or "").strip():      # v12.1: self-contained "what happened"
+                row["context"] = str(tk["context"]).strip()
+            takeaways.append(row)
         else:
             warnings.append(f"takeaway {tk!r} unknown id or empty — dropped")
     if takeaways:
         edition["takeaways"] = takeaways
+    # v12.1: Sunday recap ("The Week" / "The Month"), written by its own small call.
+    rc = draft.get("recap")
+    if isinstance(rc, dict) and rc.get("headline") and rc.get("stories"):
+        out_rc = {k: rc[k] for k in ("kind", "headline", "numbers", "trends", "quiz", "ahead") if rc.get(k)}
+        out_rc["stories"] = []
+        for st in rc["stories"]:
+            row = {k: st[k] for k in ("title", "where", "line", "so_what") if st.get(k)}
+            urls = [refs[i]["url"] for i in st.get("ids") or [] if (refs.get(i) or {}).get("url")]
+            if urls:
+                row["url"] = urls[-1]          # the latest card on the storyline
+            out_rc["stories"].append(row)
+        edition["recap"] = out_rc
     # v11: Sunday review of threads (built by code in newsroom.py)
     wt = draft.get("week_threads")
     if isinstance(wt, dict) and (wt.get("active") or wt.get("faded")):

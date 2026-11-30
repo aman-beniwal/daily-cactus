@@ -108,7 +108,7 @@ def test_v101_facts_only_cards_derived_tags_caps_and_dedupe():
     assert out["patterns"][1]["update"] is True and out["patterns"][2]["watch"] == "rabi data"
     assert out["frontpage"][1]["evidence_of"] == "AI chips are a security fight"     # derived from evidence
     assert out["sections"][0]["stories"][0]["evidence_of"] == "Weak monsoon hits crops"
-    assert out["takeaways"] == [{"id": "L", "line": "Enforcement is the test."}]
+    assert out["takeaways"] == [{"id": "L", "line": "Enforcement is the test."}]   # v12.1: back, 0-3
 
 
 def test_v101_memory_says_what_was_already_told(tmp_path):
@@ -163,3 +163,31 @@ def test_validate_draft_threads_rules():
     assert out["patterns"][0]["thread"]["id"] == "t1" and out["patterns"][0]["update"] is True
     assert out["patterns"][1]["thread"]["status"] == "new"
     assert out["week_threads"]["active"]
+
+
+def test_v12_breadth_cap_and_thread_rest():
+    """v12 (30 Nov 2026): AI + startups + deep tech take at most a third of the cards;
+    a thread shown as an Undercurrent rests 2 days (the chip-export thread ran on 9 of 11 days)."""
+    secs = {"ai": 8, "indian-startups": 4, "india": 6, "world": 6}
+    digest = {"date": "2026-12-01", "sections": [
+        {"slug": slug, "stories": [{"id": f"{slug}-{i:010x}", "title": f"{slug} story {i}"} for i in range(n)]}
+        for slug, n in secs.items()]}
+    ids = {slug: [f"{slug}-{i:010x}" for i in range(n)] for slug, n in secs.items()}
+    raw = {"lead": ids["india"][0], "frontpage": [ids["world"][0], ids["ai"][0]],
+           "sections": [{"slug": s, "stories": [i for i in ids[s] if i not in (ids["india"][0], ids["world"][0], ids["ai"][0])]}
+                        for s in secs],
+           "scores": {i: [2, 2, 2, 2, ""] for v in ids.values() for i in v}}
+    sel = nr.validate_selection(raw, digest)
+    full = [sel["lead"], *sel["frontpage"], *[i for s in sel["sections"] for i in s["stories"]]]
+    tech = [i for i in full if i.split("-")[0] in ("ai", "indian")]
+    assert ids["ai"][0] in full                                   # front page is never cut
+    assert len(tech) <= max(4, round(nr.TECH_SHARE * len(full))) + 1
+    # thread rest
+    ledger = [{"id": "t-chips", "name": "US closes chip export loopholes", "names": ["US closes chip export loopholes"],
+               "days": ["2026-11-30"], "shown": ["2026-11-30"], "line": "x", "last": "2026-11-30"}]
+    sel2 = {"date": "2026-12-01", "lead": "L", "frontpage": [], "sections": [], "opportunities": [], "longform": []}
+    draft = {"lead": {"id": "L", "headline": "h", "hook": "k", "points": ["p"]},
+             "patterns": [{"name": "US closes chip export loopholes", "thread": "t-chips", "line": "l", "evidence": ["L"]}]}
+    out = nr.validate_draft(draft, sel2, ledger)
+    assert out["patterns"] == [] and out["threads_touched"] == [{"thread": "t-chips", "evidence": ["L"]}]
+    assert not nr.resting({"shown": ["2026-11-28"]}, "2026-12-01")

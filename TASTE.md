@@ -32,9 +32,9 @@
 - A story repeated from the last 7 days' editions.
 - A fabricated or guessed URL/number — if it's not in the digest, don't say it.
 
-## Opportunity bar (events/fellowships/hackathons)
-Only list something the reader would genuinely consider dropping a Saturday
-for or applying to. A concrete date + link is non-negotiable; no "coming soon."
+## Events in the news (v12, 30 Nov 2026)
+No opportunities list. An event the NEWS announces (a tour, festival, summit or match
+in Jaipur, Rajasthan, Delhi or online) is a normal card in its section.
 
 ## Tone
 Direct, lightly witty, no hype and no doom. Business-trained generalist

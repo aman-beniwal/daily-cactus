@@ -45,6 +45,7 @@ AUTO_END = "<!-- AUTO-FEEDBACK:END -->"
 MIN_VOTES = 3
 LEAN_THRESHOLD = 0.7
 MAX_LINES = 5
+MAX_EXAMPLES = 5   # v12: headlines per liked/disliked line
 WINDOW_DAYS = 90
 LEDGER = ROOT / "feeds" / "votes.jsonl"
 SELECTIONS = ROOT / "selections"
@@ -91,8 +92,11 @@ def normalise(e: dict) -> dict:
     """Accept the old per-issue shape {story_id, vote} and the batch shape
     {id, vote, date, at}."""
     sid = e.get("story_id") or e.get("id") or ""
-    return {"story_id": resolve_front(sid), "vote": e.get("vote"),
-            "date": e.get("date") or sid[:10], "at": e.get("at", "")}
+    out = {"story_id": resolve_front(sid), "vote": e.get("vote"),
+           "date": e.get("date") or sid[:10], "at": e.get("at", "")}
+    if str(e.get("h") or "").strip():          # v12: votes carry a short headline
+        out["h"] = str(e["h"]).strip()[:80]
+    return out
 
 
 def update_ledger(events: list) -> list:
@@ -140,7 +144,15 @@ def summarize(events):
         elif (1 - up_ratio) >= LEAN_THRESHOLD:
             lines.append(f"- (feedback signal) less of **{section}** — "
                           f"{counts['up']}↑/{counts['down']}↓ in {WINDOW_DAYS} days")
-    return lines[:MAX_LINES]
+    lines = lines[:MAX_LINES]
+    # v12: concrete examples teach the editor topics, not just sections (newest first)
+    recent = sorted((e for e in events if e.get("h") and e.get("vote") in ("up", "down")),
+                    key=lambda e: e.get("at", ""), reverse=True)
+    for vote, word in (("up", "liked"), ("down", "disliked")):
+        hs = list(dict.fromkeys(e["h"] for e in recent if e["vote"] == vote))[:MAX_EXAMPLES]
+        if hs:
+            lines.append(f"- (feedback) recently {word}: " + " · ".join(f"\"{h}\"" for h in hs))
+    return lines
 
 
 def apply(taste_text: str, lines: list) -> str:

@@ -1,4 +1,4 @@
-# The Daily Cactus — Handbook (v11, updated 30 Nov 2026)
+# The Daily Cactus — Handbook (v12, updated 30 Nov 2026)
 
 The one document to open cold. Evidence and editorial reasoning live in
 `EDITORIAL_STANDARDS.md`; the routines' short rules live in `CLAUDE.md`.
@@ -12,7 +12,7 @@ The GitHub repo `aman-beniwal/daily-cactus` is the source of truth. Since 30 Nov
 
 ```mermaid
 flowchart LR
-  A["Fetch · 02:47 IST<br/>89 feeds + event boards"] --> B["Rank (code, free)<br/>dedup · repeats · PR flags · section fit<br/>→ ~150 candidates"]
+  A["Fetch · 02:47 IST<br/>104 feeds"] --> B["Rank (code, free)<br/>dedup · repeats · PR flags · section fit<br/>→ ~150 candidates"]
   B --> C["EDITOR · Opus<br/>scores every candidate, picks lead/front/sections"]
   C --> D["Full-text fetch (code)<br/>+ recovery for blocked outlets"]
   D --> E["WRITER · Sonnet<br/>first-principles cards"]
@@ -111,7 +111,7 @@ the best-scored readable story in its section, else shown as a one-liner. The
 lead must always be readable. Photos: the article's own preview image when the
 feed has none.
 
-## 4c. Opportunities: what gets picked (tell Claude to change any of this)
+## 4c. Opportunities (RETIRED from the paper 30 Nov 2026, v12; kept for history)
 Up to 6, each with a real date >= 2 days away. Priority: (1) AI builder meetups,
 hackathons, demo days in Jaipur / Delhi-NCR or online; (2) fellowships in tech
 policy, AI governance, climate, public policy; (3) founder / VC / startup
@@ -135,7 +135,7 @@ Bengaluru), Devpost, plus 3 Google News searches (festivals, fellowships, AI).
 
 | Path | What |
 |---|---|
-| `sources.yaml` | the 89 feeds, per section; every cut documented inline |
+| `sources.yaml` | the 104 feeds, per section; every cut documented inline |
 | `scripts/build_digest.py`, `scripts/editorial.py` | ranking, repeats, PR/format/section-fit flags, opportunity scoring |
 | `prompts/editor.md`, `prompts/writer.md` | the two model instructions (edit here — they're live) |
 | `scripts/newsroom.py` | the editor → fetch → writer run, fallbacks, usage guard |
@@ -292,3 +292,32 @@ paper never leads with them); GitHub's scheduler can start jobs up to ~2 h late.
 - Reviewed and deliberately NOT simplified: the pipeline, alarms and scripts (each
   piece fixes a real past failure). Later options: delete `trial/` after 20 Jan 2027;
   delete branch `v10-editor-patterns` (already merged).
+
+## 14. v12: a wider paper (30 Nov 2026) — plan + evidence in `docs/V12_PLAN.md`
+Owner feedback after 10 days of Undercurrents: too narrow, repeats, "Other takeaways" unclear,
+opportunities not useful. What changed:
+- **Breadth.** AI + startups + deep tech filled ~40% of cards (9-30 Nov). Section caps cut (AI 10->6,
+  Startups 9->6, Deep Tech and India Deep Tech 6->4), India 6->8, World 5->7, and code caps that family
+  at a third of the full cards (`TECH_SHARE` in `newsroom.py`). New sections **Rajasthan & Jaipur** and
+  **Sport**; more India feeds (ThePrint, NDTV, IE Explained, The Hindu education); Indian film/art and
+  events-in-the-news queries in Other Interests. The editor has floors (4 India, 3 world, 1-2 science,
+  1 sport or culture) when candidates allow.
+- **Repeats, three holes closed:** (1) the same article url is always a repeat, never a "follow-up"
+  (the rabi piece ran 29 and 30 Nov); (2) the final repeat check also reads earlier drafts not yet on
+  gh-pages (25 Nov repeated five 24 Nov stories when both were assembled in one run); (3) follow-ups now
+  reach the editor labelled `SEEN date: headline` (the label was never set) and the writer is told to lead
+  with what is new. The editor also sees the last 3 days' front pages and must not run a saga on autopilot.
+- **Undercurrents:** a thread shown as an item rests 2 days (`THREAD_COOLDOWN_DAYS`; the US chip-export
+  thread ran on 9 of 11 days). Chips, data centres and Nvidia count toward the 2-item AI cap. Writer must
+  name countries and actors and gloss jargon.
+- **"Other takeaways" retired** (lines lacked context, repeated across days, least grounded part).
+- **Opportunities & Events left the paper** (owner's call). `fetch_opportunities.py` still runs in
+  `fetch.yml` (unused) so it can seed a separate product; remove it from the workflow when that is decided.
+- **Cards:** every lead/front card shows its section tag and a place chip (`where`, written by the writer);
+  headlines must name the country. "Where the money went" shows where each company is based (`hq`).
+- **Ask ChatGPT / Claude / Copy** now send only the headline, link and summary; the reader types the question.
+- **Feedback button** no longer uses a label that does not exist, always copies the votes to the clipboard,
+  opens in the same tab on phones, and votes now carry a short headline that the weekly fold turns into
+  "recently liked / disliked" lines in TASTE.md.
+- **Intro skater** keeps one size (1.35x logo) from entry to landing.
+- **Feeds:** Indian Express India (failed on 26 of 30 days on GitHub: bot page) now comes via Google News.

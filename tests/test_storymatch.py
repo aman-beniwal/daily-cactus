@@ -108,6 +108,7 @@ def test_cluster_fetch_writer_assembly_round_trip(tmp_path, monkeypatch):
     monkeypatch.setattr(ae, 'load_refs_for_date', lambda date: refs)
     monkeypatch.setattr(ae, 'OUT_DIR', tmp_path / 'editions')
     monkeypatch.setattr(ae, 'EXISTING_EDITIONS_DIR', tmp_path / 'prior')
+    monkeypatch.setattr(ae, 'DRAFTS', tmp_path / 'no-drafts')
     monkeypatch.setenv('DC_SELECTED_DIR', str(selected_dir))
     monkeypatch.delenv('EDITIONS_DIR', raising=False)
     out = json.loads(ae.assemble_one(path, {}, '', None).read_text())
@@ -136,6 +137,7 @@ def test_repeat_memory_uses_published_bodies_with_exact_seven_day_window(tmp_pat
     newer = mem.check('AMD buys World Labs for $9B', 'AMD bought World Labs for $9 billion.')
     assert newer['followup']
     monkeypatch.setenv('EDITIONS_DIR', str(tmp_path))
+    monkeypatch.setattr(ae, 'DRAFTS', tmp_path / 'no-drafts')
     assert len(ae.published_memory('2026-10-05')) == 1
 
 
@@ -168,3 +170,28 @@ def test_shared_product_name_same_company():
     b = sm.fingerprint('Nvidia launches software to stop AI agents going rogue',
                        'Nvidia unveiled the Open Agent Safety Platform, an open-source tool.')
     assert sm.same_story(a, b) >= sm.MATCH
+
+
+def test_v12_same_url_is_always_a_repeat_and_unpublished_drafts_count(tmp_path, monkeypatch):
+    """30 Nov 2026: BigMint's rabi article ran on 29 and 30 Nov (same url; the feed
+    said "nearly 9%", the card "8.6%"). 25 Nov repeated five 24 Nov stories because
+    both papers were assembled in one run (24 Nov not yet on gh-pages)."""
+    import assemble_edition as ae
+    from editorial import RecentMemory
+    mem = RecentMemory()
+    url = 'https://example.com/rabi'
+    mem.add('2026-11-29', "India's rabi sowing is 8.6% behind last year", url,
+            text='Rabi acreage is 8.6% lower than last year.')
+    hit = mem.check("India's rabi acreage falls nearly 9% as weak monsoon hits sowing", '', url)
+    assert hit and hit['followup'] is False
+    drafts = tmp_path / 'drafts'; drafts.mkdir()
+    (drafts / '2026-11-24.json').write_text(json.dumps({'lead': {
+        'id': 'ai-0123456789', 'headline': "Amazon buys Decart's AI optimization tech for $7.5B",
+        'hook': 'Amazon agreed to buy Decart technology for $7.5 billion.'}}))
+    monkeypatch.setattr(ae, 'DRAFTS', drafts)
+    monkeypatch.setattr(ae, 'load_refs_for_date', lambda d: {'ai-0123456789': {'url': 'https://example.com/decart'}})
+    monkeypatch.setenv('EDITIONS_DIR', str(tmp_path / 'empty'))
+    mem2 = ae.published_memory('2026-11-25')
+    assert len(mem2) == 1
+    again = mem2.check('Amazon to buy Decart AI tech', '', 'https://example.com/decart')
+    assert again and not again['followup']
