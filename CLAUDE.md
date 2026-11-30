@@ -1,4 +1,4 @@
-# The Daily Cactus 🌵 — operational guide (v9, Oct 2026)
+# The Daily Cactus 🌵 — operational guide (v11, Nov 2026)
 
 A self-updating personal morning newspaper for one reader (Aman, Jaipur).
 GitHub Actions fetch and rank the news; two plain Claude calls on the owner's
@@ -6,8 +6,11 @@ subscription (editor, writer) pick and write it; code checks and publishes it
 to GitHub Pages. No laptop, no agent loop.
 
 > Humans: start with `HANDBOOK.md` (setup, operations, security, status).
-> Editorial evidence: `EDITORIAL_STANDARDS.md`. Latest plan/audit: `docs/V9_PLAN.md`.
+> Editorial evidence: `EDITORIAL_STANDARDS.md`. Undercurrents rules: `docs/UNDERCURRENTS.md`.
+> Plans: `docs/V9_PLAN.md`, `docs/V10_PLAN.md`, `docs/V11_THREADS_PLAN.md`.
 > History (routine era, v1-v7): `docs/archive/` — not how the system runs now.
+> The GitHub repo is the source of truth. The Mac folder is a git clone of it:
+> `git pull` before working, push from it when done. Never copy files in by hand.
 
 ## Pipeline
 ```
@@ -19,7 +22,7 @@ fetch.yml (cron 02:47 IST; GitHub starts it ~05:00-06:30)
 newsroom.yml -> scripts/newsroom.py
   EDITOR  prompts/editor.md   (one call: scores + picks; storymatch rejects duplicate picks)
   fetch_selected.py           (full text + recovery chain for blocked outlets)
-  WRITER  prompts/writer.md   (one call: hook/points/signal/editors_read JSON)
+  WRITER  prompts/writer.md   (one call: cards as hook/points + Undercurrents patterns/threads JSON)
   usage limit -> wait for reset, retry until 10:30 IST; still failing -> NO paper + alert issue
         |
 publish.yml -> assemble_edition.py (guardrails, duplicate guard, grounding check,
@@ -43,6 +46,10 @@ publish.yml -> assemble_edition.py (guardrails, duplicate guard, grounding check
 7. `assemble_edition.py` never silently deletes a correct story; guards WARN and log
    unless a rule above says otherwise (duplicates are dropped, logged).
 8. Changing `.github/workflows/` raises the GUARD alarm issue by design.
+9. **Don't touch the page animation** (`site/intro/`: paper-cactus intro, living sun,
+   logo replay, back-to-top skater, sparrows; Nov 2026, `RENDERER_NOTES.md`) unless asked.
+10. CI installs use `pip install --prefer-binary` (a brand-new source-only release
+   broke Tests on 29 Nov 2026). A failed install step: just re-run it.
 
 ## Settings (repo variables)
 `NEWSROOM_MODE` (live|trial) · `EDITOR_MODEL` / `WRITER_MODEL` · `EDITOR_EFFORT` /
@@ -62,3 +69,6 @@ never a repeat of the last 7 days, never the same story twice in one paper).
 `routine funding round`, rolled up in "Where the money went". Every paper shows
 three layers: L1 facts (hook/points), L2 pattern (`evidence_of`, "What's changing"
 block) and L3 force (`force`); pattern memory comes from the last 14 days of `drafts/`.
+**v11 threads:** Undercurrents statuses (New / Back again / Growing / Ongoing) come from
+60 days of `drafts/` AND `trial/drafts/` (`thread_ledger` in `newsroom.py`). Keep
+`trial/` until at least 20 Jan 2027, or thread history changes.

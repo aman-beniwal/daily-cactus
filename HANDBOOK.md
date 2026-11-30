@@ -1,9 +1,10 @@
-# The Daily Cactus — Handbook (v9, 5 Oct 2026)
+# The Daily Cactus — Handbook (v11, updated 30 Nov 2026)
 
 The one document to open cold. Evidence and editorial reasoning live in
 `EDITORIAL_STANDARDS.md`; the routines' short rules live in `CLAUDE.md`.
-The GitHub repo `aman-beniwal/daily-cactus` is the source of truth — the
-local folder on the Mac is an old partial copy; never push from it.
+The GitHub repo `aman-beniwal/daily-cactus` is the source of truth. Since 30 Nov
+2026 the Mac folder (`~/Claude/daily-cactus -claudecode`) is a git clone of it:
+`git pull` before working, push from it when done.
 
 ---
 
@@ -23,9 +24,8 @@ flowchart LR
   on GitHub Actions.
 - ~60k tokens in / ~16k out per paper (first real run, 23 Sep).
 - **LIVE since 25 Sep 2026** (`NEWSROOM_MODE=live`): the newsroom publishes the
-  real paper every morning. Your brother's two laptop tasks should be paused —
-  if they still run, their drafts are skipped (the date is already published)
-  but they waste his allowance.
+  real paper every morning. The old laptop routines are retired (no `claude/*`
+  branches since; checked 30 Nov 2026).
 
 ## 2. One-time setup (you)
 
@@ -54,20 +54,18 @@ flowchart LR
 | When (IST) | What | Where to look |
 |---|---|---|
 | ~02:47 (GitHub may start it up to 2 h late) | Fetch + rank | Actions → "Fetch RSS Feeds" |
-| right after | Newsroom (trial or live) | Actions → "Newsroom"; `?trial=<date>` |
-| ~11:10 | Brother's routines publish the live paper (until you switch) | the site |
-| 14:13 | Watchdog: is today's paper there? | Issues (you get an email) |
+| right after | Newsroom writes and publishes the paper | Actions → "Newsroom"; the site |
+| 11:13 (GitHub often starts it hours late) | Watchdog: is today's paper there? | Issues (you get an email) |
 
 Everything that goes wrong opens a GitHub **Issue** labelled `health`, and
 GitHub emails you. Issues are the dashboard.
 
-**Compare for 3-5 days:** `…/daily-cactus/?date=<date>` (live) vs
-`…/daily-cactus/?trial=<date>` (new). Judge: better picks? clearer writing?
-Then ask Claude to read `feeds/newsroom_log.jsonl` for the real token numbers.
+**Testing a change without publishing:** set Variables → `NEWSROOM_MODE` =
+`trial`; the paper then goes to `…/daily-cactus/?trial=<date>` only. Set it back
+to `live` after. Token numbers per day: `feeds/newsroom_log.jsonl`.
 
-**Switch to live:** Variables → `NEWSROOM_MODE` = `live`; then pause the two
-scheduled tasks on your brother's laptop. **Switch accounts later:** run step 3
-on the other account, replace the secret, update `TOKEN_SET_ON`.
+**Switch accounts:** run step 3 on the other account, replace the secret,
+update `TOKEN_SET_ON`.
 
 ## 4. Security & the token
 
@@ -143,8 +141,9 @@ Bengaluru), Devpost, plus 3 Google News searches (festivals, fellowships, AI).
 | `scripts/newsroom.py` | the editor → fetch → writer run, fallbacks, usage guard |
 | `scripts/fetch_selected.py` | full text + recovery for blocked outlets |
 | `scripts/assemble_edition.py` | guardrails + edition JSON (never rewrites a published date) |
-| `site/` | the page (`?date=`, `?trial=`) |
-| `.github/workflows/` | fetch · newsroom · publish · select (routines) · watchdog · guard · taste · audit |
+| `site/` | the page (`?date=`, `?trial=`); `site/intro/` = the opening animation |
+| `trial/` | trial papers; its drafts feed thread memory, keep until at least 20 Jan 2027 |
+| `.github/workflows/` | fetch · newsroom · publish · watchdog · guard · tests · taste · audit · prune_branches |
 | `feeds/newsroom_log.jsonl` | tokens per stage per day |
 
 ## 7. Standing decisions (don't relitigate)
@@ -165,7 +164,7 @@ Bengaluru), Devpost, plus 3 Google News searches (festivals, fellowships, AI).
 - **Gemini free tier: no** (inputs used for training + human review; adds a
   failure point; saves little).
 
-## 8. Status (24 Sep 2026)
+## 8. Status (24 Sep 2026; history — current state is in sections 10-12)
 
 **Done and live:** repeat filter restored; ranking v7 (section fit, PR flags,
 event-date opportunities, learned source weights); text recovery for blocked
@@ -174,7 +173,7 @@ Geopolitics, Work & Careers, Startups & Venture); 89 vetted feeds; v8 newsroom
 in trial; first-principles writing; security hardening (validated inputs,
 pinned CLI + deploy action); misuse alarms. 0 of 60 published editions changed.
 
-**Your to-do:** section 2 steps 1-6; compare trial vs live 3-5 days; switch.
+**Your to-do (done by 25 Sep):** section 2 steps 1-6; compare trial vs live; switch.
 Optional: remove your name/Jaipur/career targets from the public prompts;
 delete the old expired `GITHUB_TOKEN.local.md` in the local Mac folder.
 
@@ -283,3 +282,13 @@ paper never leads with them); GitHub's scheduler can start jobs up to ~2 h late.
   On 29 Nov, Tests failed because lxml 6.2.1 was on PyPI as source only for a few seconds and the runner
   tried to build it. Prefer-binary takes the newest version that has a ready-built package instead.
   If a run ever fails at the install step anyway, just re-run it.
+
+## 13. Housekeeping (30 Nov 2026)
+- Mac folder is now a git clone (old July copy kept beside it as
+  `daily-cactus (old July copy - backup)` until Aman deletes it).
+- Old routine-era README moved to `docs/archive/README_v4_routine_era.md`; new short README.
+- Removed `scripts/recover_editions.py` (July one-off, done) and a stray
+  `scripts/.github/` copy of an old workflow (GitHub never ran it).
+- Reviewed and deliberately NOT simplified: the pipeline, alarms and scripts (each
+  piece fixes a real past failure). Later options: delete `trial/` after 20 Jan 2027;
+  delete branch `v10-editor-patterns` (already merged).
