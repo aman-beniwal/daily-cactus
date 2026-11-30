@@ -374,10 +374,9 @@ def test_v8_newsroom():
     check("newsroom: front page capped at 8", len(sel["frontpage"]) <= 8)
     check("newsroom: lead never repeated in its section",
           all("ai-0" not in x["stories"] for x in sel["sections"]))
-    check("newsroom: unknown ids and non-opportunity 'opportunities' dropped",
-          sel["opportunities"] == ["opportunities-1"] and "nope" not in sel["sections"][0]["also"])
-    check("newsroom: structured opportunity date carried to the writer",
-          sel["opp_when"].get("opportunities-1") == "on 2026-10-01")
+    # v12 (30 Nov 2026): Opportunities left the paper (MAX_OPPS = 0), so none are picked.
+    check("newsroom: unknown ids dropped; no opportunities picked (retired in v12)",
+          not sel.get("opportunities") and "nope" not in sel["sections"][0]["also"])
     selected = {"stories": {"ai-0": {"text_source": "digest-extract"}, "ai-3": {"text_source": "full"}}}
     sel["lead_contenders"] = ["ai-0", "ai-3"]
     nr.promote_readable_lead(sel, selected)
