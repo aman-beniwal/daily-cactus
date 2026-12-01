@@ -17,14 +17,62 @@ on:
     # an odd minute dodges the top-of-hour queue. Everything is ready well
     # before a 06:00 IST routine even with a 2h delay.
     - cron: '17 21 * * *'
-  workflow_dispatch:   # lets you click "Run workflow" to test on demand
+    # v12.2 (1 Dec 2026): GitHub never started the 02:47 run on 1 Dec, and lags
+    # of 5-9 h had become normal. Two backup slots (05:17 and 06:47 IST) plus an
+    # outside alarm clock (cron-job.org -> workflow_dispatch, ~06:00 IST,
+    # HANDBOOK section 16). Whichever starts first makes the paper; the
+    # "gate" job below makes every later start a no-op.
+    - cron: '47 23 * * *'
+    - cron: '17 1 * * *'
+  workflow_dispatch:   # "Run workflow" button, and the outside alarm clock
+    inputs:
+      force:
+        description: 'Fetch even if today''s paper already exists (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
   issues: write   # A6: health-check issue on failure/empty digest
+  actions: read   # gate: is a newsroom run already in progress?
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
 
 jobs:
+  # v12.2: skip when today's paper is already made (draft on main or edition on
+  # gh-pages) or a newsroom run is still going (e.g. waiting for a usage-limit
+  # reset). A re-fetch then would rewrite feeds/refs/<date>.json under it.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is today's paper already made or in progress?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          T=$(TZ=Asia/Kolkata date +%F)
+          go=true
+          if [ "$FORCE" = "true" ]; then
+            echo "force=true: fetching anyway"
+          elif [ -f "drafts/$T.json" ]; then
+            echo "drafts/$T.json exists: today's paper is made"; go=false
+          elif git fetch -q --depth=1 origin gh-pages && git cat-file -e "FETCH_HEAD:editions/$T.json" 2>/dev/null; then
+            echo "editions/$T.json is on gh-pages: today's paper is published"; go=false
+          elif [ -n "$(gh run list -R "$GITHUB_REPOSITORY" -w newsroom.yml --json status --jq '.[] | select(.status != "completed") | .status')" ]; then
+            echo "a newsroom run is in progress or queued"; go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "### Fetch gate for $T: go=$go" >> "$GITHUB_STEP_SUMMARY"
+
   fetch:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

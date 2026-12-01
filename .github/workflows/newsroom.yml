@@ -46,12 +46,16 @@ jobs:
     # publishing a backup paper, so the job may legitimately run for hours.
     timeout-minutes: 330
     env:
-      HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
       MODE: ${{ github.event.inputs.mode || vars.NEWSROOM_MODE || 'trial' }}
     steps:
-      - name: No subscription token yet — skip
-        if: env.HAS_TOKEN != 'true'
-        run: echo "CLAUDE_CODE_OAUTH_TOKEN not set; newsroom skipped (the routines still publish)."
+      # v12.2: HAS_TOKEN is set here via GITHUB_ENV (not job env) so the
+      # "already made?" guard below can switch it off for the later steps.
+      - name: Token present?
+        env:
+          SECRET_SET: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          echo "HAS_TOKEN=$SECRET_SET" >> "$GITHUB_ENV"
+          [ "$SECRET_SET" = "true" ] || echo "CLAUDE_CODE_OAUTH_TOKEN not set; newsroom skipped."
 
       - uses: actions/checkout@v4
         if: env.HAS_TOKEN == 'true'
@@ -65,6 +69,21 @@ jobs:
         with:
           ref: gh-pages
           path: existing_editions
+
+      - name: Today's paper already made? (v12.2 backup-start guard)
+        # A late or backup fetch must not make a second paper. Only automatic
+        # starts are checked; "Run workflow" by hand always runs. Setting
+        # HAS_TOKEN=false makes every later step skip quietly. Safe under the
+        # concurrency queue: this runs only after any earlier newsroom ends.
+        if: env.HAS_TOKEN == 'true' && github.event_name == 'workflow_run'
+        run: |
+          T=$(TZ=Asia/Kolkata date +%F)
+          D=drafts; [ "$MODE" = "live" ] || D=trial/drafts
+          if [ -f "$D/$T.json" ] || { [ "$MODE" = "live" ] && [ -f "existing_editions/editions/$T.json" ]; }; then
+            echo "Today's paper ($T) already exists; skipping this run."
+            echo "### Skipped: today's paper ($T) already exists" >> "$GITHUB_STEP_SUMMARY"
+            echo "HAS_TOKEN=false" >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/setup-python@v5
         if: env.HAS_TOKEN == 'true'

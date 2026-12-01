@@ -53,7 +53,7 @@ flowchart LR
 
 | When (IST) | What | Where to look |
 |---|---|---|
-| ~02:47 (GitHub may start it up to 2 h late) | Fetch + rank | Actions → "Fetch RSS Feeds" |
+| ~02:47, backups 05:17 + 06:47, outside alarm ~06:00 (first to start wins; section 16) | Fetch + rank | Actions → "Fetch RSS Feeds" |
 | right after | Newsroom writes and publishes the paper | Actions → "Newsroom"; the site |
 | 11:13 (GitHub often starts it hours late) | Watchdog: is today's paper there? | Issues (you get an email) |
 
@@ -343,3 +343,27 @@ Owner's second round of feedback on v12. What changed:
 - **Back-to-top skater:** carries a visible "back to top" label; the ride climbs, rolls off the right edge,
   then comes back after the next scroll (checked on desktop and phone width).
 - **Tests:** `tests/test_v12.py` (recap, takeaway repeats, monthly check).
+
+## 16. Backup start times (1 Dec 2026, v12.2)
+
+**Why:** on 1 Dec GitHub never started the 02:47 fetch (nor any other scheduled
+job that day; no GitHub incident). Lags of 5-9 h had become normal. The paper was
+started by hand at 12:16 IST.
+
+**What runs now:** "Fetch RSS Feeds" can be started four ways: 02:47, 05:17 and
+06:47 IST (GitHub schedule) and ~06:00 IST by an outside alarm clock
+(cron-job.org calling GitHub's "Run workflow"). The first start makes the paper.
+Every later start is a no-op:
+- fetch's `gate` job skips when `drafts/<today>.json` is on main, today's edition
+  is on gh-pages, or a newsroom run is still going. `force: true` overrides it.
+- the newsroom skips automatic starts when today's draft/edition exists
+  ("Today's paper already made?" step). Runs started by hand always run.
+
+**Outside alarm clock (cron-job.org):** one job, daily 06:00 Asia/Kolkata,
+`POST https://api.github.com/repos/aman-beniwal/daily-cactus/actions/workflows/fetch.yml/dispatches`,
+body `{"ref":"main"}`, headers `Accept: application/vnd.github+json`,
+`Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28`.
+Token: fine-grained GitHub token, this repo only, permission **Actions: read and
+write**, nothing else; expires after a year at most, so renew it then
+(a failing job emails you from cron-job.org). A successful call returns 204.
+
