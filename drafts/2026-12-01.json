@@ -1,0 +1,589 @@
+{
+  "date": "2026-12-01",
+  "patterns": [
+    {
+      "name": "AI-enabled hacking is hitting governments",
+      "line": "Canada said it detected AI-enabled intrusions in its government networks, including its export-permit system, and may take public sites offline. UK PM Andy Burnham said AI tools enabled an attack on his welfare department.",
+      "evidence": [
+        "world-4870ed4bd6",
+        "ai-53dff0125d"
+      ],
+      "force": "technology",
+      "why": "AI shortens the time between finding a software flaw and exploiting it, so defenders get less time to patch. Governments and security firms bear the cost.",
+      "watch": "Whether Canada reports data stolen or names the attackers.",
+      "update": true,
+      "thread": {
+        "id": "t20261122-ai-hacking-fears-are-driving-cybersecurity",
+        "status": "ongoing",
+        "days": 3,
+        "days14": 3,
+        "weeks": 3,
+        "first": "2026-11-22",
+        "span_days": 9,
+        "prev": "2026-11-28"
+      }
+    },
+    {
+      "name": "RBI is expected to keep raising rates as growth and inflation both run hot",
+      "line": "India's economy grew 7.9% in July-September, above the 7.6% poll forecast, while retail inflation hit 6.09% in October. SBI Research now calls for a 50 basis point RBI hike in December.",
+      "evidence": [
+        "india-71d2cb29a4",
+        "global-economics-155fdd437c"
+      ],
+      "force": "capital",
+      "why": "Strong growth gives the RBI room to tighten. Borrowers pay more; savers and banks gain as credit growth runs at 19.3%.",
+      "watch": "The RBI's December policy decision.",
+      "update": true,
+      "thread": {
+        "id": "t20261116-energy-price-shock-is-forcing-india",
+        "status": "ongoing",
+        "days": 4,
+        "days14": 3,
+        "weeks": 3,
+        "first": "2026-11-16",
+        "span_days": 15,
+        "prev": "2026-11-27"
+      }
+    }
+  ],
+  "threads_touched": [
+    {
+      "thread": "t20261109-ai-chips-are-now-a-national",
+      "evidence": [
+        "deep-tech-975846fff6"
+      ]
+    },
+    {
+      "thread": "t20261126-us-replaces-struck-down-tariffs-with",
+      "evidence": [
+        "india-c79efc7a54"
+      ]
+    },
+    {
+      "thread": "t20261115-ai-hits-entry-level-jobs-first",
+      "evidence": [
+        "work-careers-fda58b1289"
+      ]
+    },
+    {
+      "thread": "t20261123-memory-chips-become-strategic-locked-in",
+      "evidence": [
+        "global-economics-9fd9150a2d"
+      ]
+    },
+    {
+      "thread": "t20261128-ai-risk-fears-are-pushing-leaders",
+      "evidence": [
+        "ai-53dff0125d"
+      ]
+    },
+    {
+      "thread": "t20261113-ai-is-now-solving-research-level",
+      "evidence": [
+        "ai-53dff0125d",
+        "world-02ef9ca9da"
+      ]
+    },
+    {
+      "thread": "t20261121-nvidia-faces-probes-over-china-chip",
+      "evidence": [
+        "ai-88f56ba250",
+        "world-72fb411c85",
+        "deep-tech-975846fff6"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "id": "deep-tech-389297aee4",
+      "line": "Beijing is copying US-style tech export controls on robots, where Chinese firms lead hardware. Buyers abroad may face licence delays and sourcing risk.",
+      "context": "China's Commerce Ministry will require export licences from Dec. 29 for large humanoid robots (80 kg or more with battery) and related software and know-how."
+    }
+  ],
+  "money": [
+    {
+      "id": "india-deep-tech-843fa8a205",
+      "company": "Astrobase Space Technologies",
+      "amount": "$75 million (about Rs 694 crore)",
+      "hq": "Bengaluru, India",
+      "sector": "Reusable rockets",
+      "line": "Builds medium-lift reusable rockets; Series A led by Peak XV Partners, with an ADIA subsidiary, Stargazer Fund and All In Capital."
+    }
+  ],
+  "lead": {
+    "id": "ai-53dff0125d",
+    "headline": "Anthropic says AI-found algorithm weakens its confidence in some post-quantum encryption",
+    "where": "Global",
+    "hook": "Anthropic said on Monday that an algorithm it built lowered its long-term confidence in two major post-quantum encryption standards, though it poses no practical threat today.",
+    "points": [
+      "Post-quantum encryption is designed to resist future quantum computers. It protects messages and financial data now from spies who might decrypt them years later.",
+      "Anthropic found the result with unreleased Claude models and says it tested whether it could become a practical attack on widely used schemes and found it could not.",
+      "Outside experts agree. KU Leuven's Bart Preneel called it a big theoretical result, but says many more breakthroughs would be needed for real-world impact.",
+      "A new Cryptography Incident Review Group said the attack will likely be improved soon. The key question is whether improvements make it practical.",
+      "The group urged firms to keep moving to post-quantum encryption at the highest security level they can support, since delay keeps older systems that need far fewer quantum resources to break.",
+      "Separately Anthropic imposed a 14-day waiting period before any new model is used to help build the next one."
+    ],
+    "key_stat": "2 standards · theoretical only",
+    "developing": true,
+    "evidence_of": "AI-enabled hacking is hitting governments",
+    "force": "technology"
+  },
+  "frontpage": [
+    {
+      "id": "world-02ef9ca9da",
+      "headline": "Anthropic unveils theoretical method against post-quantum encryption standards ML-KEM and ML-DSA",
+      "where": "Global",
+      "hook": "Anthropic published four research papers on an algorithm that could theoretically break ML-KEM and ML-DSA, two standards built to withstand quantum computers.",
+      "points": [
+        "Anthropic still calls both among the strongest encryption available, but says the results lower its confidence in structured lattices, the mathematics underneath them.",
+        "The US National Institute of Standards and Technology finalised the standards in 2024. Peikert of the University of Michigan says breaking them would need a galaxy-sized, perfectly efficient computer.",
+        "Experts say not to panic or delay upgrades: older systems like RSA are far easier for a quantum computer to break.",
+        "PQShield's Damien Stehle called the secret pre-sharing with a few experts and the US government chaotic, because it fuelled days of rumours."
+      ],
+      "key_stat": "4 papers"
+    },
+    {
+      "id": "deep-tech-389297aee4",
+      "headline": "China to require export licences for large humanoid robots and related technology",
+      "where": "China",
+      "hook": "From Dec. 29, China will require licences to export humanoid robots weighing at least 80 kg with battery, plus related software and know-how, citing national security.",
+      "points": [
+        "Covered: legged or wheeled robots of 80 kg or more with battery (65 kg without), those working in extreme heat or cold, or moving faster than set speeds, plus certain joints.",
+        "Software is covered too: data acquisition and model training systems, and operating systems for legged robots with dexterous hands.",
+        "Unitree's R1 weighs under 30 kg, yet its stock fell more than 8% in early trading amid broad China market declines. UBTech fell more than 3%.",
+        "The US FCC restricted imports of humanoids in late July on cybersecurity grounds. China separately issued guidelines for 'smart robots' stressing human control."
+      ],
+      "key_stat": "Effective Dec. 29"
+    },
+    {
+      "id": "india-71d2cb29a4",
+      "headline": "India's economy grows 7.9% in July-September, giving the RBI room to raise rates",
+      "where": "India",
+      "hook": "India's GDP grew 7.9% in the second quarter, above the 7.6% Reuters poll and the previous quarter's 7.8%, while inflation has risen 12 months straight.",
+      "points": [
+        "Growth came mainly from finance, real estate, IT and professional services. Private consumption, the largest share, grew 7.1%.",
+        "Retail inflation hit 6.09% in October, above the RBI's 6% upper limit, on food and transport costs.",
+        "The RBI raised the repo rate (its lending rate to banks) 25 basis points last month, the first hike since 2023, and is widely expected to hike again in December.",
+        "HSBC expects inflation near 6% until mid-2027 and at least 50 basis points more in hikes. Businesses are passing costs on, and rural demand is slowing."
+      ],
+      "key_stat": "7.9% GDP growth",
+      "evidence_of": "RBI is expected to keep raising rates as growth and inflation both run hot",
+      "force": "capital"
+    },
+    {
+      "id": "india-a1e8427e05",
+      "headline": "NCP (SP) MLA alleges MPs offered up to ₹130 crore ahead of India's delimitation bill vote",
+      "where": "India",
+      "hook": "NCP (SP) MLA Rohit Pawar alleged that three MPs were offered ₹90 crore to ₹130 crore each, paid in two instalments, before the vote on the delimitation bill.",
+      "points": [
+        "The claim is an allegation from Pawar, who opposes his party's support for the bill. He offered no evidence in the text.",
+        "The Constitution (132nd Amendment) Bill, 2026 would raise the Lok Sabha's maximum strength to 850, with up to 815 from states and 35 from Union Territories.",
+        "It would also lift the ceiling for a state assembly from 500 to 650, a 50% increase in seats.",
+        "The vote was scheduled for 4 p.m. NCP (SP) MP Amar Kale has said he will not support the bill."
+      ],
+      "key_stat": "₹90-130 crore alleged per MP"
+    },
+    {
+      "id": "world-874dfbffe6",
+      "headline": "Philippines' ex-president Duterte pleads not guilty as ICC trial begins over drug-war killings",
+      "where": "Philippines",
+      "hook": "Rodrigo Duterte, 81, became the first Asian leader tried at the International Criminal Court, pleading not guilty to three charges of crimes against humanity.",
+      "points": [
+        "The court will examine 56 incidents of murder and attempted murder, with 86 deaths, from 2011 to 2019. Prosecutors say these are a fraction of the total.",
+        "Police counted over 6,000 drug-war deaths; independent groups estimate up to 30,000. Prosecutors say he created death squads as Davao mayor and took the policy national.",
+        "Prosecutors will call about 100 witnesses. The defence says the killings are not crimes against humanity and cites his poor health.",
+        "If convicted he faces up to life in prison and can appeal. The ICC is under US sanctions imposed by Trump."
+      ],
+      "key_stat": "100 witnesses"
+    },
+    {
+      "id": "world-4870ed4bd6",
+      "headline": "Canada detects AI-enabled cyber intrusion, may take public websites offline",
+      "where": "Canada",
+      "hook": "Canada's government said unauthorised activity over several weeks, apparently using AI tools, may force some public websites offline while it installs patches.",
+      "points": [
+        "Foreign minister Anita Anand said the foreign ministry found a breach on 25 November in its export-permit system, restored on Saturday.",
+        "The government has not named the attackers or said if data was stolen.",
+        "The Canadian Centre for Cyber Security says AI helps attackers find and use known weaknesses faster, leaving less time to respond.",
+        "UK PM Andy Burnham said AI tools enabled an attack on his government's welfare and pensions department last week. Last month hackers stole $6bn from Binance."
+      ],
+      "key_stat": "Breach found Nov. 25",
+      "evidence_of": "AI-enabled hacking is hitting governments",
+      "force": "technology"
+    },
+    {
+      "id": "indian-startups-fa052a0598",
+      "headline": "OpenAI challenges Indian copyright jurisdiction over AI training in ANI case",
+      "where": "India",
+      "hook": "OpenAI told the Delhi High Court on November 21 that Indian copyright law cannot cover AI training on servers abroad; the appeal is set for December 5.",
+      "points": [
+        "OpenAI is challenging only one part of the court's July ruling: that Indian law applies because content was accessed from India.",
+        "That July ruling also found OpenAI's use of ANI content fell under the research fair-dealing exemption at this early stage, and refused an immediate ban.",
+        "ANI says training begins when OpenAI collects content from its Indian website. ANI sued in November 2024.",
+        "India has over 100 million ChatGPT users. If OpenAI wins, Indian publishers may find it harder to block training use."
+      ],
+      "key_stat": "Hearing Dec. 5"
+    },
+    {
+      "id": "global-economics-9fd9150a2d",
+      "headline": "South Korea's November exports nearly double on chip demand",
+      "where": "South Korea",
+      "hook": "South Korea's working-day-adjusted exports rose 95.9% in November from a year earlier, driven by semiconductor demand despite market worries over AI spending.",
+      "points": [
+        "Shipments reached $121.6 billion, compared with $115.4 billion in October.",
+        "Concerns about the sustainability of AI investment have roiled financial markets."
+      ],
+      "key_stat": "+95.9% y/y"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "india",
+      "stories": [
+        {
+          "id": "india-c79efc7a54",
+          "headline": "India-US trade deal may be announced at G20 on December 14-15",
+          "where": "India",
+          "hook": "A US-India trade deal could be declared substantially concluded at the G20 summit on December 14-15, says analyst Mark Linscott, with only a few hard issues left.",
+          "points": [
+            "A US Trade Representative team, led by chief negotiator Brendan Lynch, is in New Delhi finalising the remaining issues.",
+            "Proposed US tariffs add urgency: India could face up to 25%, or 17% with an interim deal, with exceptions.",
+            "Without a deal, textiles, leather goods, marine products such as frozen shrimp, some farm products and toys are most exposed."
+          ],
+          "key_stat": "25% vs 17% tariff"
+        },
+        {
+          "id": "india-a32f9adf61",
+          "headline": "NIMHANS study: 31 of 48 mental health AI chatbots in India have safety gaps",
+          "where": "India",
+          "hook": "Researchers at NIMHANS found 31 of 48 mental health chatbot apps available to Indian users had at least one safety concern.",
+          "points": [
+            "More than half failed to reliably detect or respond to expressions of suicidal thoughts.",
+            "Nine gave no crisis helpline numbers or listed invalid ones.",
+            "Fewer than half offered valid, India-specific helplines along with immediate safety measures.",
+            "Young adults and first-time help-seekers use them for anonymity, low cost and round-the-clock access."
+          ],
+          "key_stat": "31 of 48 apps"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "global-economics",
+      "stories": [
+        {
+          "id": "global-economics-155fdd437c",
+          "headline": "SBI Research calls for 50 bps RBI rate hike in December, sees 7.7% FY27 growth",
+          "where": "India",
+          "hook": "SBI Research raised its FY27 growth forecast to 7.7% from 7.3% and called for a 50 basis point RBI rate hike in December.",
+          "points": [
+            "It says expansion makes this the best time to tighten, citing leading indicators up about 87% in October.",
+            "In Q2, exports grew 15.3% and investment 10.4%. Agriculture slowed to 2.1% and mining fell 5.2%.",
+            "Bank credit grew 19.3% in the fortnight to November 15, against 11.6% a year earlier.",
+            "The manufacturing deflator turned positive at 2.5% from minus 1.4%, which SBI expects to continue as costs pass into prices."
+          ],
+          "key_stat": "50 bps hike call",
+          "evidence_of": "RBI is expected to keep raising rates as growth and inflation both run hot",
+          "force": "capital"
+        },
+        {
+          "id": "global-economics-a82e114290",
+          "headline": "India's ED raids four Bengaluru sites in stablecoin remittance probe, Aspora and Dodo Payments named",
+          "where": "India",
+          "hook": "India's Enforcement Directorate searched four Bengaluru premises on November 26-27 and estimates about ₹4,000 crore moved through Aspora in alleged violation of foreign exchange law (FEMA).",
+          "points": [
+            "ED says Aspora converted overseas customers' payments into stablecoins, sold them for rupees on Indian crypto platforms, and paid beneficiaries. Aspora says these are allegations, not findings.",
+            "Dodo Payments' operator is neither FEMA-authorised nor an authorised cross-border payment aggregator, ED says. It allegedly collected via two paper entities in the US and UK run from Bengaluru.",
+            "Two individuals allegedly traded on Binance and KuCoin and bought undisclosed Dubai property."
+          ],
+          "key_stat": "~₹4,000 crore"
+        },
+        {
+          "id": "global-economics-eb237643ea",
+          "headline": "China, US and India generated more electricity in 2025 than the rest of the world combined",
+          "where": "Global",
+          "hook": "The world generated 31.8 trillion kWh in 2025, more than double 2000's 15.1 trillion, and China, the US and India made 17.3 trillion of it.",
+          "points": [
+            "China produced 10.7 trillion kWh, growing 9% a year since 2000, and the US 4.5 trillion. India produced 2.1 trillion, with 70% from coal.",
+            "US generation grew under 1% a year in 2000-2020 but 2% in 2020-2025, much of it from commercial demand including data centres.",
+            "Renewables rose to 34% of world generation in 2025, passing coal, which fell from a 41% peak in 2007 to 33%."
+          ],
+          "key_stat": "31.8 trillion kWh"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "world",
+      "stories": [
+        {
+          "id": "world-2beb843ef7",
+          "headline": "North Korea's Kim Jong-un makes first state visit to China, ahead of the G20",
+          "where": "China",
+          "hook": "Kim Jong-un is in Beijing for the first North Korean leader's state visit since 1982, his second Xi meeting this year.",
+          "points": [
+            "He arrived by train with Foreign Minister Choe Son Hui and is expected to stay two days. China had not used the 'state visit' label for him before.",
+            "South Korea's spy agency says the two will coordinate messages toward the US before the G20 summit in Florida in two weeks.",
+            "China was 98.2% of North Korea's recorded trade in 2025. Kim has leaned on Russia but is now rebuilding ties with China.",
+            "Analysts say a Trump-Kim meeting is unlikely soon. Watch whether China accepts North Korea's nuclear status."
+          ],
+          "key_stat": "98.2% of trade with China"
+        },
+        {
+          "id": "world-72fb411c85",
+          "headline": "US warns firms in China of deteriorating business climate amid Nvidia scandal",
+          "where": "US",
+          "hook": "The State Department, Homeland Security and US Trade Representative warned American firms that six Chinese decrees create risks of asset seizure and executive travel bans.",
+          "points": [
+            "Decrees could block moving supply chains out of China, seize assets of firms complying with foreign sanctions, and ban executives from leaving China over alleged export violations.",
+            "Others punish actions China sees as discriminating against its outbound investment and invalidate chip-design IP protections.",
+            "Nvidia CEO Jensen Huang testifies to Congress from Tuesday on chip diversion; he resigned after an affair with a Megaspeed executive, then resumed leading Nvidia.",
+            "Trump hosts Xi at the G20 in Miami in mid-December. Officials say the warning is not tied to Nvidia."
+          ],
+          "key_stat": "6 decrees"
+        },
+        {
+          "id": "world-b88e6255bb",
+          "headline": "Russia proposes local ceasefire to repair Zaporizhzhia nuclear plant power line",
+          "where": "Ukraine",
+          "hook": "Rosatom's chief proposed a local ceasefire from December 5 to repair the Ferrosplavna power line to the Russian-held Zaporizhzhia nuclear plant.",
+          "points": [
+            "Emergency generators are keeping six reactors cool at the plant.",
+            "Ukraine has not yet responded, Rosatom said."
+          ],
+          "key_stat": "6 reactors on generators"
+        }
+      ],
+      "also": [
+        {
+          "id": "world-2ab2a94cee",
+          "line": "A US federal judge paused the firing squad execution of Fort Hood attacker Nidal Hasan, set for Thursday, so he can file a habeas corpus challenge; the Justice Department has appealed."
+        }
+      ]
+    },
+    {
+      "slug": "science-mind",
+      "stories": [
+        {
+          "id": "science-mind-bf105b925c",
+          "headline": "Princeton builds computer from living neurons embedded in electronics",
+          "where": "US",
+          "hook": "Princeton researchers grew tens of thousands of living neurons through a 3D electronic mesh and trained it to tell electrical pulse patterns apart.",
+          "points": [
+            "Earlier work used flat dish cultures or clusters stimulated from outside; here electrodes sit inside the network, allowing more precise monitoring and stimulation.",
+            "It distinguished patterns differing in spatial arrangement and in timing. The team tracked it for over six months.",
+            "Researcher Tian-Ming Fu says brains use about one millionth of the power of AI systems for similar tasks.",
+            "Published in Nature Electronics; the device may also help study neurological disease."
+          ],
+          "key_stat": "~1/1,000,000 the power"
+        },
+        {
+          "id": "science-mind-1ad91181e9",
+          "headline": "Skull study suggests human brain growth was driven by chance and constraints, not steady selection",
+          "where": "Global",
+          "hook": "An analysis of 87 Homo fossil skulls finds that brain expansion and face shrinkage fit neutral evolution and long stasis better than steady natural selection.",
+          "points": [
+            "Researchers compared 3D skull measurements against six evolutionary models. Genus Homo appeared about 2.5 million years ago.",
+            "Brain growth in Homo heidelbergensis, Neanderthals and Homo sapiens may have happened when limits eased, possibly through cultural innovation.",
+            "The authors say selection still mattered; the better question is when populations broke free of constraints."
+          ],
+          "key_stat": "87 fossils"
+        },
+        {
+          "id": "science-mind-9fe21d75bf",
+          "headline": "OpenAI analysis: scientists mostly use ChatGPT for reading, writing and idea generation",
+          "where": "Global",
+          "hook": "OpenAI analysed 580,000 messages from 1,819 scientists and found over two-thirds used ChatGPT to generate ideas; the study is not peer reviewed.",
+          "points": [
+            "More than half the average scientist's messages concerned reading and writing. Ethicist Sebastian Porsdam Mann notes few disclose this use despite journal policies.",
+            "Surveyed scientists said tasks ran nearly twice as fast, but self-reported gains are questioned. About 45% said they had to check or correct outputs.",
+            "Critics worry AI ideation steers research toward popular topics."
+          ],
+          "key_stat": "580,000 messages"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "ai",
+      "stories": [
+        {
+          "id": "ai-88f56ba250",
+          "headline": "Malaysia asks US for list of Nvidia chip buyers to enforce export curbs",
+          "where": "Malaysia",
+          "hook": "Malaysia's trade minister told parliament he does not even know who is importing Nvidia's AI chips and has asked the US for a buyer list.",
+          "points": [
+            "Officials need the data to build a public registry and track whether equipment is re-shipped elsewhere.",
+            "In November the US required permission for advanced chip shipments to four Southeast Asian countries, and announced a coming clampdown on data centres giving Chinese firms remote access.",
+            "The US also blacklisted an Alibaba Singapore subsidiary and Megaspeed-linked entities.",
+            "The minister told data centre operators to proceed: only the most advanced US chips are restricted."
+          ],
+          "key_stat": "4 SE Asian countries need permission"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "deep-tech",
+      "stories": [
+        {
+          "id": "deep-tech-975846fff6",
+          "headline": "JPMorgan: US chip curbs may speed China's push for homegrown AI chips",
+          "where": "China",
+          "hook": "JPMorgan expects locally made chips to meet about 80% of China's AI infrastructure demand by 2028, up from about 40% in 2025.",
+          "points": [
+            "Investors are returning to Chinese chip stocks as banks bet US curbs speed self-reliance.",
+            "JPMorgan says domestic suppliers could capture demand that previously went abroad, and the likely winners have shifted."
+          ],
+          "key_stat": "40% → 80% by 2028"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "india-deep-tech",
+      "stories": [
+        {
+          "id": "india-deep-tech-a48d36488c",
+          "headline": "Pakistan builds a conventional rocket force and Fatah missile family after Operation Sindoor",
+          "where": "Pakistan",
+          "hook": "Pakistan has tested Fatah-series missiles repeatedly, including the Fatah-III supersonic cruise missile this month, under its Army Rocket Force Command created after the 87-hour May 2025 conflict with India.",
+          "points": [
+            "The ARFC runs conventional missiles, separate from nuclear command. ThePrint says Pakistan could not prevent Indian conventional strikes despite nuclear threats, so it is widening its conventional arsenal.",
+            "Four Fatah types: Fatah-I (70-140 km guided rockets), Fatah-II (400 km), Fatah-III (supersonic cruise, range undisclosed) and Fatah-IV (reported 750 km cruise missile).",
+            "Fatah-III is meant to close the BrahMos gap with India; analysts speculate about Chinese inputs.",
+            "Fatah-II was deployed in Operation Sindoor but intercepted by Indian forces."
+          ],
+          "key_stat": "4 Fatah variants"
+        }
+      ],
+      "also": [
+        {
+          "id": "ai-2ad5c1f13a",
+          "line": "UK quantum error-correction start-up Riverlane is valued at $1.2 billion after a round led by Planet First Partners, with Nvidia, AMD Ventures and Rigetti; it has raised over $250 million in total."
+        }
+      ]
+    },
+    {
+      "slug": "indian-startups",
+      "stories": [],
+      "also": [
+        {
+          "id": "indian-startups-b2a791c8bd",
+          "line": "AI radiology start-up Qure.ai's FY26 revenue fell 31.4% to Rs 120.4 crore from Rs 175.5 crore, while losses widened about 2.5X to Rs 223 crore on higher operating costs."
+        }
+      ]
+    },
+    {
+      "slug": "climate-energy",
+      "stories": [
+        {
+          "id": "climate-energy-3d49f38808",
+          "headline": "India to decide this week whether imported solar cells can still be used in modules",
+          "where": "India",
+          "hook": "India's clean energy secretary said a decision is due this week on whether imported solar cells in modules stay allowed beyond December 31.",
+          "points": [
+            "The decision covers whether current provisions allowing imported cells continue past the end of the year."
+          ],
+          "key_stat": "Deadline Dec. 31"
+        }
+      ],
+      "also": [
+        {
+          "id": "climate-energy-a744dc10c5",
+          "line": "India's solar cell and module imports fell nearly 60% quarter on quarter in Q3 2026, the first full quarter after the ALMM List II rule for solar cells took effect on June 1."
+        },
+        {
+          "id": "climate-energy-ccb62f8391",
+          "line": "Spain's centre-left government under Pedro Sánchez is set to be replaced by a right-wing coalition after a snap election, likely meaning considerable change in climate and energy policy (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "health-tech",
+      "stories": [
+        {
+          "id": "health-tech-99a6ec5349",
+          "headline": "Summit's lung cancer drug ivonescimab beats Merck's Keytruda in US-Europe head-to-head trial",
+          "where": "US",
+          "hook": "Summit Therapeutics says ivonescimab plus chemotherapy cut the risk of progression or death by 30% against Keytruda plus chemotherapy in squamous lung cancer.",
+          "points": [
+            "This is the first head-to-head win over Keytruda outside China, where the drug was developed. The trial, HARMONi-3, ran in the US and Europe.",
+            "Median progression-free survival improved by four months, the company says, giving no further details."
+          ],
+          "key_stat": "30% lower risk"
+        },
+        {
+          "id": "health-tech-f69fd0c4ca",
+          "headline": "Sara Brenner named acting FDA commissioner as the US agency seeks stability",
+          "where": "US",
+          "hook": "Health secretary Robert F. Kennedy Jr. named Sara Brenner, an ally of the MAHA movement, acting FDA head, replacing Kyle Diamantas, who resigns effective Dec. 4.",
+          "points": [
+            "Nominee Heidi Overton was withdrawn earlier this month after clashing with the MAHA movement and Senate health committee members. The FDA has had no permanent commissioner since Marty Makary resigned in May.",
+            "Brenner was previously deputy commissioner; in April 2025 she delayed a Novavax Covid shot decision. Oncologist Jeff Vacirca joins as deputy commissioner for drugs.",
+            "With Democrats taking the Senate in January, confirming a permanent commissioner looks unlikely. Acting heads can typically serve 210 days."
+          ],
+          "key_stat": "210-day acting limit"
+        }
+      ],
+      "also": [
+        {
+          "id": "health-tech-5ad5c09f1b",
+          "line": "Tamil Nadu signed an MoU with US medtech firm Intuitive for ₹820 crore to build its first India unit making robotic-assisted surgical systems (summary from limited source text)."
+        },
+        {
+          "id": "health-tech-d42550a108",
+          "line": "AIIMS Delhi performed India's first robotic-guided deep brain stimulation surgery for Parkinson's, led by neurosurgery head Dr P Sarat Chandra (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "work-careers",
+      "stories": [
+        {
+          "id": "work-careers-fda58b1289",
+          "headline": "Randstad: 90% of Indian employers expand tech teams for AI, but 44% hire fewer junior developers",
+          "where": "India",
+          "hook": "Randstad's survey finds 90% of Indian employers are expanding tech teams for AI, yet 44% hire fewer junior developers than two years ago.",
+          "points": [
+            "India ranks second globally on expansion, behind the US at 93% and ahead of the 86% global average.",
+            "72% of employers say AI tools cost about the same or more than junior staff for similar work. Only 41% report returns above implementation costs.",
+            "AI-qualified developers in India can earn over twice entry-level pay; the global premium is up to 79%.",
+            "73% rely mainly on contract talent for AI skill gaps; 98% fund pathways to move IT staff into AI roles.",
+            "The survey covers 1,100 decision-makers across 11 markets, interviewed in August 2026."
+          ],
+          "key_stat": "44% hiring fewer juniors"
+        }
+      ],
+      "also": [
+        {
+          "id": "work-careers-de349f4acd",
+          "line": "OpenAI India is hiring across policy, enterprise sales, venture partnerships and HR, said managing director Prabhjeet Singh, as it builds its local presence (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "rajasthan",
+      "stories": [
+        {
+          "id": "rajasthan-bdd1a19f60",
+          "headline": "Rajasthan's RAPP-8 reactor at Rawatbhata reaches first criticality",
+          "where": "Rajasthan",
+          "hook": "RAPP-8, India's fourth indigenous 700 MW pressurised heavy water reactor, reached first criticality at Rawatbhata, PM Narendra Modi said on X.",
+          "points": [
+            "Modi says it moves India toward 100 GW of nuclear capacity by 2047.",
+            "He credited scientists at the Department of Atomic Energy and NPCIL."
+          ],
+          "key_stat": "700 MW"
+        }
+      ],
+      "also": [
+        {
+          "id": "rajasthan-c19ccc0b97",
+          "line": "After the Supreme Court refused immediate protection, Rajasthan High Court hears IAS officer Shikhar Agrawal's plea against an ACB FIR over alleged benefits from 64 resort villas; his IPS wife was placed under APO (summary from limited source text)."
+        }
+      ]
+    }
+  ],
+  "opportunities": []
+}
