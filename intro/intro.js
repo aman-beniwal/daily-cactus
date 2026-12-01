@@ -1,6 +1,8 @@
 /* ================================================================
-   Daily Cactus intro: a paper cactus skates in, ollies, lands on the
-   masthead logo and pops into it. Plays on every page load (~2.2 s).
+   Daily Cactus intro: a paper cactus skates in on one straight line
+   along the logo's base, stops on the logo and pops into it.
+   (1 Dec 2026: the old ollie arc lifted the head off the top of phone
+   screens, so the ride is now flat, with no jump and no tilt.) Plays on every page load (~2.2 s).
    The page is readable the whole time.
 
    TO REMOVE IT: delete the three lines marked "cactus intro" in
@@ -11,8 +13,10 @@
    ================================================================ */
 const SETTINGS = {
   enabled: true,
-  skaterSize: 1.35,    // skater height, x logo height. ONE size for the whole ride (30 Nov 2026:
+  skaterSize: 1.15,    // skater height, x logo height. ONE size for the whole ride (30 Nov 2026:
                        // it used to ride in at 1.7 and shrink to 1.15 mid-air, which looked wrong)
+                       // 1 Dec 2026: 1.35 -> 1.15, and capped so the head never leaves the screen
+  topGap: 8,           // px the skater's head always keeps from the top of the screen
   speed: 1,            // 1 = normal, 2 = twice as fast, 0.5 = half speed
   fps: 12,             // stop-motion steps per second
   swingSun: true,      // sun swings into its corner
@@ -53,60 +57,51 @@ const SETTINGS = {
     const L = logo.getBoundingClientRect(), Wr = word.getBoundingClientRect();
     logo.style.animation = "none"; logo.style.visibility = "hidden";   // hold the logo until the pop
 
-    // One size from entry to landing; only the final paper puff shrinks it into the logo.
-    const Hbig = L.height * SETTINGS.skaterSize;
-    const Hland = Hbig;
+    // One straight line: ride in along the logo's base, stop on the logo, pop.
+    const landY = L.bottom + sy;                         // pot bottom = the ride line
+    const landX = L.left + L.width / 2 + sx;
+    // One size for the whole ride, never taller than the room above the ride line.
+    const H = Math.max(12, Math.min(L.height * SETTINGS.skaterSize, landY - sy - SETTINGS.topGap));
     // Enter from the screen edge on the logo's outer side, so the skater never crosses the title.
     const logoRight = (L.left + L.width / 2) >= (Wr.left + Wr.width / 2);
     const dir = logoRight ? -1 : 1;                      // -1 = moving left (sprite mirrored)
-    const landY = L.bottom + sy;                         // pot bottom
-    const landX = L.left + L.width / 2 + sx;
-    const rideY = Math.max(landY, sy + Hbig + 6);        // ride low enough that the big skater fits on screen
-    const startX = logoRight ? sx + innerWidth + Hbig * 0.6 : sx - Hbig * 0.6;
-    const popX = landX - dir * Math.max(Hbig * 1.3, L.width * 2.5);    // take-off point
-    const peakY = Math.max(sy + Hland + 4, Math.min(rideY, landY) - Hland * 0.6);
+    const startX = logoRight ? sx + innerWidth + H * 0.6 : sx - H * 0.6;
 
     const sk = document.createElement("img");
     sk.className = "dc-skater"; sk.alt = ""; sk.setAttribute("aria-hidden", "true");
     sk.src = FRAMES[0];
     document.body.appendChild(sk);
 
-    const T = { cruise: 650, crouch: 160, air: 600, land: 160, tada: 280, puff: 340 };
+    const T = { ride: 1150, brake: 200, tada: 300, puff: 340 };
     for (const k in T) T[k] /= SPEED;
-    const t1 = T.cruise, t2 = t1 + T.crouch, t3 = t2 + T.air, t4 = t3 + T.land, t5 = t4 + T.tada, t6 = t5 + T.puff;
-    const ease = x => 1 - Math.pow(1 - x, 2);
+    const t1 = T.ride, t2 = t1 + T.brake, t3 = t2 + T.tada, t4 = t3 + T.puff;
+    const ease = x => 1 - Math.pow(1 - x, 2);           // slows down as it reaches the logo
     const step = STEP / SPEED;
     let start = null, raf = 0, finished = false, popped = false;
 
     function setPose(i) { if (sk.dataset.f != i) { sk.src = FRAMES[i - 1]; sk.dataset.f = i; } }
     // (x, y) = board bottom-centre on the page; h = skater height; mirrored when moving left
-    function place(x, y, h, rot = 0, sqY = 1) {
+    function place(x, y, h, sqY = 1) {
       const w = h * FRAME_RATIO;
       sk.style.width = w + "px"; sk.style.height = h + "px";
-      sk.style.transform = `translate(${x}px, ${y}px) rotate(${rot * dir}deg) scale(${dir}, ${sqY}) translate(${-w * ANCHOR_X}px, ${-h}px)`;
+      sk.style.transform = `translate(${x}px, ${y}px) scale(${dir}, ${sqY}) translate(${-w * ANCHOR_X}px, ${-h}px)`;
     }
 
     function frame(now) {
       if (start === null) start = now;
       const t = Math.floor((now - start) / step) * step;          // stepped time: stop-motion feel
-      if (t < t1) {                                                  // ride in, pushing
-        place(startX + (popX - startX) * ease(t / t1), rideY, Hbig);
-        setPose(Math.floor(t / (125 / SPEED)) % 2 ? 1 : 2);
-      } else if (t < t2) {                                           // crouch
-        place(popX, rideY, Hbig); setPose(3);
-      } else if (t < t3) {                                           // ollie: arc to the logo, shrinking
-        const p = (t - t2) / T.air;
-        const y = (1 - p) * rideY + p * landY - 4 * (Math.min(rideY, landY) - peakY) * p * (1 - p);
-        place(popX + (landX - popX) * p, y, Hbig + (Hland - Hbig) * p, p < 0.5 ? -8 * (1 - 2 * p) : 6 * (2 * p - 1));
-        setPose(p < 0.22 ? 4 : p < 0.62 ? 5 : 6);
-      } else if (t < t4) {                                           // land with a squash
-        place(landX, landY, Hland, 0, 0.9); setPose(7);
-      } else if (t < t5) {                                           // ta-da
-        place(landX, landY, Hland); setPose(8);
-      } else if (t < t6) {                                           // paper puff, becomes the logo
-        if (!popped) { popped = true; puff(landX, landY - L.height * 0.55, Hland); revealLogo(); }
-        const p = (t - t5) / T.puff;
-        place(landX, landY, Hland * Math.max(0.01, 1 - p * 1.6)); sk.style.opacity = Math.max(0, 1 - p * 2);
+      if (t < t1) {                                                  // ride in on one line, pushing
+        const p = t / t1;
+        place(startX + (landX - startX) * ease(p), landY, H);
+        setPose(p > 0.8 ? 1 : Math.floor(t / (125 / SPEED)) % 2 ? 1 : 2);
+      } else if (t < t2) {                                           // brake on the logo, small squash
+        place(landX, landY, H, 0.92); setPose(3);
+      } else if (t < t3) {                                           // ta-da
+        place(landX, landY, H); setPose(8);
+      } else if (t < t4) {                                           // paper puff, becomes the logo
+        if (!popped) { popped = true; puff(landX, landY - L.height * 0.55, H); revealLogo(); }
+        const p = (t - t3) / T.puff;
+        place(landX, landY, H * Math.max(0.01, 1 - p * 1.6)); sk.style.opacity = Math.max(0, 1 - p * 2);
       } else { finish(); return; }
       raf = requestAnimationFrame(frame);
     }
