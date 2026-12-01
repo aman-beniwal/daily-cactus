@@ -53,7 +53,7 @@ flowchart LR
 
 | When (IST) | What | Where to look |
 |---|---|---|
-| ~02:47, backups 05:17 + 06:47, outside alarm ~06:00 (first to start wins; section 16) | Fetch + rank | Actions → "Fetch RSS Feeds" |
+| ~02:47, backups 05:17 + 06:47, Mac trigger 06:00 + 08:30 (first to start wins; section 16) | Fetch + rank | Actions → "Fetch RSS Feeds" |
 | right after | Newsroom writes and publishes the paper | Actions → "Newsroom"; the site |
 | 11:13 (GitHub often starts it hours late) | Watchdog: is today's paper there? | Issues (you get an email) |
 
@@ -351,15 +351,24 @@ job that day; no GitHub incident). Lags of 5-9 h had become normal. The paper wa
 started by hand at 12:16 IST.
 
 **What runs now:** "Fetch RSS Feeds" can be started four ways: 02:47, 05:17 and
-06:47 IST (GitHub schedule) and ~06:00 IST by an outside alarm clock
-(cron-job.org calling GitHub's "Run workflow"). The first start makes the paper.
+06:47 IST (GitHub schedule) and 06:00 + 08:30 IST by the Mac trigger below.
+The first start makes the paper.
 Every later start is a no-op:
 - fetch's `gate` job skips when `drafts/<today>.json` is on main, today's edition
   is on gh-pages, or a newsroom run is still going. `force: true` overrides it.
 - the newsroom skips automatic starts when today's draft/edition exists
   ("Today's paper already made?" step). Runs started by hand always run.
 
-**Outside alarm clock (cron-job.org):** one job, daily 06:00 Asia/Kolkata,
+**Mac trigger (live since 1 Dec 2026):** launchd agent
+`~/Library/LaunchAgents/com.dailycactus.kick.plist` runs
+`~/Library/Scripts/daily-cactus-kick.sh` (`gh workflow run fetch.yml`, using the
+Mac's existing `gh` login; no new token). If the Mac is asleep at 06:00, macOS runs
+it on wake. Log: `~/Library/Logs/daily-cactus-kick.log`. Only a backup: the paper
+still never needs the laptop. Remove: `launchctl bootout gui/$(id -u)/com.dailycactus.kick`
+and delete the two files.
+
+**Optional, not set up: outside alarm clock (cron-job.org)** for mornings the Mac
+stays shut. One job, daily 06:00 Asia/Kolkata,
 `POST https://api.github.com/repos/aman-beniwal/daily-cactus/actions/workflows/fetch.yml/dispatches`,
 body `{"ref":"main"}`, headers `Accept: application/vnd.github+json`,
 `Authorization: Bearer <token>`, `X-GitHub-Api-Version: 2022-11-28`.

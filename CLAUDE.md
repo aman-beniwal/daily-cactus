@@ -14,7 +14,7 @@ to GitHub Pages. No laptop, no agent loop.
 
 ## Pipeline
 ```
-fetch.yml (cron 02:47, backups 05:17/06:47 IST + cron-job.org ~06:00; first wins,
+fetch.yml (cron 02:47, backups 05:17/06:47 IST + Mac launchd trigger 06:00/08:30; first wins,
   `gate` job + newsroom guard make later starts no-ops; HANDBOOK 16)
   fetch_feeds.py -> build_digest.py (+ editorial.py, storymatch.py: dedup, repeats,
   section fit, PR flags, opportunity filters) -> feeds/digest_lean.json + refs/<date>.json
