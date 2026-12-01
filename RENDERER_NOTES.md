@@ -56,8 +56,9 @@ stories attributed to their home section. Flagged, not fixed here.
   elements (never page-wide — that hangs the renderer).
 
 ## Cactus intro and extras (Nov 2026)
-Paper stop-motion intro in `site/intro/`: a cactus skater rides in, ollies onto the
-masthead logo and pops into it (~2.2 s, every load). Extras: the corner sun is a
+Paper stop-motion intro in `site/intro/`: a cactus skater rides in on one straight
+line along the logo's base (no ollie since 1 Dec 2026: the jump cut its head off on phones;
+height capped by `topGap`), stops on the masthead logo and pops into it (~2.2 s, every load). Extras: the corner sun is a
 full slowly-turning sun, clicking the logo replays the intro, a skater back-to-top
 button, and three paper sparrows that fly in at the paper burst; one lands on the
 left of the menu bar (tap or move near it and it flies off, returns later).
