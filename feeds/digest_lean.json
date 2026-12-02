@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "colophon": "104 sources scanned · 103 ok · 1 failed",
   "how_to_read": "Fields beyond id/title/source: `buzz` = how many DISTINCT outlets carry the same story (corroboration). `seen` = the paper already ran this story on that date: pick it again ONLY if there is a genuinely new fact (a verdict, number, reversal), never for continued interest. `flags` = why a desk editor would be wary (press-release wording, company's own channel, roundup/opinion format, weak fit with the section): treat flagged items as guilty until the text proves a real event. `when` (opportunities) = the real deadline/event date. Ranked best-first within each section.",
   "sections": [
@@ -8,10 +8,33 @@
       "slug": "ai",
       "stories": [
         {
-          "id": "ai-7df2dd0c3d",
-          "title": "Nvidia Chip Probe Puts Export-Control Oversight in Focus",
+          "id": "ai-494a063ad9",
+          "title": "Jensen Huang attends Nvidia GTC conference, Fox Business reports",
+          "source": "Reuters",
+          "teaser": "",
+          "buzz": 5,
+          "dupes": [
+            "agritech-98ee387ad9",
+            "ai-1795d76907",
+            "ai-28c6317fa2",
+            "ai-5449a65c79",
+            "ai-62e8535843",
+            "global-economics-494a063ad9",
+            "global-economics-e64aadfa2e",
+            "world-b22c732059"
+          ]
+        },
+        {
+          "id": "ai-d69f87babe",
+          "title": "Lawmakers Press Nvidia’s Top Lawyer Over Chip Curbs Compliance",
           "source": "Bloomberg Technology",
-          "teaser": "Jensen Huang told lawmakers in a prepared statement that NVIDIA had not sold restricted chips to customers it believed would divert them to China. Chris McGuire, a Senior Fellow at the Council on Fore"
+          "teaser": "Nvidia Corp. General Counsel Tim Teter entered a closed-door briefing with US House lawmakers who are demanding answers about the chipmaker’s compliance with export controls, a day after the chipmaker"
+        },
+        {
+          "id": "ai-101b13b306",
+          "title": "Investor Concern Over Tapering of AI Trade",
+          "source": "Bloomberg Technology",
+          "teaser": "Nvidia Corp. Chief Executive Officer Jensen Huang acknowledged under oath that his company’s highly prized AI chips were diverted into China, effectively reversing years of denials that such breaches "
         },
         {
           "id": "ai-91808a9b19",
@@ -20,73 +43,72 @@
           "teaser": "Nvidia CEO Jensen Huang doubled down on his belief that selling chips to China, with limitations, is the best strategy for ensuring American dominance in AI infrastructure.\n“Restricting U.S. suppliers can give companies such as Huawei a protected home market to build scale, develop technologies and "
         },
         {
-          "id": "ai-3d25f3a5f2",
-          "title": "Nvidia unveils Kyber Galaxy to put 72 Rubin GPUs on solar-powered SpaceX satellites while lenders balk at orbital collateral",
-          "source": "The Decoder",
-          "teaser": "Nvidia unveils Kyber Galaxy to put 72 Rubin GPUs on solar-powered SpaceX satellites while lenders balk at orbital collateral\nKey Points\n- Nvidia and SpaceX unveiled Kyber Galaxy, a space-ready AI system combining 72 Rubin GPUs and 36 Vera CPUs. It is slated to launch into Earth orbit aboard solar-po",
-          "img": true
-        },
-        {
-          "id": "ai-be088fc530",
-          "title": "AWS CEO Garman on Amazon Ergo, Faster AI Chip and Outages",
-          "source": "Bloomberg Technology",
-          "teaser": "Amazon Web Services CEO Matt Garman discusses the company's new AI model, Amazon Ergo, and the planned rollout of a package that pairs its Trainium3 semiconductor with a new chip that specializes in q"
-        },
-        {
-          "id": "ai-83e4d35e87",
-          "title": "Marvell Gives Sales Forecast That Disappoints Investors",
-          "source": "Bloomberg Technology",
-          "teaser": "Marvell Technology Inc. gave a forecast for sales in the current quarter that fell short of the highest analysts’ estimates, signaling demand for AI chips may not be as strong as investors hoped."
-        },
-        {
-          "id": "ai-4bf7fccf28",
-          "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+          "id": "ai-a05883d786",
+          "title": "Ambani’s Jio takes aim at the U.S. enterprise AI market in $480M venture with Accenture",
           "source": "AI News & Artificial Intelligence | TechCrunch",
-          "teaser": "SpaceX’s plans to launch as many as a million orbital data center satellites are beginning to come into focus as the company builds the supply chains and infrastructure needed to make them a reality.\nNvidia today announced a new space-configured computer system co-designed with SpaceX, dubbed the Nv",
-          "flags": [
-            "press-release phrasing: 'today announced'"
-          ]
-        },
-        {
-          "id": "ai-bd0ad0ab08",
-          "title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
-          "source": "Artificial intelligence – MIT Technology Review",
-          "teaser": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually\nAfter days of wild rumors, it turns out the company's new algorithm isn't anything to worry about just yet.\nAnthropic has published new breakthroughs in a form of cryptography that has potential implications for algorithms des"
-        },
-        {
-          "id": "ai-62dab757b4",
-          "title": "Nvidia CFO says export curbs, leadership turmoil have not dented growth plans",
-          "source": "Reuters",
-          "teaser": ""
-        },
-        {
-          "id": "ai-a5f58c414f",
-          "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
-          "source": "AI News & Artificial Intelligence | TechCrunch",
-          "teaser": "The bankrupt chatbot company Character.AI is putting data from 21 million US accounts up for auction, including users’ conversations, IP addresses, location metadata, and internal risk scores assigned to some accounts.\nOnce an a16z-funded unicorn founded by leading engineers at Google DeepMind, the "
-        },
-        {
-          "id": "ai-865b6da593",
-          "title": "OpenAI expects cash burn to surge to $45 billion in 2026, The Information reports",
-          "source": "Reuters",
-          "teaser": ""
-        },
-        {
-          "id": "ai-aa678d43b0",
-          "title": "Google to let users opt out of AI training on future Search activity",
-          "source": "MEDIANAMA",
-          "teaser": "Google has announced that it will decouple its Search Services History and AI training settings for users. This means it will let users keep Search Services History on while opting out of the use of their future Search activity to train its generative AI models. The setting will roll out globally ov",
-          "buzz": 2,
+          "teaser": "Jio Platforms, a subsidiary of Indian billionaire Mukesh Ambani’s Reliance Industries, is teaming up with Accenture to set up a $480 million joint venture that will develop AI products for automating operations at enterprises in the U.S. and Europe.\nAccenture and Jio said they would each commit $240",
+          "buzz": 3,
           "dupes": [
-            "beyond-your-beat-165ecdeebe"
+            "beyond-your-beat-2758b96d6c",
+            "global-economics-393765164c",
+            "global-economics-999a9c6370"
           ]
         },
         {
-          "id": "ai-747ab31a61",
-          "title": "Mistral releases its first open multimodal embedding model and it rivals systems six times its size",
+          "id": "ai-d522bd856a",
+          "title": "Serve Robotics launches AI model for faster robots, fewer human interventions",
+          "source": "Reuters",
+          "teaser": "",
+          "dupes": [
+            "deep-tech-d522bd856a"
+          ]
+        },
+        {
+          "id": "ai-fb7fda1213",
+          "title": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
           "source": "The Decoder",
-          "teaser": "Mistral releases its first open multimodal embedding model and it rivals systems six times its size\nMistral Multimodal Embed, internally called Clipstral, is a new open embedding model from the French AI company that maps images, videos, and text into a shared vector space. A search query can be a s",
+          "teaser": "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028\nKey Points\n- Amazon Web Services (AWS) unveils its Trainium3SR inference system at re:Invent 2026 and announces plans to deploy 2 million more Nvidia GPUs by the end of 2028.\n- Trainium3",
           "img": true
+        },
+        {
+          "id": "ai-a11d54b7bc",
+          "title": "Nvidia Is Still a Market Risk, Academy's Tchir Says",
+          "source": "Bloomberg Technology",
+          "teaser": "Peter Tchir, head of macro strategy at Academy Securities, says Nvidia is still a market risk and goes beyond political theater during an interview on \"Bloomberg Surveillance.\" (Source: Bloomberg)"
+        },
+        {
+          "id": "ai-c14b4587e0",
+          "title": "Smuggling, leasing and stockpiling: how China sneaks in banned AI chips – and why it still needs them",
+          "source": "AI (artificial intelligence) | The Guardian",
+          "teaser": "On Tuesday Jensen Huang, the CEO of Nvidia, testified before US lawmakers over allegations that his firm’s advanced computing chips were diverted to China in violation of US law.\nThe grilling follows revelations that Huang may have been the target of a Chinese espionage operation, which exploited hi",
+          "flags": [
+            "press-release phrasing: 'cutting edge'"
+          ]
+        },
+        {
+          "id": "ai-e225cde5af",
+          "title": "UK Has Unique Role in Shaping AI Regulation, Minister Says",
+          "source": "Bloomberg.com",
+          "teaser": ""
+        },
+        {
+          "id": "ai-c75a0d894d",
+          "title": "International Telecommunication Union reaches consensus on AI and network-resilience priorities",
+          "source": "MEDIANAMA",
+          "teaser": "The International Telecommunication Union (ITU) said on Friday that its member states had agreed on priorities for artificial intelligence (AI), the resilience of digital networks and space communications at its Plenipotentiary Conference in Doha. India will host the next conference in 2030, the UN "
+        },
+        {
+          "id": "ai-eb731b800b",
+          "title": "Ex-Google chief scientist Jeff Dean's AI startup Discovery Loop raises $1.2 billion in seed round",
+          "source": "Reuters",
+          "teaser": "",
+          "buzz": 2,
+          "flags": [
+            "routine funding round (one company's raise: L1 data point)"
+          ],
+          "dupes": [
+            "ai-d548a40046"
+          ]
         }
       ]
     },
@@ -95,58 +117,68 @@
       "slug": "deep-tech",
       "stories": [
         {
-          "id": "deep-tech-4fa9ad48c9",
-          "title": "Silicon Valley Humanoid Robot Summit Kicks Off; Japan AI Robotics Index Surges 10.32% in a Week to Lead the World",
-          "source": "BigGo Finance",
-          "teaser": "Silicon Valley Humanoid Robot Summit Kicks Off; Japan AI Robotics Index Surges 10.32% in a Week to Lead the World\nThe Humanoids Summit, the annual flagship event of the global humanoid robot industry, is being held December 1-2, with Tesla's humanoid robot Optimus confirmed to appear and major compo"
-        },
-        {
-          "id": "deep-tech-7d702744ae",
-          "title": "Anthropic CEO backs AI hotline, draws China critics for urging tighter chip controls",
+          "id": "deep-tech-d2e4cabe29",
+          "title": "Nvidia’s Huang denies sharing chip secrets in marathon testimony",
           "source": "Tech - South China Morning Post",
-          "teaser": "Anthropic CEO backs AI hotline, draws China critics for urging tighter chip controls\nAmodei urged Washington to further tighten restrictions on China’s access to advanced chips and overseas computing infrastructure\nAnthropic CEO Dario Amodei has backed the newly established US-China artificial intel",
+          "teaser": "US lawmakers expressed scepticism about Jensen Huang’s answers to questions regarding an affair with an alleged Chinese spy after grilling the reinstalled Nvidia chief executive for almost 12 hours on",
+          "buzz": 2,
           "img": true
         },
         {
-          "id": "deep-tech-f0b716ec0c",
-          "title": "China Curbs Some Humanoid Robot Exports Over Security Concerns",
-          "source": "Bloomberg.com",
-          "teaser": ""
-        },
-        {
-          "id": "deep-tech-c9a863d71d",
-          "title": "Despite potential US curbs, China pours billions into optical chips for AI data centres",
+          "id": "deep-tech-7a0a7a9959",
+          "title": "Tencent, Alibaba, ByteDance shift Nvidia budgets to domestic chips after US curbs: sources",
           "source": "Tech - South China Morning Post",
-          "teaser": "Despite potential US curbs, China pours billions into optical chips for AI data centres\nInvestments spanning laser chips, semiconductor materials and new factories are expanding despite fears of new restrictions by the Trump administration\nChina’s optical chipmakers are investing billions of yuan in",
-          "img": true
-        },
-        {
-          "id": "deep-tech-e2970d76c0",
-          "title": "China’s new robotics export controls will harm US innovation, analysts warn",
-          "source": "Tech - South China Morning Post",
-          "teaser": "Advertisement\nChina’s new robotics export controls will harm US innovation, analysts warn\nWestern technology firms are still heavily reliant on Chinese robotics hardware and software, analysts say\n3-MIN READ3-MIN\n20\n Listen\nBeijing’s sweeping new export controls on high-performance robotics are set ",
-          "img": true
-        },
-        {
-          "id": "deep-tech-28e2ab8878",
-          "title": "Semiconductor Dialogue : Seminar on India Semiconductor Mission 2.0",
-          "source": "kpmg.com",
-          "teaser": "- Semiconductor Dialogue : Seminar on India Semiconductor Mission 2.0\nSemiconductor Dialogue : Seminar on India Semiconductor Mission 2.0\nExploring developments and opportunities in India's semiconductor manufacturing ecosystem\ndate_range\n02 Dec, 2026\nschedule\n14:00 - 18:00 IST\nlocation_on\nHyderabad"
-        },
-        {
-          "id": "deep-tech-98a9880a4f",
-          "title": "Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors",
-          "source": "Nature",
-          "teaser": "Abstract\nAchieving high-performance electronic devices based on two-dimensional (2D) p-type semiconductors requires the tailoring of hole density. However, conventional substitutional doping methods are unsuitable, and the maximum carrier density achieved by electrostatic doping is ultimately limite"
-        },
-        {
-          "id": "deep-tech-7b55e4e8b2",
-          "title": "HENSOLDT's Bengaluru Centre To Boost India's Role In Global Defence Tech",
-          "source": "NDTV",
-          "teaser": "",
+          "teaser": "Tencent, Alibaba, ByteDance shift Nvidia budgets to domestic chips after US curbs: sources\nSpending rethink highlights how Washington’s export-control measures could redirect billions of dollars towards domestic chipmakers\nTencent, Alibaba and ByteDance are redirecting part of their 2027 budgets for",
+          "buzz": 2,
+          "img": true,
+          "flags": [
+            "press-release phrasing: 'cutting-edge'"
+          ],
           "dupes": [
-            "india-db53df15c3"
+            "global-economics-9e4739405c"
           ]
+        },
+        {
+          "id": "deep-tech-8103a6e8a8",
+          "title": "Inside the Search for New Chip Materials",
+          "source": "EE Times",
+          "teaser": "AI startups are racing to discover new chip materials, but turning simulations into manufacturable materials remains the real test. The post Inside the Search for New Chip Materials appeared first on ",
+          "img": true
+        },
+        {
+          "id": "deep-tech-58c448753b",
+          "title": "GPU chips could be vital for quantum computing as well as AI",
+          "source": "New Scientist",
+          "teaser": "Graphics processing units (GPUs), which are crucial for training and deploying AI, may also play a role in making quantum computers more practical. For the first time, GPUs have enabled a quantum computer to catch and correct its own errors.\nAny quantum computer’s basic building blocks are qubits, w"
+        },
+        {
+          "id": "deep-tech-e7486102ef",
+          "title": "Analog IC Company SG Micro: Global Strategy, Innovation, and the Road Ahead",
+          "source": "EE Times",
+          "teaser": "SG Micro outlines its Europe push, BMS AFE tech, acquisitions, and 2026 growth bets in AI, data centers, and robotics. The post Analog IC Company SG Micro: Global Strategy, Innovation, and the Road Ah",
+          "img": true
+        },
+        {
+          "id": "deep-tech-96db2c3f8a",
+          "title": "Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX | NVIDIA Technical Blog",
+          "source": "NVIDIA Developer",
+          "teaser": "Designed for low-latency AI inference, the language processing units (LPUs) within NVIDIA Groq 3 LPX offer a new approach to quantum error correction decoding. Fast decoding is essential for correcting errors as a quantum computer runs, making it a key challenge for fault-tolerant quantum computing.",
+          "flags": [
+            "opinion/editorial, not reporting"
+          ]
+        },
+        {
+          "id": "deep-tech-bdbde92d53",
+          "title": "DeepSeek open-sources code to run AI models on Huawei chips amid US Nvidia scrutiny",
+          "source": "Tech - South China Morning Post",
+          "teaser": "DeepSeek open-sources code to run AI models on Huawei chips amid US Nvidia scrutiny\nChinese start-up’s release aims to reduce operating costs for large-scale AI services running on home-grown hardware\nArtificial intelligence start-up DeepSeek announced a milestone in running its models on Huawei Tec",
+          "img": true
+        },
+        {
+          "id": "deep-tech-a6477b3f41",
+          "title": "Quantum simulation of the Dicke model in a two-dimensional ion crystal",
+          "source": "Nature",
+          "teaser": "Abstract\nQuantum many-body systems driven far from equilibrium can exhibit phase transitions, chaos and entanglement, but examining these phenomena in large, nearly closed systems remains challenging1,2. The Dicke model, which couples an ensemble of two-level systems collectively to a single bosonic"
         }
       ]
     },
@@ -155,90 +187,98 @@
       "slug": "climate-energy",
       "stories": [
         {
-          "id": "climate-energy-bd4aa3747d",
-          "title": "DHL Supply Chain gears up for India’s growing EV and battery logistics with a Center of Excellence network",
+          "id": "climate-energy-246976105e",
+          "title": "India’s EV transition matures further as Telangana, Karnataka, UP take lead",
           "source": "BusinessLine",
-          "teaser": "Updated - December 01, 2026  at 10:06 PM.\nDHL Supply Chain India has launched its new Electric Vehicle & Battery Logistics Center of Excellence (CoE), a network bringing together its EV and battery logistics capabilities across key locations in India. The CoE combines battery storage, warehousing, t",
+          "teaser": "Updated - December 02, 2026  at 09:51 PM.\nIndia’s electric vehicles (EVs) transition is gradually maturing with growth moving from early-adopter markets to States such as Telangana, Karnataka and Uttar Pradesh, which are witnessing significant growth in the share of power consumed by public charging",
           "buzz": 2,
           "dupes": [
-            "global-economics-0ce6d4f30d"
+            "global-economics-3add2f8649"
           ]
         },
         {
-          "id": "climate-energy-6f027c11f6",
-          "title": "India’s ACME Solar hits 6.98 GWh of BESS",
-          "source": "ESS News",
-          "teaser": "India’s ACME Solar hits 6.98 GWh of BESS\nACME Solar Holdings Ltd. (ACME Solar) has strengthened its operational portfolio to 3,340 MW of renewable energy capacity and 6.98 GWh of BESS capacity. The company has a diversified contracted portfolio of 8,370 MW spanning solar, BESS, firm and dispatchable"
+          "id": "climate-energy-442091a73c",
+          "title": "Honda introduces new H logo in India with Alpha EV launch",
+          "source": "Autocar India",
+          "teaser": "Honda has introduced a redesigned version of its H logo in India alongside the launch of the Alpha, its first electric vehicle in the country. This new identity will be rolled out across the company’s communications and dealership network in phases. Speaking at the launch, Toshiyuki Yanagisawa, pres",
+          "buzz": 3,
+          "dupes": [
+            "climate-energy-476592425d",
+            "climate-energy-aca75da9f7"
+          ]
         },
         {
-          "id": "climate-energy-d325673823",
-          "title": "India added 7.1GW/39GW solar cell and module nameplate in Q3 2026",
-          "source": "PV Tech",
+          "id": "climate-energy-7a0a9c58c4",
+          "title": "Honda to export India-made Alpha EV to Europe as Skoda Elroq rival",
+          "source": "Automotive News",
           "teaser": ""
         },
         {
-          "id": "climate-energy-70f4c3f974",
-          "title": "Unlimit enables UPI payments across ChargeZone EV network",
-          "source": "The Paypers",
-          "teaser": "Unlimit and ChargeZone bring UPI payments to EV charging in India\nCP\nClaudia Pincovski\n01 Dec 2026 / 5 Min Read\nPayments infrastructure provider Unlimit has partnered with Indian electric vehicle (EV) charging network operator ChargeZone. Unlimit's payment infrastructure now enables Unified Payments"
+          "id": "climate-energy-1d0da6629b",
+          "title": "India's Perovskite Solar Startups Face 8 Major Challenges Despite Govt Support",
+          "source": "Saur Energy",
+          "teaser": "India's emerging perovskite solar industry is receiving growing government support, research funding and interest from domestic solar manufacturers. However, moving the technology from laboratory-scale development to commercially viable manufacturing remains a difficult proposition for startups. The"
         },
         {
-          "id": "climate-energy-694e00cd86",
-          "title": "Climate change has made powerful El Niño ‘6.5 times more likely’",
-          "source": "Carbon Brief",
-          "teaser": "Climate change has made powerful El Niño ‘6.5 times more likely’\nThe “super El Niño” currently underway in the Pacific Ocean has been made stronger and more likely by human-caused climate change.\nThis is according to new research, published in Environmental Research Letters, that uses the science of",
+          "id": "climate-energy-0c967cbbec",
+          "title": "AP Moller launches India renewable energy platform Aften Energy",
+          "source": "DealStreetAsia",
+          "teaser": "AP Moller Capital, through its Emerging Markets Infrastructure Fund II, has launched Aften Energy, a renewable energy platform in India, according to announcement on Wednesday.\nThe launch coincides with the financial close of the platform’s first project, a 300 MW utility-scale solar plant in Tumkur"
+        },
+        {
+          "id": "climate-energy-f5d2418e35",
+          "title": "EV penetration in India could cross 10% by 2030, says HCIL president",
+          "source": "Business Standard",
+          "teaser": "EV penetration in India could cross 10% by 2030, says HCIL president\nHonda Cars India plans more than 10 new models, a stronger SUV and hybrid portfolio, greater localisation and a broader charging ecosystem as it begins its EV journey with Alpha\nListen to This Article\nHonda Cars India (HCIL) antici"
+        },
+        {
+          "id": "climate-energy-c963dde57b",
+          "title": "Honda hands India a global EV role despite a 1% home share",
+          "source": "Automotive World",
+          "teaser": ""
+        },
+        {
+          "id": "climate-energy-1f2755ca77",
+          "title": "From capacity to resilience: Managing risk in India’s renewable energy transition",
+          "source": "Marsh",
+          "teaser": "[{\"countryName\":\"Global\",\"languages\":[{\"pagePath\":\"https://www.marsh.com/en/risk-home\",\"isDefault\":true,\"language\":\"English-United States\",\"isoCode\":\"global\"}],\"countryCode\":\"ZZ\"},{\"countryName\":\"Argentina \",\"languages\":[{\"pagePath\":\"https://www.marsh.com/es/risk-home\",\"isDefault\":true,\"language\":\"e"
+        },
+        {
+          "id": "climate-energy-c0747bde27",
+          "title": "Manomay Tex India to invest ₹48.60 cr in solar plant in Rajasthan",
+          "source": "ET Manufacturing",
+          "teaser": "Textiles manufacturer Manomay Tex India Ltd on Tuesday said it will invest around ₹48.60 crore to set up a solar power plant in Rajasthan's Barmer district to meet the energy needs of its manufacturing units.The upcoming solar project of 8.8 MW (AC)/13.2 MW (DC), located at Chohtan in Barmer, will s"
+        },
+        {
+          "id": "climate-energy-4fc1c55166",
+          "title": "Khavda Grid Disturbance: Five Lessons for India's Renewable Energy Expansion",
+          "source": "Saur Energy",
+          "teaser": "After the success of large scale solar power generation from Bhadla solar park in Rajasthan, Khavda has emerged as another epicenter of clean energy generation in India. But the recent tripping of transmission lines at Khavda also has triggered debate on the risks, these large scale renewable energy"
+        },
+        {
+          "id": "climate-energy-addda952f5",
+          "title": "SECI Announces Winner of 5.5 MW Rooftop Solar Projects Auction",
+          "source": "Mercomindia.com RSS feed",
+          "teaser": "SECI Announces Winner of 5.5 MW Rooftop Solar Projects Auction\nThe tender was issued in May this year\nDecember 2, 2026\nFollow Mercom India on WhatsApp for exclusive updates on clean energy news and insights\nThe Solar Energy Corporation of India (SECI) has announced the winner of its auction to set u",
           "img": true
         },
         {
-          "id": "climate-energy-82dd671897",
-          "title": "Manomay Tex India to Invest ₹48.6 Cr in Rajasthan Solar Plant",
-          "source": "Rediff Money",
-          "teaser": "Manomay Tex India to Invest ₹48.6 Cr in Rajasthan Solar Plant\nManomay Tex India will invest ₹48.6 crore in an 8.8 MW solar plant in Rajasthan to power its textile units, reduce costs, and expand operations.\nKey Points\n- Manomay Tex India will invest Rs 48.60 crore in an 8.8 MW solar power plant in B"
-        },
-        {
-          "id": "climate-energy-bf21b5770e",
-          "title": "India must move from EV integration to core technology ownership, says Hero’s Sachin Agrawal at ETAuto EV ..",
+          "id": "climate-energy-85a2b335d2",
+          "title": "India’s EV growth hinges on grid upgrades, battery storage and domestic technology: Andy Palmer",
           "source": "ET Auto",
           "teaser": ""
         },
         {
-          "id": "climate-energy-0a2e458814",
-          "title": "Rajasthan Directs Developers to Complete 6 GWh Battery Storage Projects on Time",
-          "source": "Mercomindia.com RSS feed",
-          "teaser": "Rajasthan Directs Developers to Complete 6 GWh Battery Storage Projects on Time\nThe state government warned of action against developers failing to meet commissioning deadline of November 2027\nDecember 1, 2026\nFollow Mercom India on WhatsApp for exclusive updates on clean energy news and insights\nTh",
-          "img": true
-        },
-        {
-          "id": "climate-energy-b62b7def8f",
-          "title": "‘Which EV should I buy?’: India’s EV market moving beyond adoption to choice, says Hanif Qureshi",
+          "id": "climate-energy-3b0740a15d",
+          "title": "Affordability, indigenous innovation and ecosystem collaboration to drive India’s next phase of EV growth,..",
           "source": "ET Auto",
           "teaser": ""
         },
         {
-          "id": "climate-energy-a2bad34209",
-          "title": "JSW Energy to Acquire Renewable Energy Developer for ₹220 Million",
-          "source": "Mercomindia.com RSS feed",
-          "teaser": "JSW Renew Energy Seventeen, a wholly owned step-down subsidiary of JSW Energy, has signed a definitive agreement with Sapana Sakar Buildcon’s shareholders to acquire a 100% equity stake in the company",
-          "img": true
-        },
-        {
-          "id": "climate-energy-77ab03d292",
-          "title": "BLive targets 100 public EV charging station across India by 2027",
-          "source": "ET Auto",
-          "teaser": ""
-        },
-        {
-          "id": "climate-energy-5ad8526c45",
-          "title": "TotalEnergies Acquires 450 MW Solar and 150 MW Storage Project in the UK",
-          "source": "Mercomindia.com RSS feed",
-          "teaser": "TotalEnergies Acquires 450 MW Solar and 150 MW Storage Project in the UK\nThe project has secured development consent and is expected to begin operations by the end of 2030\nDecember 1, 2026\nFollow Mercom India on WhatsApp for exclusive updates on clean energy news and insights\nTotalEnergies, a divers",
-          "img": true
-        },
-        {
-          "id": "climate-energy-29d15c6c86",
-          "title": "Solar first, grid second: The paradigm flip India needs",
-          "source": "Deccan Herald",
-          "teaser": "Solar first, grid second: The paradigm flip India needs\nIndia today consumes about 1,600 TWh of electricity per year. Its peak demand has crossed 250 GW in 2025, and the Central Electricity Authority expects it to be over 700 GW by 2047, the time set for us to be a developed country.\nIndia is at a t"
+          "id": "climate-energy-eac862664c",
+          "title": "These AI tools could help get clean power onto the grid faster",
+          "source": "Canary Media",
+          "teaser": "These AI tools could help get clean power onto the grid faster\nSluggish interconnection queues may be the single biggest barrier to bringing clean energy onto the U.S. power grid. AI tools could help pick up the pace.\nIn the past few months, a major grid operator and a large utility have shared prom"
         }
       ]
     },
@@ -247,11 +287,54 @@
       "slug": "health-tech",
       "stories": [
         {
+          "id": "health-tech-248b5928c3",
+          "title": "STAT+: Health care has an AI codemaxxing problem. Will penalizing doctors fix it?",
+          "source": "STAT",
+          "teaser": "Brittany Trang, Ph.D., covers AI in health and medicine: Does it actually work? Who benefits, or might be harmed? She writes the weekly AI Prognosis newsletter. Follow her on Threads, Mastodon, and Bluesky. You can reach Brittany on Signal at btrang.01.\nThis is the web edition of STAT’s AI Prognosis",
+          "img": true
+        },
+        {
+          "id": "health-tech-ef74257ba8",
+          "title": "UK Model Clinical Trial Agreements: AI Updates; Transition Period Has Expired",
+          "source": "Crowell & Moring LLP",
+          "teaser": "UK Model Clinical Trial Agreements: AI Updates; Transition Period Has Expired\nWhat You Need to Know\n- Key takeaway #1 On September 7, 2026, the Health Research Authority (HRA) released updated versions of its UK model clinical trial and related research agreement forms, including the mCTA, CRO-mCTA,"
+        },
+        {
+          "id": "health-tech-cd042f75a5",
+          "title": "AI Drug Discovery in 2027: Clinical Results Will Reset the Leaderboard",
+          "source": "Unite.AI",
+          "teaser": "Healthcare\nAI Drug Discovery in 2027: Clinical Results Will Reset the Leaderboard\nAdd Unite.AI to your preferred sources on Google\nKey PointsClinical readouts must be judged by endpoint and stage rather than by the AI discovery…\nView more\n- Clinical readouts must be judged by endpoint and stage rath"
+        },
+        {
+          "id": "health-tech-28032b3b72",
+          "title": "BBOT's stock sinks on KRAS info; Boehringer, Gates Ventures lead new consortium",
+          "source": "Endpoints News",
+          "teaser": "Plus news about Premji Invest, Gilead, Genesis Molecular AI and Novo.\n BBOT’s RAS data: Analysts and investors weren’t impressed with the \n    \n    Sign up to read this article for free.\nGet free access to a limited number of articles, plus choose newsletters to get straight to your inbox."
+        },
+        {
+          "id": "health-tech-043fb9eae2",
+          "title": "Lilly’s AI Appetite Is Getting Ridiculous",
+          "source": "AIM Media House",
+          "teaser": "PharmaOpinion\nLilly’s AI Appetite Is Getting Ridiculous\nLilly’s AI partnerships carry more than $7 billion in potential payments across four agreements, while biotech contributions to its TuneLab platform have expanded the models’ training set by 30%.\nThe brief\n- Lilly has formed multiple AI partner"
+        },
+        {
           "id": "health-tech-78696a9e44",
           "title": "STAT+: The FDA’s approach to regulating generative AI in radiology remains an ‘open question’",
           "source": "STAT",
           "teaser": "At the annual meeting of the Radiological Society of North America in Chicago, a full room of radiologists, venture capitalists, and device developers assembled Tuesday to hear the latest on the regulation of artificial intelligence in medical devices from three representatives of the Food and Drug ",
           "img": true
+        },
+        {
+          "id": "health-tech-cb284e2115",
+          "title": "AstraZeneca Pharma India director Revathy Ashok ceases role on tenure completion",
+          "source": "scanx.trade",
+          "teaser": "AstraZeneca Pharma India director Revathy Ashok ceases role on tenure completion\n- Revathy Ashok ceases as Independent Director on December 2, 2026\n- Departure follows completion of second five-year term\n- Board committees reconstituted per SEBI listing regulations\n- Cessation due to tenure expiry, "
+        },
+        {
+          "id": "health-tech-d980164bb6",
+          "title": "Recent Market Research on Drug Discovery Services by The Business Research Company Highlights Upcoming Industry Trends",
+          "source": "EIN News",
+          "teaser": ""
         },
         {
           "id": "health-tech-eca2c6fbf4",
@@ -260,52 +343,10 @@
           "teaser": "Alex Holt, ElevenLabs field chief technology officer\nInside $22B voice AI startup ElevenLabs' push into healthcare\nElevenLabs, a startup known for supplying humanlike voices for companies to use in their own apps and tools, has shifted to building and running AI …\nSign up to read this article for fr"
         },
         {
-          "id": "health-tech-fe2ce10b8b",
-          "title": "Lilly's latest AI biotech deal; J&J's Icotyde performs well against Crohn's",
-          "source": "Endpoints News",
-          "teaser": "Lilly's latest AI biotech deal; J&J's Icotyde performs well against Crohn's\nPlus news about Vaxcyte.\nEli Lilly partners with AI-focused biotech: Lilly has entered a “multi-target” discovery and development deal with Biolojic …\nSign up to read this article for free.\nGet free access to a limited numbe"
-        },
-        {
-          "id": "health-tech-8ca49a1d86",
-          "title": "“AI-led drug discovery still needs to establish itself globally”",
-          "source": "BioSpectrum Asia",
-          "teaser": "India has strong capabilities in information technology (IT) and a substantial pharmaceutical manufacturing base, particularly in Hyderabad and Bengaluru. Yet, the integration of AI into pharmaceutical operations appears to be progressing more slowly than expected. How do you assess this gap?\nOne fu",
-          "flags": [
-            "opinion/editorial, not reporting"
-          ]
-        },
-        {
-          "id": "health-tech-10c5c80e6c",
-          "title": "Lundbeck scores Phase 3 win for epilepsy drug from Longboard",
-          "source": "Endpoints News",
-          "teaser": "Lundbeck scores Phase 3 win for epilepsy drug from Longboard\nLundbeck’s 2024 acquisition of Longboard Pharmaceuticals for $2.6 billion, twice as much as initially offered, led to a Phase 3 success …\nSign up to read this article for free.\nGet free access to a limited number of articles, plus choose n"
-        },
-        {
-          "id": "health-tech-63d08847ab",
-          "title": "Billionaire Adar Poonawalla's vial venture eyes $350m India IPO",
-          "source": "Billionaires.Africa",
-          "teaser": "Table of Contents\nSCHOTT Pharma India Pvt., the medicine packaging maker that Indian vaccine tycoon Adar Poonawalla's Serum Institute of India set up with Germany's SCHOTT Pharma, has shortlisted five investment banks for an initial public offering of up to $350 million, Moneycontrol reported on Nov"
-        },
-        {
-          "id": "health-tech-9d3ae029e5",
-          "title": "US medtech major Intuitive picks TN for first India manufacturing unit, to invest over Rs 820 cr",
-          "source": "YourStory.com",
-          "teaser": "US medtech major Intuitive picks TN for first India manufacturing unit, to invest over Rs 820 cr\nThe project is expected to generate high-value employment opportunities in specialised fields such as robotics, precision engineering and advanced medical device manufacturing.\nUS-based medical technolog",
-          "flags": [
-            "press-release phrasing: 'cutting-edge', 'memorandum of understanding'"
-          ]
-        },
-        {
-          "id": "health-tech-88ed389b16",
-          "title": "Drug Discovery & Development 2027",
-          "source": "The Scientist",
-          "teaser": ""
-        },
-        {
-          "id": "health-tech-ff8ca92ab6",
-          "title": "‘Paradoxical’ Clue Helps Unravel the Cruel Biology of Early Alzheimer’s",
+          "id": "health-tech-9c8656ea86",
+          "title": "She Was Expected to Die as a Toddler. She’s 13 Now.",
           "source": "NYT > Health",
-          "teaser": "Toxic tangles of the brain protein tau spread more aggressively in young patients with the disease, suggesting a new way to approach possible treatments.",
+          "teaser": "Emma Larson was diagnosed with spinal muscular atrophy as a baby. A new drug came in time to save her life, but not early enough for her to be unaffected by the disease.",
           "img": true
         }
       ]
@@ -315,83 +356,86 @@
       "slug": "agritech",
       "stories": [
         {
+          "id": "agritech-ad796130f2",
+          "title": "India's agritech funding falls 45% in three years to $323 million: CII",
+          "source": "Business Standard",
+          "teaser": "India's agritech funding falls 45% in three years to $323 million: CII\nFunding declined from $591 million in 2023 to $323 million in 2025, with deal volumes also falling as capital remained concentrated in agricultural production and agri-industry\nListen to This Article\nIndian agritech funding has s",
+          "dupes": [
+            "indian-startups-ad796130f2"
+          ]
+        },
+        {
+          "id": "agritech-f0074c81dd",
+          "title": "India’s food security gains yet to translate into nutrition security, says NITI-WFP report",
+          "source": "BusinessLine",
+          "teaser": "Updated - December 02, 2026  at 10:05 PM.\nIndia has built one of the world’s largest food-based safety nets, providing subsidised foodgrains to nearly two-thirds of its population. However, more than a decade after the National Food Security Act (NFSA) was enacted, ensuring that access to food trans",
+          "buzz": 2,
+          "dupes": [
+            "global-economics-96b0f7e1ce"
+          ]
+        },
+        {
+          "id": "agritech-d82a62874f",
+          "title": "India's Wheat Acreage Faces a Setback After a Weak Monsoon Season",
+          "source": "DTN Progressive Farmer",
+          "teaser": "Ag Weather Forum\nIndia's Wheat Acreage Faces a Setback After a Weak Monsoon Season\nThe year 2026 was a tough one for the all-important monsoon rains in the India subcontinent. This year's India monsoon was the weakest event in more than 10 years. The monsoon season, June 1-Sept. 30, brought a total ",
+          "flags": [
+            "opinion/editorial, not reporting"
+          ]
+        },
+        {
+          "id": "agritech-3e0b22f0b7",
+          "title": "US government to issue its first definition of ultra-processed foods",
+          "source": "Reuters",
+          "teaser": ""
+        },
+        {
+          "id": "agritech-1a9523382e",
+          "title": "On India’s islands in the stream, farmers and elephants try to get along - news",
+          "source": "news - Mongabay",
+          "teaser": "In the Indian state of West Bengal, the shifting sandbars of the Teesta River attract both migrant farmers and wild elephants, bringing them into close proximity — and sometimes conflict.\nThe sandbars are raised riverbed patches, known locally as char, formed by sediment deposits washed down from th"
+        },
+        {
           "id": "agritech-32579e9e85",
           "title": "Unfavourable weather sows uncertainty for India's farmers, economic growth",
           "source": "Reuters",
           "teaser": ""
         },
         {
-          "id": "agritech-ffdf3f3eda",
-          "title": "Hostile weather sows uncertainty for Indian farmers",
-          "source": "Kuwait Times",
-          "teaser": "REWARI, India: Rati Ram planted mustard three times on his 3-acre farm after delayed rains and a dry October left too little moisture in the soil; each attempt cost about 15,000 rupees ($161) in extra seeds, diesel and labor, and he remains uncertain how much the crop will yield.\nRam, 48, is one of "
+          "id": "agritech-85d7d2e0bb",
+          "title": "Logistics and Supply Chain Lead India’s AgriTech Gr",
+          "source": "Business News This Week",
+          "teaser": "India’s agriculture sector is entering a period of significant change. Technology is creating new ways to improve farm productivity, connect farmers with buyers and make agricultural markets more efficient. Among the areas attracting growing business attention, logistics and supply chain management "
         },
         {
-          "id": "agritech-111c40b9a9",
-          "title": "India's horticulture output set for record high, but El Niño poses risks",
-          "source": "Business Standard",
-          "teaser": "Home / Industry / Agriculture / India's horticulture output set for record high, but El Niño poses risks\nIndia's horticulture output set for record high, but El Niño poses risks\nIndia's horticulture output is projected to reach a record 386.71 million tonnes in 2025-26, but El Niño and a warmer wint"
+          "id": "agritech-4525ae3a85",
+          "title": "Soil protection integral to India's traditional wisdom: Rajasthan Governor",
+          "source": "Awaz The Voice",
+          "teaser": "Story by  PTI | Posted by  Ashhar Alam |  Date  02-12-2026 \n                                    \nRajasthan Governor Haribhau Bagde\nJaipur\nRajasthan Governor Haribhau Bagde on Wednesday said soil conservation has been an integral part of India's traditional knowledge system and called for sustainable"
         },
         {
-          "id": "agritech-d5c805d6f4",
-          "title": "India's GDP party is on, but why is agriculture losing steam?",
-          "source": "India Today",
-          "teaser": "India's GDP party is on, but why is agriculture losing steam?\nIndia's GDP grew 7.9% in the September quarter, but the farm sector tells a different story. Is agriculture sector missing out on the country's growth party?\nIndia’s economy grew at a strong pace in the September quarter, but the farm sec"
+          "id": "agritech-20963b31dd",
+          "title": "NITI Aayog, UN WFP mark 10 years of National Food Security Act with compendium on India's nutrition schemes",
+          "source": "EdexLive",
+          "teaser": "News\nNITI Aayog, UN WFP mark 10 years of National Food Security Act with compendium on India's nutrition schemes\nTitled 'Fighting Hunger and Malnutrition: The India Story', the essay collection examines how PM POSHAN, Mission Saksham Anganwadi, and the public distribution system reach over 100 crore"
         },
         {
-          "id": "agritech-df8f36d11d",
-          "title": "India's sugar output rises nearly 40% in first two months of 2026-27 season",
-          "source": "Business Standard",
-          "teaser": "India's sugar output rises nearly 40% in first two months of 2026-27 season\nSugar production rose 41 per cent to 5.84 million tonnes in October-November, despite concerns over a sharp decline in annual output due to drought-like conditions in key states\nListen to This Article\nAmid concerns over fina"
+          "id": "agritech-0b47d70e1a",
+          "title": "Dutch Ambassador walks cotton fields with tribal women farmers in Parvathipuram Manyam",
+          "source": "The Hindu",
+          "teaser": "Ambassador of the Netherlands to India Marisa Gerards visited two villages in Parvathipuram Manyam district in Andhra Pradesh on Tuesday to review the progress of Raddis, an Indo-Dutch regenerative agriculture initiative.\nDuring the visit Ms. Gerards interacted with the tribal women cotton farmers, "
         },
         {
-          "id": "agritech-748ae1bd7a",
-          "title": "US farmers won't receive fuel aid until 2027, says farm agency",
-          "source": "Reuters",
-          "teaser": ""
+          "id": "agritech-61e69ebf1b",
+          "title": "India Food Security Schemes Reach 100 Crore People",
+          "source": "Dainik Jagran MP CG",
+          "teaser": "India’s Food Security Network Reaches Nearly 100 Crore People: NITI Aayog\nAjay.K\nNITI Aayog and the UN World Food Programme released a joint compendium highlighting the reach of major food and nutrition schemes and the role of technology in strengthening delivery.\nAddressing the gathering, Lahiri sa"
         },
         {
-          "id": "agritech-e3283a98fe",
-          "title": "TN govt, Aavin stand firm by dairy farmers, says Minister",
-          "source": "ThePrint",
-          "teaser": "",
-          "buzz": 2,
-          "dupes": [
-            "india-de99396c0c"
-          ]
-        },
-        {
-          "id": "agritech-342a0928ec",
-          "title": "IMD confirms El Niño peak: A hotter pre-monsoon season may be ahead",
-          "source": "The Pamphlet",
-          "teaser": "A weather pattern that begins far away in the Pacific Ocean is now making headlines across India. The India Meteorological Department (IMD) said on Monday that the 2026 El Niño, which began in June, reached its peak intensity in November. Sea surface temperatures in the equatorial Pacific also hit r"
-        },
-        {
-          "id": "agritech-20c9f00d9b",
-          "title": "India’s wheat area set for sizeable fall",
-          "source": "Grain Central",
-          "teaser": ""
-        },
-        {
-          "id": "agritech-98ee387ad9",
-          "title": "Nvidia CEO Jensen Huang's congressional interview to be under oath",
-          "source": "Reuters",
-          "teaser": "",
-          "buzz": 4,
-          "flags": [
-            "no clear fit with 'Agritech'"
-          ],
-          "dupes": [
-            "beyond-your-beat-5905607564",
-            "global-economics-85cabe8b2c",
-            "world-b22c732059"
-          ]
-        },
-        {
-          "id": "agritech-a34e172223",
-          "title": "India launches CBDC-based digital food currency pilot in Puducherry",
-          "source": "DD News",
-          "teaser": "The Government on Thursday launched a pilot project using Central Bank Digital Currency (CBDC) to distribute food subsidies under the Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY) in Puducherry.\nThe initiative seeks to make the delivery of food benefits more transparent, efficient and secure thro"
+          "id": "agritech-99cc4add40",
+          "title": "Bayer: Scaling Direct-Seeded Rice in India - The World Business Council for Sustainable Development (WBCSD)",
+          "source": "The World Business Council for Sustainable Development (WBCSD)",
+          "teaser": "This impact story is part of a series featuring India Landscape Accelerator (ILA) member companies and their efforts to scale Climate -Smart agriculture (CSA) in Indian landscapes. The series highlights existing company-led initiatives, lessons for implementation, and opportunities for ILA to accele"
         }
       ]
     },
@@ -400,120 +444,101 @@
       "slug": "indian-startups",
       "stories": [
         {
-          "id": "indian-startups-1b19afa8f8",
-          "title": "Startup India Fund of Funds 2.0 to be anchor investor in Capria Ventures Rs 800 Cr Fund III",
+          "id": "indian-startups-ec369d05fc",
+          "title": "Axis Bank targets 200 deeptech startups as it expands lending portfolio",
           "source": "YourStory RSS Feed",
-          "teaser": "Startup India Fund of Funds 2.0 to be anchor investor in Capria Ventures Rs 800 Cr Fund III\nCapria Ventures has already invested in 9 AI led deeptech startups as it aims to back companies that have an impact on core sectors of the economy.\nCapria Ventures has secured an anchor commitment from Startu",
-          "img": true
-        },
-        {
-          "id": "indian-startups-8bf2226cfa",
-          "title": "OpenAI’s Territorial Tangle, Bhuvan Bam’s Bad Joke Day & More",
-          "source": "Inc42 Media",
-          "teaser": "OpenAI’s Territorial Tangle Can OpenAI train its AI models on Indian content without being bound by Indian copyright law? The ChatGPT maker thinks so. OpenAI has challenged a Delhi HC ruling on the territorial applicability of Indian copyright law, stating that its AI training conducted on overseas ",
-          "img": true
-        },
-        {
-          "id": "indian-startups-d7b88f43cd",
-          "title": "An AI chip every 14 seconds: AWS chief details cloud blitz for the agentic era",
-          "source": "YourStory RSS Feed",
-          "teaser": "An AI chip every 14 seconds: AWS chief details cloud blitz for the agentic era\nAWS is re-engineering its global cloud infrastructure for autonomous AI agents, installing custom chips every 14 seconds while deploying automated reasoning security to prevent runaway machine-speed failures.\nTo overcome ",
-          "img": true
-        },
-        {
-          "id": "indian-startups-f08ba9a712",
-          "title": "Mobile Retailers’ Body Raises Alarm Over Smartphone Price Hikes, Used Chips",
-          "source": "Inc42 Media",
-          "teaser": "Amid a slowdown in smart device sales, the All India Mobile Retailers Association (AIMRA) has raised concerns over sharp price hikes and the alleged undisclosed use of refurbished components in smartphones. The association has called on manufacturers to roll back price increases and urged regulators",
-          "img": true
-        },
-        {
-          "id": "indian-startups-6b3e7c8576",
-          "title": "Soket AI Closes $27 Mn Seed Round, Targets 120 Bn Parameter Model",
-          "source": "Inc42 Media",
-          "teaser": "Bengaluru-based AI startup Soket AI has closed a $27 Mn (about ₹249 Cr) seed funding round, including government support under the IndiaAI Mission and private investment from Bajaj Finance, Pennant Technologies, and Finvolve. The startup is counting ₹177 Cr (around $21 Mn) in previously announced In",
-          "buzz": 2,
+          "teaser": "Axis Bank targets 200 deeptech startups as it expands lending portfolio\nWith a Rs 3,000 crore startup credit book, the bank plans to increase its deeptech exposure, focusing on AI, space-tech, defence-tech and semiconductors over the next two to three years.\nAxis Bank plans to expand its exposure to",
+          "buzz": 3,
           "img": true,
-          "flags": [
-            "routine funding round (one company's raise: L1 data point)"
-          ],
           "dupes": [
-            "ai-117d4d2c4d"
+            "global-economics-9ed73d3367",
+            "india-deep-tech-164e39a2a1"
           ]
         },
         {
-          "id": "indian-startups-ad8a76b9c8",
-          "title": "Soket AI raises $27 Mn seed round",
-          "source": "Entrackr : Latest Posts",
-          "teaser": "Bengaluru-based artificial intelligence startup Soket AI has raised $27 million (around Rs 249 crore) in a seed funding round, combining government-backed support under the IndiaAI Mission with investments from Bajaj Finance, Pennant Technologies and Finvolve.\nThe round includes Rs 177 crore (around",
-          "buzz": 2,
-          "img": true,
-          "flags": [
-            "routine funding round (one company's raise: L1 data point)"
-          ],
-          "dupes": [
-            "global-economics-9a52481e8f"
-          ]
+          "id": "indian-startups-5cbeee693f",
+          "title": "Deloitte In Talks To Acquihire Rocket’s 50-Member Team Ahead Of Shutdown: Report",
+          "source": "Inc42 Media",
+          "teaser": "Consulting firm Deloitte is in talks to acquihire around 50 employees of Accel-backed AI startup Rocket, which is winding down operations. Citing sources, Economic Times reported that the proposed deal would exclude Rocket’s three cofounders and include some of its IT hardware. It remains unclear wh",
+          "img": true
         },
         {
-          "id": "indian-startups-028e7faf61",
-          "title": "Freyr Energy secures $10M from Mirova",
-          "source": "YourStory RSS Feed",
-          "teaser": "Freyr Energy secures $10M from Mirova\nThe capital will be used to finance Freyr Energy’s inventory, including solar panels, inverters and other equipment required for rooftop installations.\nRooftop solar company Freyr Energy has secured $10 million from Mirova, an affiliate of Natixis Investment Man",
-          "buzz": 5,
-          "img": true,
-          "flags": [
-            "routine funding round (one company's raise: L1 data point)"
-          ],
-          "dupes": [
-            "climate-energy-1127068a53",
-            "climate-energy-5aa6b4d8c7",
-            "climate-energy-c1cc23850e",
-            "climate-energy-e25592e154"
-          ]
-        },
-        {
-          "id": "indian-startups-af7b142790",
-          "title": "PhysicsWallah to acquire College Vidya, TeamLease EdTech for Rs 134 Cr",
-          "source": "Entrackr : Latest Posts",
-          "teaser": "Edtech unicorn PhysicsWallah (PW) has proposed to acquire College Vidya and TeamLease EdTech to expand its online higher education business.\nThe company’s board approved the proposed acquisitions on December 1, 2026.\nPW will acquire up to 70% stake in College Vidya, operated by Blackboard E-Learning",
+          "id": "indian-startups-80de837e53",
+          "title": "Azim Premji Commits $1.5 Bn To Premji Invest’s New AI Fund",
+          "source": "Inc42 Media",
+          "teaser": "Wipro founder Azim Premji has reportedly committed $1.5 Bn (over ₹13,959 Cr) from his endowment to the fifth fund of investment firm, Premji Invest, which will focus on AI, semiconductor chips, hardware and robotics. The new fund plans to back around 25 companies across early-stage, growth-stage and",
           "buzz": 2,
           "img": true,
           "dupes": [
-            "global-economics-60d6b3873d"
+            "indian-startups-e3b270727f"
           ]
         },
         {
-          "id": "indian-startups-b2a791c8bd",
-          "title": "Qure.ai's revenue plunges to Rs 120 Cr in FY26, losses jump 2.48X to Rs 223 Cr",
-          "source": "Entrackr : Latest Posts",
-          "teaser": "Qure.ai, a healthtech startup leveraging artificial intelligence for radiology solutions, continued to report heavy losses in FY26, which widened 2.5X to Rs 223 crore. Meanwhile, its revenue declined 31.4% during the year amid higher operating expenses.\nThe company's revenue from operations declined",
+          "id": "indian-startups-c6fead3782",
+          "title": "Premji commits $1.5 billion to venture firm for AI, hardware bets - Bloomberg News reports",
+          "source": "Funding-Tech-Economic Times",
+          "teaser": "- Indian billionaire Azim Premji has moved $1.5 billion through his endowment into venture capital firm Premji Invest's fifth fund, which will back artificial intelligence and hardware companies, Bloomberg News reported on Wednesday.\nThe new fund, which could deploy as much as $600 million each year",
           "img": true
         },
         {
-          "id": "indian-startups-0cb28324ad",
-          "title": "Indian Startup Funding Fell 49% To $146.7 Million",
-          "source": "Retail News Asia",
-          "teaser": "Indian Startup Funding Fell 49% To $146.7 Million\nIn 4 slides\n- 22 transactions recorded in the preceding week retailnews.asia\n- The numbers Indian startups raised $146.7 million across 15 deals between November 23 and November 27, dropping 49.3 percent from $291.3 million the previous week. retailn"
+          "id": "indian-startups-d55616564e",
+          "title": "Eternal Launches Enterprise AI Platform Ether",
+          "source": "Inc42 Media",
+          "teaser": "Eternal founder Deepinder Goyal has launched an enterprise AI platform, Ether, which allows employees to build and deploy applications, workflows and AI agents without requiring engineering expertise. Announcing the launch on X on today Goyal said a group of engineers at Zomato had quietly developed",
+          "img": true
         },
         {
-          "id": "indian-startups-585c55ac94",
-          "title": "AI data startup Eon raises $250M at $7B valuation",
-          "source": "TechCrunch",
-          "teaser": "Eon, a startup that offers sophisticated data backup and recovery tools that also turns this data into AI-ready context, has raised a $250 million round at a $7 billion valuation, it announced on Tuesday. The round was led by Georgian, a firm that that only invests in six companies a year then helps",
+          "id": "indian-startups-1afe1df881",
+          "title": "Anthropic, K'taka govt to partner to train students in AI skills, boost citizen services",
+          "source": "YourStory RSS Feed",
+          "teaser": "Anthropic, K'taka govt to partner to train students in AI skills, boost citizen services\nThe initiative was announced after a meeting in Bengaluru on Wednesday between Mariano-Florentino (Tino) Cuéllar, Anthropic’s Chief Global Affairs Officer and the Minister for Home, Electronics, IT and BT, and e",
+          "img": true
+        },
+        {
+          "id": "indian-startups-02a612d623",
+          "title": "Startup News Today: AI Leads India's Startup Revival as Funding Hits $857 Million",
+          "source": "TICE News",
+          "teaser": "India's startup ecosystem is witnessing renewed momentum as capital flows into sovereign AI, industrial automation and early-stage ventures, while funding activity rebounds and regulatory developments reshape the operating landscape for digital businesses. From a $27 million boost for a homegrown fo"
+        },
+        {
+          "id": "indian-startups-2cde33259e",
+          "title": "Accenture, Jio to form new company with $480M investment for AI-led autonomous offerings",
+          "source": "YourStory RSS Feed",
+          "teaser": "Accenture, Jio to form new company with $480M investment for AI-led autonomous offerings\nThe new company will combine operating experience from Reliance group companies and technology products licensed to it by Jio and Accenture with Accenture's industry expertise and customer relationships.\nAccentu",
+          "img": true
+        },
+        {
+          "id": "indian-startups-6c2551c44f",
+          "title": "Groww founders back construction material quick delivery startup HandyPanda",
+          "source": "Funding-Tech-Economic Times",
+          "teaser": "Stargazer Fund, an early-stage venture fund floated by the Groww cofounders, has led a $785,000 seed funding round in HandyPanda, a tech-led platform delivering construction and home improvement material within an hour.The round, which takes the Gurugram-based startup’s total funding to $1 million, ",
+          "img": true
+        },
+        {
+          "id": "indian-startups-c8b0cc0924",
+          "title": "Europe’s Planet A looks beyond climate tech with new $215M fund",
+          "source": "Venture Capital News | TechCrunch",
+          "teaser": "Berlin-based deep tech VC firm Planet A has raised a second fund that differs from its first vintage in two notable ways: it is bigger — €200 million versus €160 million, or $215 million versus $173 million at the time; and its mandate now goes beyond climate tech, TechCrunch learned exclusively.\nWi",
           "flags": [
-            "routine funding round (one company's raise: L1 data point)",
             "no clear fit with 'Startups & Venture'"
           ]
         },
         {
-          "id": "indian-startups-134590f24d",
-          "title": "Robotic construction startup TerraFirma soars to $2.9B valuation",
-          "source": "The Business Journals",
-          "teaser": "",
-          "flags": [
-            "no clear fit with 'Startups & Venture'"
+          "id": "indian-startups-65f093b881",
+          "title": "Indian startup funding rebounds 26% to $857 Mn in November",
+          "source": "Entrackr : Latest Posts",
+          "teaser": "Indian startups raised $857 million in November, a 26.4% month-on-month increase following a sharp 47.5% decline in October, despite deal activity falling to 73 from 108 in the previous month. The month saw four large funding rounds, led by GIVA’s $100 million raise, followed by $80 million raised b",
+          "img": true,
+          "dupes": [
+            "indian-startups-c5df9bc25a"
           ]
+        },
+        {
+          "id": "indian-startups-c8ef286d1c",
+          "title": "Ola Electric drops out of top five in November EV sales",
+          "source": "Entrackr : Latest Posts",
+          "teaser": "Ola Electric dropped out of the top five electric two-wheeler manufacturers in India in November 2026, as Greaves Electric Mobility moved up the rankings with an increase in sales. Ola Electric's registrations declined 28% month on month during the period. Meanwhile, Bajaj Auto continued to narrow t",
+          "img": true
         }
       ]
     },
@@ -522,10 +547,37 @@
       "slug": "india-deep-tech",
       "stories": [
         {
-          "id": "india-deep-tech-836204fa78",
-          "title": "India’s Semiconductor Market Set to Reach $200 Billion by 2035, Says EY-IESA Report",
-          "source": "Indian Startup Times",
-          "teaser": "India’s semiconductor market is projected to grow more than threefold, from nearly $64 billion in 2026 to $200 billion by 2035, according to a report by EY and the India Electronics and Semiconductor Association (IESA).\nTitled Semicon India 2.0: From Capacity Creation to Ecosystem Leadership, the re"
+          "id": "india-deep-tech-d3667e4e78",
+          "title": "India's space startup from Bengaluru successfully tests TEA/TEB rocket ignition, but how could it...",
+          "source": "Moneycontrol.com",
+          "teaser": ""
+        },
+        {
+          "id": "india-deep-tech-3032a63bb1",
+          "title": "Indian Navy seeks long-range drones that can take off vertically from ships, resist enemy jamming",
+          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
+          "teaser": "New Delhi: The Indian Navy is looking for long-range autonomous drones that can take off and land vertically from warships without personnel assistance. The drones are needed to strengthen the Navy’s ability to monitor maritime activity, gather intelligence, and conduct surveillance over long distan"
+        },
+        {
+          "id": "india-deep-tech-5287d99591",
+          "title": "Indian Army’s new address: Shaurya Bhawan replaces historic South Block as headquarters",
+          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
+          "teaser": "New Delhi: The Indian Army Headquarters have moved out from South Block in New Delhi to a brand new eight-storey building known as Shaurya Bhawan. The new building covers 40 acres of land and can accommodate up to 5,500 people. The new headquarters building was officially inaugurated on Tuesday by A"
+        },
+        {
+          "id": "india-deep-tech-28a1d06118",
+          "title": "Indian space startup fires first-of-its-kind rocket engine for its reusable launch vehicle",
+          "source": "India Today",
+          "teaser": "Indian space startup fires first-of-its-kind rocket engine for its reusable launch vehicle\nReusable rockets need engines capable of operating through multiple phases of a mission. Bengaluru-based Ethereal Exploration Guild has completed an important ignition test to achieve just that.\nAn Indian spac",
+          "flags": [
+            "press-release phrasing: 'first-of-its-kind'"
+          ]
+        },
+        {
+          "id": "india-deep-tech-a876e2fc0c",
+          "title": "Won’t buy Japan’s Mogami but open to warship co-design, stealth mast deal likely in 2027—Navy Chief",
+          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
+          "teaser": "New Delhi: The Indian Navy does not plan to buy Mogami-class frigates from Japan but is open to jointly designing future warships with it, Chief of the Naval Staff Admiral Krishna Swaminathan said Wednesday. He also said the Navy expects to sign a contract in early 2027 for eight Unified Complex Rad"
         },
         {
           "id": "india-deep-tech-4397f1ffe2",
@@ -537,49 +589,23 @@
           ]
         },
         {
-          "id": "india-deep-tech-81529c748f",
-          "title": "Navy chief flags India’s 8x warship production gap with China, backs civil-military shipbuilding push",
-          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
-          "teaser": "New Delhi: Chief of the Naval Staff Admiral Krishna Swaminathan on Tuesday called for an overhaul of India’s shipbuilding ecosystem, pointing to the stark gap with China, which built more than eight times India’s warship output in 2024-25. He said the Indian Navy would support a joint industry-gover"
-        },
-        {
-          "id": "india-deep-tech-80a95c395f",
-          "title": "Japan looks to India’s shipyards to build naval vessels as it faces capacity crunch",
-          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
-          "teaser": "Japan govt proposing expenditure of up to $350 bn over next 5 yrs on defence. As it ramps up own procurement, Tokyo and New Delhi explore option to build naval vessels for JMSDF."
-        },
-        {
-          "id": "india-deep-tech-87ed147952",
-          "title": "Exclusive: Govt examines plan to merge 4 defence PSU shipyards into 2 to take on global rivals",
-          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
-          "teaser": "New Delhi: The government is examining a proposal to merge the country’s four defence public sector undertaking (DPSU) shipyards into two, one on each coast, to sharpen competitive advantage globally and keep shipbuilding capacity from being fragmented, ThePrint has learnt\nThe Department of Defence ",
-          "flags": [
-            "intent, not an event (aims/plans/MoU, no number)"
-          ]
-        },
-        {
-          "id": "india-deep-tech-5df8787a53",
-          "title": "Nvidia and AMD back quantum startup Riverlane in $140m Series D",
-          "source": "Sifted",
-          "teaser": "UK-based Riverlane, which builds chips that help quantum computers make fewer errors, has raised $140m in Series D funding at a valuation of $1.2bn.\nNews\nNovember 30, 2026\nNvidia and AMD back quantum startup Riverlane in $140m Series D\nThe UK-based startup is building a chip to carry out error corre",
+          "id": "india-deep-tech-200f5472ac",
+          "title": "Warsaw-Based Expeditions Leads €3.2M Investment in French Drone Navigation Startup Zero Industries",
+          "source": "The Recursive",
+          "teaser": "👯 Founder(s): Frederico Baptista – Co-founder & CEO, João Silva – Co-founder & CTO, Álvaro Patrício – Co-founder & COO\n📅 Founding year: 2025\n🏭 Industry: Defense tech, aerospace, AI, autonomous systems and drones\n💥 Problem: Military drones increasingly operate in environments where GPS signals are ja",
+          "buzz": 2,
           "flags": [
             "no clear fit with 'India Deep Tech'"
+          ],
+          "dupes": [
+            "india-deep-tech-8c49ed8741"
           ]
         },
         {
-          "id": "india-deep-tech-ac22ede12f",
-          "title": "China’s robotics startup AgiBot completes new round of funding, valuation topping 60 billion yuan: source",
-          "source": "Global Times",
-          "teaser": "China’s robotics startup AgiBot completes new round of funding, valuation topping 60 billion yuan: source\nA humanoid robot performs during a partner conference held by Chinese company AGIBOT in Jakarta, Indonesia, June 9, 2026. (Photo: Xinhua)\nShanghai-based robotics startup AgiBot has raised severa",
-          "flags": [
-            "no clear fit with 'India Deep Tech'"
-          ]
-        },
-        {
-          "id": "india-deep-tech-5bb7dff61d",
-          "title": "Drone-traffic firm ANRA raises growth equity led by Harbert",
-          "source": "Dealroom",
-          "teaser": "",
+          "id": "india-deep-tech-1b3c02e202",
+          "title": "Air Force Puts More Funding Toward AI Software to Analyze Drone Incursions at Bases",
+          "source": "Air & Space Forces Magazine",
+          "teaser": "As U.S. military bases around the globe confront a rash of drone incursions, the Air Force is putting new funding into artificial intelligence software developed under one of its major commands to more quickly and deeply understand the patterns of these incidents.\nAFWERX, the Air Force’s technology ",
           "flags": [
             "no clear fit with 'India Deep Tech'"
           ]
@@ -591,104 +617,84 @@
       "slug": "global-economics",
       "stories": [
         {
-          "id": "global-economics-18b00cc8db",
-          "title": "Warren Buffett, legendary investor who built Berkshire Hathaway empire, dies at 96",
-          "source": "Reuters",
-          "teaser": "",
-          "buzz": 6,
-          "dupes": [
-            "global-economics-115795b3a6",
-            "global-economics-c4e73432b5",
-            "world-01b845cde6",
-            "world-0da0bb04ce",
-            "world-5078ccd130"
-          ]
+          "id": "global-economics-80cd364b60",
+          "title": "Wall Street Economists Call Peak for AI, With Smaller Boost for 2027",
+          "source": "Bloomberg Economics",
+          "teaser": "The economy is expected to remain resilient despite headwinds from spending, fiscal policy and interest rates."
         },
         {
-          "id": "global-economics-3f609c4cea",
-          "title": "Sorin Investments sharpens focus on AI infrastructure, deeptech",
+          "id": "global-economics-98eb833449",
+          "title": "Nvidia Blackwell’s $3.6 billion deals: How Megaspeed linked China’s Alibaba unit to AI chips amid US curbs",
           "source": "mint - companies",
-          "teaser": "Sorin Investments is scouting opportunities across applied artificial intelligence (AI), wealth management and broking, and technology-led manufacturing businesses as it looks to complete portfolio construction for its ₹1,350-crore Fund I, a top executive at the venture capital (VC) firm said.\nThe i",
+          "teaser": "Sayantani BiswasPublished2 Dec 2026, 04:26 PM IST\nMegaspeed, a Singapore-based company under scrutiny over alleged Nvidia chip smuggling, recorded billions of dollars in deals involving Alibaba's Singapore unit. The reported transactions reveal how Chinese companies have allegedly sought access to p",
           "img": true
         },
         {
-          "id": "global-economics-2422f62267",
-          "title": "Amazon to invest up to $100 million in AI, robotics labs to develop new materials",
-          "source": "Business News Today: Latest Business News, Finance News",
-          "teaser": "Updated - December 02, 2026  at 04:08 AM.\nAmazon.com plans to spend up to $100 million on ‌AI and robotics laboratories run by startup Lila Sciences to speed up its search for new materials under ‌a program launched on Tuesday, executives from both ‌companies told Reuters.\nThe program, ‌called Amazo",
-          "img": true
+          "id": "global-economics-507d53730f",
+          "title": "Top Republican accuses Jensen Huang of ‘wilful blindness’ after Nvidia CEO appears before House members",
+          "source": "Business | The Guardian",
+          "teaser": "A top Republican lawmaker accused Nvidia chief Jensen Huang of “wilful blindness” to national security concerns, after the CEO of Nvidia appeared before two congressional committees in closed-door sessions on Tuesday in a marathon questioning that lasted nearly 12 hours.\nDuring the testimony Huang t"
         },
         {
-          "id": "global-economics-5bdb5b7d00",
-          "title": "Traders Place Big Options Bet on Fed Cuts as Soon as Late 2027",
-          "source": "Bloomberg.com",
-          "teaser": "",
-          "buzz": 2,
-          "dupes": [
-            "global-economics-bbe2d520bd"
-          ]
+          "id": "global-economics-8a0cb7f548",
+          "title": "US Economy to Grow at Solid, But Slower Pace in 2027 as AI Boom Fades",
+          "source": "Bloomberg Economics",
+          "teaser": "The US economy is set to lose a little steam in 2027 as it moves past peak growth in AI-related business investment, according to end-of-year forecasts published by top Wall Street firms."
         },
         {
-          "id": "global-economics-6d00b9e7d0",
-          "title": "Goldman’s New AI Trade: Buy SpaceX Chip Debt, Sell Data Centers",
-          "source": "mint - markets",
-          "teaser": "(Bloomberg) -- Bankers at Goldman Sachs Group Inc. are recommending that investors buy SpaceX-related chip bonds it helped underwrite last month, arguing the notes pay similar income for less risk when compared to data center debt.\nIn private messages sent to money managers, Goldman salespeople have",
-          "img": true
-        },
-        {
-          "id": "global-economics-ad40212a57",
-          "title": "EXCLUSIVE: EU proactively addressing UK Scotch tariff dispute in its India trade talks",
-          "source": "Reuters",
-          "teaser": "",
-          "dupes": [
-            "india-ad40212a57"
-          ]
-        },
-        {
-          "id": "global-economics-dd28401340",
-          "title": "Wall St ends higher as bruised AI trade steadies",
+          "id": "global-economics-1e20d69d8f",
+          "title": "India's central bank proposes higher wilful defaulter threshold",
           "source": "Reuters",
           "teaser": ""
         },
         {
-          "id": "global-economics-97f8d7edda",
-          "title": "Apollo’s Slok Says Fed Risks ‘Big Mistake’ With a December Hike",
-          "source": "Bloomberg Economics",
-          "teaser": "The Federal Reserve should keep interest rates steady at its meeting next week to avoid a “big mistake” that could dent economic growth, according to Apollo Global Management Inc. Chief Economist Tors",
-          "buzz": 2,
-          "dupes": [
-            "global-economics-d135d0472e"
-          ]
+          "id": "global-economics-906917c239",
+          "title": "Amazon unveils new open-weight AI model, faster chip at annual conference",
+          "source": "Reuters",
+          "teaser": ""
         },
         {
-          "id": "global-economics-0a16887750",
-          "title": "Elon Musk’s SpaceX-Bloom Energy deal: What’s the India connection that led to MTAR Technologies’ 20% rally?",
-          "source": "mint - companies",
-          "teaser": "Elon Musk's SpaceX is set to use Bloom Energy's fuel-cell systems to supply power for a large AI data centre at the company's Starbase site in Texas, as per a report by Bloomberg News, which has cited a Texas air-quality permit filing.\nWith the planned installation, 4.3 gigawatts of generating capac",
+          "id": "global-economics-347bb170c6",
+          "title": "Eternal opens enterprise AI platform Ether for external businesses",
+          "source": "Business News Today: Latest Business News, Finance News",
+          "teaser": "Updated - December 02, 2026  at 09:41 PM.\nEternal, which owns Zomato and Blinkit, has opened its enterprise artificial intelligence (AI) platform Ether to external businesses. This comes after building and deploying more than 5,000 applications, workflows and AI agents internally over the past few m",
           "img": true
         },
         {
-          "id": "global-economics-a156ca0704",
-          "title": "Ford to end car production in Germany after nearly a century",
-          "source": "Business | The Guardian",
-          "teaser": "Ford is to end a 100-year history of producing cars in Germany with the closure of its Cologne plan that used to produce the Ford Fiesta.\nThe US carmaker had cut back production last year, citing weak demand for the electric Capri and the Ford Explorer SUV, but announced on Tuesday that it was closi",
-          "buzz": 2,
+          "id": "global-economics-1f878d904f",
+          "title": "Measured ECB Response to Iran Shock Appropriate, De Cos Says",
+          "source": "Bloomberg Economics",
+          "teaser": "The European Central Bank’s monetary-policy response to fallout from the Iran war is the right one, according to Pablo Hernandez de Cos, who’s set to lead the institution starting early next year."
+        },
+        {
+          "id": "global-economics-ef5085f9df",
+          "title": "The Guild demonstrates India’s first TEA/TEB rocket engine ignition system",
+          "source": "Business News Today: Latest Business News, Finance News",
+          "teaser": "Updated - December 02, 2026  at 09:55 PM.\nEthereal Exploration Guild (The Guild), an Indian space technology startup, has demonstrated what it claims to be India’s first triethylaluminium/triethylborane (TEA/TEB) ignition system that delivers ignition fluid directly through a rocket engine injector.",
+          "img": true
+        },
+        {
+          "id": "global-economics-354eb14f58",
+          "title": "Pernod Ricard sues India over Scotch shipments and bank guarantees despite India-UK trade deal: Here's why",
+          "source": "mint - companies",
+          "teaser": "Bhanu PratapPublished2 Dec 2026, 04:38 PM IST\nPernod Ricard has taken the Indian government to court over the hefty financial guarantees customs authorities are demanding to release bulk Scotch whisky shipments, escalating a dispute over the tariff concessions promised under the India-UK trade agree",
+          "img": true
+        },
+        {
+          "id": "global-economics-b0d2d42c25",
+          "title": "SpaceX could have forced homeowners to sell land near its Texas rocket base. Why did Elon Musk refuse?",
+          "source": "mint - companies",
+          "teaser": "LivemintPublished2 Dec 2026, 10:45 PM IST\nElon Musk has pushed back against reports surrounding SpaceX's land acquisition plans near its Starbase rocket facility in Texas, saying the company was offered the option of using eminent domain to acquire properties but chose not to pressure homeowners int",
+          "img": true
+        },
+        {
+          "id": "global-economics-f9866ad63f",
+          "title": "Business Insider to cut around 25% of staff as AI upends web traffic",
+          "source": "Reuters",
+          "teaser": "",
           "dupes": [
-            "world-5f6ac45c0f",
-            "world-a156ca0704"
+            "world-f9866ad63f"
           ]
-        },
-        {
-          "id": "global-economics-384f942d2f",
-          "title": "US Construction Spending on Data Centers Eclipses $100 Billion",
-          "source": "Bloomberg Economics",
-          "teaser": "Monthly US construction spending on data centers exceeded $100 billion on an annualized basis for the first time in October, underscoring the AI investment boom’s ongoing importance as a driver of eco"
-        },
-        {
-          "id": "global-economics-a26c9f2219",
-          "title": "South Africa Central Bank Chief Flags Potential Upgrade Gains",
-          "source": "Bloomberg Economics",
-          "teaser": "South African Reserve Bank Governor Lesetja Kganyago said a lower inflation target and tighter fiscal policy have helped bring down government borrowing costs, as he flagged the potential for further "
         }
       ]
     },
@@ -697,105 +703,111 @@
       "slug": "india",
       "stories": [
         {
-          "id": "india-6004763098",
-          "title": "Delimitation Bill passes the Lok Sabha test with a 363-166 vote margin",
+          "id": "india-9969ad0b74",
+          "title": "India, U.S. wrap up three-day talks on first phase of trade pact",
           "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
-          "teaser": "The Lok Sabha on Tuesday (December 1, 2026) passed the Constitution (132nd Amendment) Bill, 2026, along with companion legislation aimed at expanding the size of the Lok Sabha, paving the way for nationwide redrawing of constituencies, and operationalising women’s reservation in the Lok Sabha and St",
-          "buzz": 4,
+          "teaser": "India and the U.S. on Wednesday (December 2, 2026) wrapped up a three-day negotiations on the first phase of their proposed bilateral trade agreement (BTA), amid new tariffs announced by the Trump administration last month, an official said.\nThe negotiations began on November 30, the official said.\n",
+          "buzz": 3,
           "img": true,
           "dupes": [
-            "beyond-your-beat-d649d19f29",
-            "global-economics-bc525bc936"
+            "india-47e71cbdd5",
+            "india-5bbe834cf1",
+            "india-e0f173e5c8"
           ]
         },
         {
-          "id": "india-3e6f99fece",
-          "title": "Delimitation Bill Highlights: Historic Delimitation Bill Clears Lok Sabha With 2/3rd Majority",
-          "source": "NDTV News Search Records Found 1000",
-          "teaser": "Delimitation Bill Highlights: Of the 532 out of 543 members who were present and voted, 363 were in favour, 166 against, giving the BJP-led government a comfortable Special Majority, with more than 10",
-          "buzz": 4,
+          "id": "india-77893139d5",
+          "title": "Visakhapatnam students showcase innovative cooling solutions at BrainyBotz AROHA 2026",
+          "source": "Education News Today | The Hindu",
+          "teaser": "What if a house could stay cool even in peak summer without an air conditioner? That was the question young innovators set out to answer at AROHA 2026, the annual expo organised by Visakhapatnam-based BrainyBotz EdTech at the Ratan Tata Innovation Hub held recently.\nCentred on the theme ‘Beat the He",
           "img": true
         },
         {
-          "id": "india-05507333a9",
-          "title": "Scientist Jagannath Nayak appointed new DRDO chief",
+          "id": "india-408afca6f5",
+          "title": "Is MBA losing its edge? Skills that matter now",
+          "source": "Education News Today | The Hindu",
+          "teaser": "Published - December 02, 2026 02:53 pm IST\nLive Now\t\t\t\t\t\t\t\t\tNews\n\t\n\t\t\n\t\t\t\t\t\t\t\t\t \n\t\t\t\t\n   States\n\t\t\n\t\n\t\t\t\t\t\t\t\t\t \n\t\t\t\t\n   Cities\n\t\t\n\t\n\t\t\t\t\t\t\t\t\tEntertainment\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tOpinion\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tBusiness\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tSport\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tTechnology\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tScience\n\t\n\t\t\n\t\t\t\t\t\t\t\t\tData\n\t\n\t\t\n\t\t\n\t\n\t\t\t\t",
+          "img": true
+        },
+        {
+          "id": "india-35fa3dfc14",
+          "title": "Nokia selected by Neysa to scale AI infrastructure in India",
+          "source": "ET Datacenters",
+          "teaser": "Finnish telecom gear maker Nokia has been selected by AI cloud provider Neysa Networks to deliver the AI networking fabric for Neysa’s AMD Instinct MI350X GPU cluster on Neysa Tytan in India, the company announced on Tuesday.This deployment aims to address the growing demand for large-scale AI train"
+        },
+        {
+          "id": "india-e031982621",
+          "title": "Special Parliament session on delimitation LIVE: Rajya Sabha continues late-night debate; PM appeals for unanimity on Bills",
           "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
-          "teaser": "Scientist Jagannath Nayak was on Tuesday (December 1, 2026) appointed the Chairperson of the Defence Research and Development Organisation (DRDO).\nMr. Nayak currently serves as Director General (Missiles and Strategic Systems), Hyderabad.\nAccording to the Personnel Ministry, the move came after the ",
+          "teaser": "Watch | Rajya Sabha takes up Delimitation Bills in special session\nWatch | After Lok Sabha passage, Delimitation Bill heads to Rajya Sabha\n- outside parliamentDecember 03, 2026 00:04Rijiju hopes senior leaders like Kharge others will support Bills after PM's appeal After Prime Minister Narendra Modi",
+          "buzz": 3,
+          "dupes": [
+            "beyond-your-beat-d54a3d6c61",
+            "india-6d92e0b113",
+            "india-e5c438849a"
+          ]
+        },
+        {
+          "id": "india-53c6165d9d",
+          "title": "Delimitation Bill Debate | \"Biggest Decision On Women Empowerment After Independence\": PM Modi Top Quotes",
+          "source": "NDTV News Search Records Found 1000",
+          "teaser": "PM Modi speaks during the delimitation debate in Rajya Sabha",
           "buzz": 2,
-          "img": true,
+          "img": true
+        },
+        {
+          "id": "india-72acd5914f",
+          "title": "India-US conclude fresh round of trade talks amid mounting tariff pressure",
+          "source": "Business Standard",
+          "teaser": "India-US conclude fresh round of trade talks amid mounting tariff pressure\nIndia and the US concluded fresh trade talks amid mounting pressure on New Delhi to finalise the pact and secure a 17 per cent tariff, failing which duties could rise to 25 per cent\nListen to This Article\nIndia and the United"
+        },
+        {
+          "id": "india-7785752974",
+          "title": "With ‘Congress mindset for women’ attack, PM Modi’s Rajya Sabha push for delimitation",
+          "source": "The Indian Express",
+          "teaser": "",
+          "buzz": 2,
           "dupes": [
-            "beyond-your-beat-e97c2992b0",
-            "global-economics-6f98af389a"
+            "india-e0f82d9a67"
           ]
         },
         {
-          "id": "india-faa6b053d1",
-          "title": "European Union to address Scotch tariff issue in India trade deal negotiations",
-          "source": "Telegraph India",
-          "teaser": ""
-        },
-        {
-          "id": "india-a392007452",
-          "title": "Economists turn bullish on India's FY27 GDP growth after Q2FY27 data",
+          "id": "india-2e3c922faa",
+          "title": "UK universities flag policy gaps in expanding research ties with India",
           "source": "Business Standard",
-          "teaser": "A Business Standard poll of 11 agencies showed that economists revised their estimates upwards, taking the average to 7.5 per cent from 7.2 per cent earlier. Most of them, however, warned that rising inflation, a weak monsoon and higher interest rates could slow growth in the second half (H2) of FY2"
+          "teaser": "Policy gaps a hurdle to expanding research ties with India: UK universities\nThe universities are looking to use the British Council's UK Universities in India Members Programme (UKIN) to collectively raise their concern with the Indian government\nListen to This Article\nBritish universities have said"
         },
         {
-          "id": "india-dd06a31493",
-          "title": "Korea India Trade Council opens Chennai office to link MSMEs, startups and universities across both countries",
-          "source": "PropNewsTime",
-          "teaser": "SBI Term Loan: \n                    RLLR: 8.15 | \n                    7.25% - 8.55%\n                \n                    Canara Bank: \n                    RLLR: 8 | \n                    7.15% - 9.85%\n                \n                    ICICI Bank: \n                    RLLR: -- | \n                  "
-        },
-        {
-          "id": "india-fb54b43424",
-          "title": "In PM Modi's Delimitation Victory, A 'Nuclear' Echo From Manmohan Singh Era",
-          "source": "NDTV News Search Records Found 1000",
-          "teaser": "Manmohan Singh and PM Modi.",
-          "img": true
-        },
-        {
-          "id": "india-4a654fb074",
-          "title": "German AI researcher found dead ‘in pool of blood’ at Bhopal home",
-          "source": "The Indian Express",
-          "teaser": ""
-        },
-        {
-          "id": "india-cf481b3ff3",
-          "title": "India-US trade agreement at advanced stage, talks ongoing: MEA",
-          "source": "Investment Guru",
-          "teaser": "2026-12-01 03:56:00 pm | Source: IANS                 \n                \n                    India-US trade agreement at advanced stage, talks ongoing: MEA\nDisclaimer:\n                    The content of this article is for informational purposes only and should not be considered financial or\n        ",
-          "buzz": 2
-        },
-        {
-          "id": "india-2ee70145db",
-          "title": "India’s GDP grew by 7.9% in third quarter, strengthening case for rate hike",
-          "source": "The Real Economy Blog",
-          "teaser": "India’s economy grew by 7.9% in the July-September quarter, up from 7.8% in the previous quarter, despite elevated oil prices, adverse weather conditions and ongoing global uncertainty.\nThe growth exceeded both our expectations of 7.4% and the Reserve Bank of India’s projection of 7.2%.\nWith inflati"
-        },
-        {
-          "id": "india-3607d39e43",
-          "title": "India-U.S. trade deal at an advanced stage: MEA",
-          "source": "The Hindu",
-          "teaser": "India and the U.S. are at an advanced stage of finalising a \"mutually beneficial, balanced, and commercially meaningful\" bilateral trade agreement and negotiations are under way on it, the Ministry of External Affairs (MEA) said on Tuesday (December 1, 2026).\nEditorial | Pressure tactics: On the new"
-        },
-        {
-          "id": "india-4ebd6e39ba",
-          "title": "India makes strides in HIV fight, but challenges remain",
-          "source": "The Indian Express",
-          "teaser": ""
-        },
-        {
-          "id": "india-f70898b5f3",
-          "title": "Keralam CM, LoP flay passing of Delimitation Bill",
+          "id": "india-76c43b394c",
+          "title": "Cabinet approves Karnataka AI University Act, BRAINZ",
           "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
-          "teaser": "Keralam Chief Minister V.D. Satheesan has condemned the passage of the Delimitation Bill in the Lok Sabha. The Union government has challenged the principles of Indian democracy and the federal system by pushing through the Delimitation Bill, the Chief Minister said in a statement on Tuesday.\nThe Sa",
+          "teaser": "The Karnataka Cabinet on Wednesday approved the establishment of the Bengaluru Robotics and Artificial Intelligence Innovation Zone (BRAINZ) at a cost of ₹997.50 crore on nine acres of land in Aerospace Park, Devanahalli. To be set up over the next 48 months, the project aims to facilitate the estab",
           "img": true
         },
         {
-          "id": "india-061158a4f7",
-          "title": "India’s economy explained: Stronger fundamentals, faster growth",
-          "source": "DD News",
-          "teaser": "India’s economy began FY 2026-27 on a strong footing, with growth across manufacturing, services, exports and employment. Real GDP expanded by 7.9% in the second quarter, while industrial production registered a sharp 13.2% growth in October 2026. Services output also remained in expansion, exports "
+          "id": "india-223c571fa9",
+          "title": "India, Europe and the new democratic alliance: A trade deal that could change the world",
+          "source": "The Times of India",
+          "teaser": "The India-EU Free Trade Agreement could mark a historic turning point in the economic relationship between two major democratic powers. For India, it may become a transformation comparable in significance to the economic reforms of 1991. For Europe, it offers an opportunity to strengthen its global "
+        },
+        {
+          "id": "india-065e07b670",
+          "title": "India, US conclude three-day trade talks amid fresh 25% tariff threat from Trump",
+          "source": "India Today",
+          "teaser": "India, US conclude three-day trade talks amid fresh 25% tariff threat from Trump\nThe US delegation was led by Brendan Lynch, Assistant US Trade Representative for South and Central Asia and Washington's chief negotiator for the trade pact. India's negotiating team was headed by Darpan Jain, Addition"
+        },
+        {
+          "id": "india-f3faeaa13a",
+          "title": "Foreign university campuses in India: getting the bargain right",
+          "source": "Education News Today | The Hindu",
+          "teaser": "Thirteen foreign universities are recruiting students in India for the current academic year and UGC has issued 16 letters of intent under its own route. Tamil Nadu’s first foreign and Australian university campus, a branch of the University of Western Australia, got its final nod from the Universit",
+          "img": true
+        },
+        {
+          "id": "india-9accba56b8",
+          "title": "India's current account deficit set to widen in Q3; FY27 gap seen at 1-1.5%",
+          "source": "Business Standard",
+          "teaser": "India's current account deficit set to widen in Q3; FY27 gap seen at 1-1.5%\nHigher crude oil prices and a wider trade deficit may pressure India's external account, while services exports and capital inflows could limit the full-year gap.\n premium \n5 min read  Last Updated : Dec 02 2026 | 11:42 PM I"
         }
       ]
     },
@@ -804,18 +816,57 @@
       "slug": "world",
       "stories": [
         {
-          "id": "world-0556ccca08",
-          "title": "Nvidia's Huang denies sharing secrets with suspected China spy as Trump comes to his defense",
-          "source": "Reuters",
-          "teaser": "",
-          "buzz": 2
+          "id": "world-ca87987f41",
+          "title": "Russian drone strikes near Kyiv’s German embassy as eight killed in attacks on Ukraine’s capital –as it happened",
+          "source": "World news | The Guardian",
+          "teaser": "Eight dead, 'dozens' injured in 'vile' Russian attacks on Kyiv, Zelenskyy says\nUkraine’s president Volodymyr Zelenskyy responded to today’s attacks on Kyiv, confirming at least eight people were killed and “dozens” injured in “deliberate, brazen, vile Russian terror” in the city.\nHe said:\n“All day t",
+          "buzz": 3,
+          "dupes": [
+            "world-64634a575d",
+            "world-e1922c9ffc"
+          ]
         },
         {
-          "id": "world-b6fea1505d",
-          "title": "Nvidia CEO tells Congress he did nothing wrong",
+          "id": "world-eb6ec45434",
+          "title": "German embassy damaged in wave of Russian attacks on Kyiv",
+          "source": "World news | The Guardian",
+          "teaser": "A Russian drone struck near the entrance to the German embassy in Kyiv, damaging the building, hours after Moscow again called on western diplomats to evacuate the city.\nThe strike came during a wave of Russian attacks on locations across the Ukrainian capital and the neighbouring region that killed"
+        },
+        {
+          "id": "world-982d91aeb4",
+          "title": "US-EU China talks revived, AI maths disruption: 7 global relations reads",
+          "source": "World - South China Morning Post",
+          "teaser": "Advertisement\nUS-EU China talks revived, AI maths disruption: 7 global relations reads\nFrom Asian-Americans in US elections to Taiwan tension, here are highlights from the SCMP’s overseas correspondents in November 2026\n2-MIN READ2-MIN\n Listen\nWe have selected seven of the most interesting and impor",
+          "img": true
+        },
+        {
+          "id": "world-ab2e96598f",
+          "title": "Ford recalling more than 704,000 vehicles in US due to potential carbon monoxide leak in the cabin",
+          "source": "AP News",
+          "teaser": ""
+        },
+        {
+          "id": "world-8c7f2a47e5",
+          "title": "Rubio warns of Russia-Ukraine war spillover with 'unimaginable' dangers",
+          "source": "Reuters",
+          "teaser": "",
+          "buzz": 2,
+          "dupes": [
+            "world-da166a236b"
+          ]
+        },
+        {
+          "id": "world-ce4ab3fe9f",
+          "title": "Albania uses Israeli drones to curb protests",
           "source": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
-          "teaser": "Reinstated Nvidia CEO denies wrongdoing amid national security breach allegations\nNewsFeed\nNvidia CEO tells Congress he did nothing wrong\nReinstated Nvidia CEO Jensen Huang has told Congress he did nothing wrong, following allegations that his affair caused a breach to national security. Al Jazeera’",
-          "buzz": 2
+          "teaser": "Albania uses Israeli drones to curb protests\nNewsFeed\nAlbania uses Israeli drones to curb protests\nAlbanian police used Israeli drones to tear-gas people during massive anti-government demonstrations over the weekend. Albanian protesters, mostly students, organised their biggest protests yet on Alba"
+        },
+        {
+          "id": "world-cf226e5c85",
+          "title": "UK to sanction 'Russia's answer' to Starlink satellite system",
+          "source": "BBC News",
+          "teaser": "UK to sanction 'Russia's answer' to Starlink satellite system\n- Published\nThe UK will be the first Nato country to sanction \"Russia's answer\" to the Starlink high-speed satellite system, the Foreign Office (FCDO) has said.\nForeign Secretary Ed Miliband will announce 17 new sanctions to target compan",
+          "img": true
         },
         {
           "id": "world-1ecd94bb89",
@@ -825,102 +876,47 @@
           "img": true
         },
         {
-          "id": "world-ae5d6f749b",
-          "title": "Israeli settlers attack Catholic churches, Orthodox monastery in West Bank",
-          "source": "Reuters",
-          "teaser": "",
-          "buzz": 4,
+          "id": "world-1d569df2b6",
+          "title": "White House says Lutnick will testify before Congress on Nvidia after GOP chair threatens subpoena",
+          "source": "AP News",
+          "teaser": ""
+        },
+        {
+          "id": "world-5fd0a6730d",
+          "title": "Beyond the COP31 Impasse: India’s Case for a Just Climate Transition",
+          "source": "The Diplomat",
+          "teaser": "The much anticipated annual United Nations climate talks, COP31, held in Antalya, Turkiye in November 2026, ended without a deal. This led many analysts and environmentalists to throw up their hands in despair, lamenting that the world has yet again failed to reach a consensus to reduce emissions an",
+          "img": true
+        },
+        {
+          "id": "world-a2fae484f1",
+          "title": "US carmaker Ford recalls nearly 800,000 SUVs over carbon monoxide risk",
+          "source": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
+          "teaser": "US carmaker Ford recalls nearly 800,000 SUVs over carbon monoxide risk\nThe recall covers some Bronco Sport and Escape SUVs, and US regulators say the defect may be linked to two deaths.\nThe carmaker Ford is recalling nearly 800,000 Bronco and Escape sport utility vehicles (SUVs) in the United States"
+        },
+        {
+          "id": "world-c62347ff0e",
+          "title": "Rubio warns Ukraine war risks spreading into other countries",
+          "source": "BBC News",
+          "teaser": "Rubio warns Ukraine war risks spreading into other countries\n- Published\nUS Secretary of State Marco Rubio has warned that Russia's war on Ukraine is running the risk of \"metastasising\" elsewhere, because of the increasing use of drones and attacks on countries not directly involved in the conflict.",
+          "buzz": 2,
+          "img": true,
           "dupes": [
-            "world-25c13d0262",
-            "world-373c5a48c4",
-            "world-cbd0862cd7",
-            "world-cdd2730b63"
+            "world-7034dfe23b"
           ]
         },
         {
-          "id": "world-7c54c37121",
-          "title": "Michael Caine, the Cockney who conquered Hollywood, dies at 93",
-          "source": "Reuters",
-          "teaser": "",
-          "buzz": 3,
-          "dupes": [
-            "global-economics-1ff0445530",
-            "other-interests-08b58736bb"
-          ]
+          "id": "world-4c1d3766f3",
+          "title": "With Trump Threatening More Tariffs, Canada Tries to Save an Auto Plant",
+          "source": "NYT > World News",
+          "teaser": "Canada, the province of Ontario and a union are in talks with the car-maker Stellantis on reversing the plant sale and resuming production.",
+          "img": true
         },
         {
           "id": "world-b152c6cf5b",
           "title": "Nvidia and other AI stocks recover more of their losses as Wall Street's winning streak hits 3 days",
           "source": "AP News",
           "teaser": ""
-        },
-        {
-          "id": "world-20f943b1e5",
-          "title": "A Netflix Romance Is Caught in the Rivalry Between India and Pakistan",
-          "source": "NYT > World News",
-          "teaser": "The Pakistani drama about love and intergenerational trauma is coming out on Dec. 4, but not in India. Pakistan asked Netflix for a retaliatory ban on Indian content.",
-          "img": true
-        },
-        {
-          "id": "world-ff9d7548fd",
-          "title": "Michael Caine, Oscar-winning star of Batman films, dies at 93",
-          "source": "World - South China Morning Post",
-          "teaser": "Advertisement\nMichael Caine, Oscar-winning star of Batman films, dies at 93\nThe actor had memorable roles in films like Educating Rita, though he was better known to some as Alfred the butler in The Dark Knight\n2-MIN READ2-MIN\n Listen\nMichael Caine, who rose from poverty in London to become a prolif",
-          "buzz": 3,
-          "img": true,
-          "dupes": [
-            "beyond-your-beat-3e0a700d86",
-            "world-05b3d9bd06"
-          ]
-        },
-        {
-          "id": "world-8e2e633cfe",
-          "title": "India’s lower house passes landmark legislation to expand Parliament",
-          "source": "AP News",
-          "teaser": ""
-        },
-        {
-          "id": "world-bf9e968866",
-          "title": "Canada Warns It Could Suspend Some Online Services After Possible A.I. Attack",
-          "source": "NYT > World News",
-          "teaser": "Hackers apparently using “A.I.-enabled tools” have been compromising online government services and sites for several weeks, the government said.",
-          "img": true
-        },
-        {
-          "id": "world-e6f3ea98d1",
-          "title": "Manchester United: Can protests and relegation threat lead to more change?",
-          "source": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
-          "teaser": "Manchester United: Can protests and relegation threat lead to more change?\nWith football director Jason Wilcox’s departure and the arrival of manager Mauricio Pochettino, what’s next for the club in crisis?\nThe latest merry-go-round at Manchester United is not another controversial manager sacking, ",
-          "buzz": 3,
-          "dupes": [
-            "beyond-your-beat-46b6b4ca56",
-            "beyond-your-beat-e93c3dd69c"
-          ]
-        },
-        {
-          "id": "world-5a6d3676b4",
-          "title": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy",
-          "source": "BBC News",
-          "teaser": "Jensen Huang tells US Congress he doesn't believe he gave sensitive information to alleged China spy\n- Published\nNvidia chief executive Jensen Huang has said he does not believe he gave information about his company to a suspected Chinese spy with whom he had an affair.\n\"I do not believe that I ever",
-          "img": true
-        },
-        {
-          "id": "world-4cf109e537",
-          "title": "Italy fines Netflix over joke about Michelangelo’s David’s genitals",
-          "source": "World - South China Morning Post",
-          "teaser": "Italy fines Netflix over joke about Michelangelo’s David’s genitals\nA court awarded US$460,000 in damages to the country’s culture ministry for the offensive portrayal of the artwork in ‘6 Underground’\nA court in Florence has ordered Netflix, Eagle Pictures and Panorama Films to pay a total of €420,",
-          "buzz": 2,
-          "img": true,
-          "dupes": [
-            "world-1a13edefff"
-          ]
-        },
-        {
-          "id": "world-f3d7cbcf69",
-          "title": "Democrats Put Climate Policy in Stealth Mode",
-          "source": "NYT > World News",
-          "teaser": "As they prepare to take control of Congress and several statehouses, Democrats are adopting a quieter approach to addressing climate change.",
-          "img": true
         }
       ]
     },
@@ -929,10 +925,46 @@
       "slug": "science-mind",
       "stories": [
         {
-          "id": "science-mind-dffd5f8a75",
-          "title": "Anthropic releases quantum code-breaking algorithm — but the Internet is safe for now",
+          "id": "science-mind-3b4576a656",
+          "title": "AI reveals why deadly brain cancer may be so difficult to stop",
+          "source": "Neuroscience News -- ScienceDaily",
+          "teaser": "AI reveals why deadly brain cancer may be so difficult to stop\n- Date:\n  December 2, 2026\n- Source:\n  Uppsala University\n- Summary:\n  A new AI-powered technology reveals how aggressive brain cancer cells change their shape and movement as they invade healthy tissue and respond to treatment. The find"
+        },
+        {
+          "id": "science-mind-5eb5fa27a8",
+          "title": "Yale scientists develop brain-computer interface that lets you play video games with your mind",
+          "source": "Neuroscience News -- ScienceDaily",
+          "teaser": "Yale scientists develop brain-computer interface that lets you play video games with your mind\n- Date:\n  December 2, 2026\n- Source:\n  Yale University\n- Summary:\n  Yale researchers have developed a technology that lets people control video games with their minds in less than an hour of training. The ",
+          "buzz": 2
+        },
+        {
+          "id": "science-mind-8e4d06f40e",
+          "title": "What will AI’s powers of prediction do to our understanding of science?",
+          "source": "New Scientist",
+          "teaser": "The Prediction Revolution\nGrace Huckins, Cambridge University Press\nIn August 1768, Lieutenant James Cook set sail from England with a crew of 94 men. A key mission of the journey was to reach Tahiti and build an observatory before 3 June 1769 – when astronomers predicted Venus’s shadow would pass o",
+          "img": true,
+          "flags": [
+            "press-release phrasing: 'revolutionising'"
+          ]
+        },
+        {
+          "id": "science-mind-b1cc82f385",
+          "title": "Is the order of mathematical operations, given the acronym BODMAS, universal or does it break down in the quantum world?",
+          "source": "New Scientist",
+          "teaser": "Derek Bolton\nSydney, Australia\nBODMAS is just a convention for writing (and therefore interpreting) algebraic expressions. It stands for brackets, orders, divide/multiply and add/subtract.\nAdvertisement\nOther conventions are possible. “Reverse Polish” notation, used as an intermediate form when turn",
+          "img": true
+        },
+        {
+          "id": "science-mind-5bfbd8d710",
+          "title": "Climate shapes trait–phenology relationships across northern temperate plant communities",
           "source": "Nature",
-          "teaser": "Rumours last week suggested that artificial intelligence had ‘cracked’ a widely used form of encryption rooted in the mathematics of prime numbers — something long thought to require future quantum computers. And on 30 November, the AI company Anthropic, based in San Francisco, California, released "
+          "teaser": "Abstract\nCurrent understanding of vegetation phenology patterns is focused on climatic triggers, yet intrinsic biological constraints, such as plant functional traits, could also help to explain phenological timing at broad spatial scales. Here we integrate satellite-derived phenology with community"
+        },
+        {
+          "id": "science-mind-c368f6775b",
+          "title": "Wafer-scale III–V-on-silicon nitride quantum photonic platform",
+          "source": "Nature",
+          "teaser": "Abstract\nSimultaneously achieving low optical loss and high nonlinearity and gain are critical for creating a versatile toolbox for photonic integrated circuits1,2,3. As no single known material can provide all desired passive and active optical and optoelectronic characteristics, it is necessary to"
         },
         {
           "id": "science-mind-c3d298e2f1",
@@ -941,67 +973,43 @@
           "teaser": "A tiny electronic device that learns like the brain could transform AI\n- Date:\n  December 1, 2026\n- Source:\n  University of Würzburg\n- Summary:\n  Researchers have developed brain-inspired electronic components that can process information, store memories, and adapt based on previous activity. The te"
         },
         {
-          "id": "science-mind-65c314817e",
-          "title": "Fisheries are smarter — but will they be sustainable?",
+          "id": "science-mind-1919d99ada",
+          "title": "Tortugas Neuroscience Appoints Insmed COO Roger Adsett to Board of Directors",
+          "source": "BioSpace",
+          "teaser": "Veteran biopharmaceutical executive brings deep commercial and launch experience as Tortugas advances a portfolio of four clinical-stage neuroscience programs.\nFRAMINGHAM, Mass.--(BUSINESS WIRE)--Tortugas Neuroscience (“Tortugas”), a clinical-stage biotech company focused on developing transformativ",
+          "buzz": 2,
+          "flags": [
+            "company newsroom / vendor blog URL",
+            "press-release phrasing: 'today announced'"
+          ],
+          "dupes": [
+            "science-mind-bc2ffcc95e"
+          ]
+        },
+        {
+          "id": "science-mind-c1f3440c6d",
+          "title": "What is the world actually like, if what we see is just our brain’s interpretations? part 4",
+          "source": "New Scientist",
+          "teaser": "Brian Wall\nWest Cork, Ireland\nAs previous contributors have pointed out, every species has its own particular way of sensing its own environment, and therefore, it internally models its own version of that environment. However, what all species must have in common is that all must be able to very ac",
+          "img": true
+        },
+        {
+          "id": "science-mind-f774533297",
+          "title": "Musk's 'Space Data Center' With 1 Million Satellites: Astronomy World Says \"The Night Sky Will Change\"",
+          "source": "BigGo Finance",
+          "teaser": "Musk's 'Space Data Center' With 1 Million Satellites: Astronomy World Says \"The Night Sky Will Change\"\nAmerican and European astronomy communities have mounted a collective backlash after US regulators approved a satellite-based artificial intelligence (AI) data center project pursued by Elon Musk's"
+        },
+        {
+          "id": "science-mind-d170881bae",
+          "title": "How centuries of peatland drainage have heated Earth",
           "source": "Nature",
-          "teaser": "Each year, sections of the Gulf of St Lawrence are closed to lobster fishing for weeks or months until endangered northern right whales (Eubalaena glacialis) clear this part of eastern Canada. The fisheries here use traditional tools: traps tied by long ropes to floats that enable fishers to locate "
+          "teaser": "- RESEARCH BRIEFINGS\nHow centuries of peatland drainage have heated Earth\nThis is a summary of: Yu, J. B. et al. An enduring climatic burden from past peatland drainage. Nature https://doi.org/10.1038/s41586-026-11339-0 (2026).\nAccess options\nAccess Nature and 54 other Nature Portfolio journals\nGet "
         },
         {
-          "id": "science-mind-2db78fcc5a",
-          "title": "AI threat to cryptography revealed as massively impractical",
-          "source": "New Scientist",
-          "teaser": "The AI firm Anthropic has put forward a new way to hack encryption previously deemed secure from quantum computers. This new attack algorithm is a mathematical breakthrough but severely impractical, requiring a quantum computer to operate for many times the age of the universe. It poses no threat to",
-          "img": true
-        },
-        {
-          "id": "science-mind-27fd99d486",
-          "title": "AI could broaden the search for Nobel-worthy science",
-          "source": "Nature",
-          "teaser": "Your Editorial calls for broader participation in Nobel nominations (see Nature 658, 580; 2026). I have participated in selecting recipients of international scientific awards and have seen how previous prestigious prizes can reassure committees. Such recognition is informative, but relying on it ri"
-        },
-        {
-          "id": "science-mind-01a4bfa05a",
-          "title": "Anthropic AI reveals major weakness in encryption that quantum computers can exploit",
-          "source": "Scientific American",
-          "teaser": "Two weeks ago, a group of cryptographers met at the Massachusetts Institute of Technology at a workshop titled “Lattice Frontier,” where they discussed what artificial intelligence models could mean for the study of lattice-based cryptography. Today a separate group—including many of the workshop’s "
-        },
-        {
-          "id": "science-mind-27cfa1b82c",
-          "title": "Ferris State students invite public to view telescope photos from Astronomy course that builds research and aerospace careers",
-          "source": "Ferris State University",
-          "teaser": "December 1, 2026\nFerris State students invite public to view telescope photos from Astronomy course that builds research and aerospace careers\nFerris State University students from programs as varied as Marketing and Criminal Justice will exhibit deep-space images they captured at the Rawlinson Obse"
-        },
-        {
-          "id": "science-mind-4b38f534d1",
-          "title": "The best new popular science books of December 2026",
-          "source": "New Scientist",
-          "teaser": "This is usually a lean month for science books, but rather like the glorious red and orange leaves that lingered long in many parts of the northern hemisphere, there are still some colourful new titles for us to enjoy. Take the future of science in the age of AI, where its massive predictive powers ",
-          "img": true
-        },
-        {
-          "id": "science-mind-7f915d75b3",
-          "title": "We could keep CO2 locked up by pumping fizzy water underground",
-          "source": "New Scientist",
-          "teaser": "Injecting carbon dioxide into water and pumping it deep underground could offer an alternative to offshore storage fields for captured carbon, with a pilot trial in Norway this year yielding promising results.\nBackwater, a UK-based start-up, has developed a system to dissolve captured CO2 into brine",
-          "img": true
-        },
-        {
-          "id": "science-mind-5df4852363",
-          "title": "OpenAI’s new math breakthrough might yield better AI—someday",
-          "source": "Scientific American",
-          "teaser": "Amid all the recent buzz about artificial intelligence’s mathematical abilities and an Anthropic employee’s use of the technology to prove the Riemann hypothesis, on November 24 OpenAI quietly dropped an unglamorous proof that has astounded mathematicians. It involves multiplying two matrices—a seem"
-        },
-        {
-          "id": "science-mind-e7d08d9882",
-          "title": "Does AI threaten cryptography? Here’s what you need to know",
+          "id": "science-mind-c0e726e7c2",
+          "title": "European satellite reveals a trove of giant planets",
           "source": "Latest News from Science Magazine",
-          "teaser": "Recent breakthroughs left current computer security untouched—but highlighted new threats"
-        },
-        {
-          "id": "science-mind-3056319c58",
-          "title": "Southwestern University Introduces Bachelor of Science in Neuroscience Degree, Available Beginning Fall 2028",
-          "source": "Southwestern University",
-          "teaser": "News\nSouthwestern University Introduces Bachelor of Science in Neuroscience Degree, Available Beginning Fall 2028\nAs interest in Southwestern’s current neuroscience minor grows, the University is launching a bachelor of science in neuroscience degree, targeted toward students interested in careers i"
+          "teaser": "Gaia’s latest data could yield thousands of distant worlds other techniques struggle to find"
         }
       ]
     },
@@ -1010,14 +1018,57 @@
       "slug": "other-interests",
       "stories": [
         {
-          "id": "other-interests-2a5f194044",
-          "title": "Pakistan asks Netflix to block Indian content, citing curbs on Pakistani shows in India",
+          "id": "other-interests-402f028162",
+          "title": "India Biennale 2026 | “It’s a wedding on steroids”",
           "source": "Latest Entertainment News Today: Events, Insights & Celebrity Interviews | The Hindu",
-          "teaser": "Pakistan’s telecommunications regulator asked Netflix on Monday (December 1, 2026) to suspend Indian-origin content in Pakistan until ‌further notice, citing concerns over restrictions on Pakistani content in India.\nThe Pakistan Telecommunication Authority (PTA) asked the global streaming giant to i",
-          "buzz": 2,
-          "img": true,
-          "dupes": [
-            "indian-startups-608eb92f72"
+          "teaser": "“It’s a wedding on steroids.” This is how Shefali Varma, chairperson of The Ardee Group, describes the planning and execution of the India Biennale. It’s an apt description as the second edition came together in less than five months and is far bigger in scale; the first fit within the ramparts of t",
+          "img": true
+        },
+        {
+          "id": "other-interests-a5af4ec7ef",
+          "title": "Watch life unfold with Bengaluru-based Flux’s Tamasha",
+          "source": "Latest Entertainment News Today: Events, Insights & Celebrity Interviews | The Hindu",
+          "teaser": "“Imtiaz Ali’s 2015 film, Tamasha, was ahead of its time; I believe audiences will relate to it better now,” says Sahiba Singh, founder, Flux School of Arts. “Today, people are investing a lot of time and effort on inner work and bettering themselves; there is an awareness now on its importance and t",
+          "img": true
+        },
+        {
+          "id": "other-interests-e44b23dffd",
+          "title": "Meet Curry, the band that is playing at celebrity weddings",
+          "source": "Latest Entertainment News Today: Events, Insights & Celebrity Interviews | The Hindu",
+          "teaser": "India took notice of them at Rashmika Mandanna and Vijay Deverakonda’s wedding earlier this year. And now, having performed at Anirudh Ravichander and Kaviya Maran’s reception in Chennai, it would seem Curry’s star is on the rise.\nCurry — a South Indian pop band comprises Ashish Palanna, Ria D’Souza",
+          "img": true
+        },
+        {
+          "id": "other-interests-aec97b439c",
+          "title": "Rambo Circus Delhi 2026: Tickets, Timings & Insider Guide",
+          "source": "theoptimist.news",
+          "teaser": "Rambo Circus International Festival Delhi 2026: Complete Dates, Tickets, Parking & Insider Guide\nDelhi’s winter holiday calendar gets an old-school adrenaline upgrade as the Rambo Circus International Festival takes over Talkatora Indoor Stadium from December 24, 2026, through January 3, 2027. Runni"
+        },
+        {
+          "id": "other-interests-8c8071c7ef",
+          "title": "Union Minister Jual Oram inaugurates Tribes Art Fest 2026 in Delhi, showcasing over 30 tribal art forms",
+          "source": "DD News",
+          "teaser": "Union Tribal Affairs Minister Jual Oram on Monday inaugurated the 12-day Tribes Art Fest (TAF) 2026 at Travancore Palace in the national capital, reaffirming the Centre’s commitment to preserving tribal heritage while strengthening economic empowerment of tribal communities.\nOrganised by the Ministr"
+        },
+        {
+          "id": "other-interests-a52d9c8fe7",
+          "title": "Smirnoff Flavoured Carbonated Beverages Experiences Brought Alessos First Solo India Tour to Bengaluru and Delhi NCR",
+          "source": "TheWire.in",
+          "teaser": "Smirnoff Flavoured Carbonated Beverages Experiences Brought Alesso''s First Solo India Tour to Bengaluru and Delhi NCR\nPTI\nReal journalism holds power accountable\nSince 2015, The Wire has done just that.\nBut we can continue only with your support.\nThe Swedish DJ and producer kicked off his debut sol"
+        },
+        {
+          "id": "other-interests-302ee5a146",
+          "title": "Parampara Global Festival 2026 Celebrates India’s Guru-Shishya Tradition in New Delhi",
+          "source": "Magzter",
+          "teaser": ""
+        },
+        {
+          "id": "other-interests-09a35b4dfd",
+          "title": "This site-specific installation in Delhi turned the alleys into a gallery",
+          "source": "IndulgExpress",
+          "teaser": "Art\nThis site-specific installation in Delhi turned the alleys into a gallery \nAn exhibition turns Saidulajab’s old havelis, fading memories, and village life into a tale of a past struggling to survive\nWalk through Saidulajab today, and its narrow lanes, multi-storey buildings and bustling neighbou",
+          "flags": [
+            "company newsroom / vendor blog URL"
           ]
         },
         {
@@ -1027,74 +1078,10 @@
           "teaser": "YouTube is the latest company to roll out a year-end recap that gives users a look back at their listening and viewing habits in a format similar to Spotify Wrapped. The Google-owned company announced on Tuesday that its annual YouTube Recap and YouTube Music Recap are now available.\nThe YouTube Rec"
         },
         {
-          "id": "other-interests-2270023001",
-          "title": "‘It is the veena that will receive the Sangita Kalanidhi, not me’: Jayanthi Kumaresh",
-          "source": "Latest Entertainment News Today: Events, Insights & Celebrity Interviews | The Hindu",
-          "teaser": "Jayanthi Kumaresh, one of India’s leading veena exponents, has been awarded the Sangita Kalanidhi by the Music Academy, Chennai. She is the first veena exponent in 34 years to receive the prestigious honour, bringing renewed recognition to the instrument. Delighted by the recognition, Jayanthi says ",
-          "img": true,
-          "dupes": [
-            "other-interests-a81cb9835f"
-          ]
-        },
-        {
-          "id": "other-interests-23b2f88075",
-          "title": "Between stage and trekking trails: How Indira Kadambi combines art and adventure",
-          "source": "Latest Entertainment News Today: Events, Insights & Celebrity Interviews | The Hindu",
-          "teaser": "“Kanasu aaseya oļago?\nAase kanasina oļago?\nAase kanasugaleraḍu\nNidreyoļagū hariyē? - Harini G.N.T\nDoes a dream dwell within desire or does desire dwell within a dream? Do both dreams and desires continue to flow even in sleep?”\nThese lines were penned by the late Harini, mother of this year’s Nrithy",
-          "img": true
-        },
-        {
-          "id": "other-interests-c02e644add",
-          "title": "INFRAME Expo 2027: India’s International Exhibition for Architectural Glass, Glass Processing, Doors & Windows",
-          "source": "glassonweb.com",
-          "teaser": "Date: 1 December 2026\nNew Delhi, India: Following the successful debut of INFRAME Expo in Chennai in 2026, Glass Bulletin announces the next edition of INFRAME Expo 2027, an international B2B exhibition dedicated to Architectural Glass, Glass Processing, Doors, Windows and Fenestration. The exhibiti"
-        },
-        {
-          "id": "other-interests-cf6c727c4a",
-          "title": "Bikaner House show brings Madras modernists to Delhi. It’s bridging the North-South divide",
-          "source": "ThePrint",
-          "teaser": "New Delhi: An exhibition at Delhi’s Bikaner House is trying to close the North-South art divide by introducing the capital to the Madras modernists, long overlooked next to their mid-20th century Bombay and Calcutta peers. Even the gallerist who put up the show only really got to know their work aft"
-        },
-        {
-          "id": "other-interests-8c62d2a14f",
-          "title": "Kian Foundation Presents Devi: Iti Iti At Bikaner House, New Delhi",
-          "source": "Deccan Chronicle",
-          "teaser": "Kian Foundation Presents Devi: Iti Iti At Bikaner House, New Delhi\nCurated by Sushma K. Bahl, the exhibition brings together over a hundred works by nearly thirty of India's leading artists, 10th to 16th December 2026\nKian Foundation will open Devi: Iti Iti, a major exhibition of contemporary Indian"
-        },
-        {
-          "id": "other-interests-6b85b25b9f",
-          "title": "Mudhra’s 32nd fine arts music festival begins",
-          "source": "The Hindu",
-          "teaser": "Suresh Kumar Chikkala, director of Kalakshetra Foundation, presented the Mudhra award of excellence to flautist Shashank Subramanyam, after inaugurating the 32nd fine arts festival organised by Mudhra at the Vani Mahal in T. Nagar on Tuesday.\nMr. Chikkala congratulated Mudhra for nurturing several m"
-        },
-        {
-          "id": "other-interests-a48017e0b2",
-          "title": "Diljit Dosanjh at Mumbai concert: Even if you throw bombs, I have only love to give",
-          "source": "The Hindu",
-          "teaser": "Getting to Diljit Dosanjh’s Mumbai concert on Friday (November 27, 2028), was like entering a high-security fortress. With a host of police personnel and private bouncers deployed at all the entry gates, there was thorough checking. Backpacks were not allowed, pens, banners and posters were barred t",
-          "buzz": 5,
-          "dupes": [
-            "other-interests-033e2a6369",
-            "other-interests-28a9ba77b7",
-            "other-interests-387607923a",
-            "other-interests-408af84ec9",
-            "other-interests-4953a069b1",
-            "other-interests-8f0e0007d8",
-            "other-interests-e9843bf58d"
-          ]
-        },
-        {
-          "id": "other-interests-3fd22690f5",
-          "title": "Diljit Dosanjh Brings RuPay AURA India Tour 2026 to Mumbai with a High-Energy Concert at Mahalaxmi Racecourse",
-          "source": "EventFAQs",
-          "teaser": "Diljit Dosanjh brought his RuPay AURA India Tour 2026 to Mumbai on November 27, delivering a live performance at Mahalaxmi Racecourse that brought together thousands of fans for an evening of music, dance and entertainment.\nFollowing performances in Delhi, Indore and Ahmedabad’s Narendra Modi Stadiu",
-          "buzz": 2,
-          "flags": [
-            "press-release phrasing: 'world-class'"
-          ],
-          "dupes": [
-            "other-interests-6ba790f272"
-          ]
+          "id": "other-interests-dec93f5819",
+          "title": "Maceo Parker, funk saxophonist for James Brown, Prince, Funkadelic and more, dies aged 83",
+          "source": "Music | The Guardian",
+          "teaser": "Maceo Parker, the US saxophonist who enhanced the funk of James Brown, Parliament-Funkadelic, Prince and many more, has died aged 83. A brief statement made on his Facebook page reads: “Our beloved shining light, our beautiful Maceo has left us. We are all a little poorer.” No cause of death was giv"
         }
       ]
     },
@@ -1103,41 +1090,49 @@
       "slug": "work-careers",
       "stories": [
         {
-          "id": "work-careers-7ee61bacf7",
-          "title": "Tired of 'Voluntary Retirement' Spin, India's IT Union Wants Hard Rules on AI Layoffs",
-          "source": "Analytics India Magazine",
-          "teaser": "Key takeaways\n- NITES is advocating for national rules to disclose job losses due to AI in the Indian IT sector.\n- The organisation has approached government ministries to seek protections for workers affected by automation.\n- NITES' proposal is based on its experience in representing IT and ITeS em"
+          "id": "work-careers-a67b8833a3",
+          "title": "gatewAI Launches gatewAI ONE : An AI-Powered Platform to Transform How GCCs Build and Scale in India",
+          "source": "TheWire.in",
+          "teaser": "gatewAI Launches gatewAI ONE : An AI-Powered Platform to Transform How GCCs Build and Scale in India\nNew integrated GCC intelligence and operating platform targets the growing demand for agile, mid-market and Nano GCCs, enabling companies to plan smarter, access specialised talent, accelerate execut",
+          "flags": [
+            "press-release phrasing: 'today announced'"
+          ]
         },
         {
-          "id": "work-careers-de349f4acd",
-          "title": "OpenAI India steps up hiring across policy, enterprise and partnerships",
-          "source": "ET Enterprise AI",
-          "teaser": "- Industry\n- 1 min read\nOpenAI India steps up hiring across policy, enterprise and partnerships\n- Published On Nov 30, 2026 at 04:59 PM IST\nPrabhjeet Singh, Managing Director, India, announced the hiring plans in a LinkedIn post, inviting candidates to apply for roles across the organisation.\nThe op"
+          "id": "work-careers-e58b5301e4",
+          "title": "Deloitte India and Bengaluru Airport City Limited (BACL) form strategic alliance to offer end-to-end GCC solutions",
+          "source": "Deloitte",
+          "teaser": "Skip to main content\n    \n        \n        \n    \n    \n    \n    \n    \n        \n            \n                Welcome to Deloitte \n            \n            \n                \n\t\t\t\t\t If we have selected the wrong experience for you, please change it above.\n            News\n            \n        \nBengaluru,",
+          "buzz": 2,
+          "flags": [
+            "press-release phrasing: 'memorandum of understanding', 'seamless', 'today announced'"
+          ],
+          "dupes": [
+            "work-careers-22758c2a2c"
+          ]
         },
         {
-          "id": "work-careers-d4c41c75bf",
-          "title": "Is AI the only skill Indian employers want in 2027? The hiring data suggests otherwise - People Matters",
-          "source": "People Matters - HR News",
-          "teaser": "Recruiting & Onboarding\nIs AI the only skill Indian employers want in 2027? The hiring data suggests otherwise\nAI, cloud and cybersecurity will remain important, but India's hiring outlook points to growing demand for data analysis, automation, business analytics, customer intelligence and professio"
-        },
-        {
-          "id": "work-careers-3abcd7308b",
-          "title": "Tamil Nadu IT Campus Hiring Drops 20% as AI Reshapes Placements",
-          "source": "The Times of India",
-          "teaser": "Campus IT hiring is reportedly down 20% across many campuses in Tamil Nadu. Amid AI adoption, how will placements change?\nUniversity placement officers have had it easy for many years with IT majors hiring in large numbers. With structural changes in the industry, revenue growth of these companies h"
-        },
-        {
-          "id": "work-careers-dcc5bdee1c",
-          "title": "Fresher hiring by GCCs in India sees an uptake, especially for those with AI skills",
-          "source": "The Week",
-          "teaser": ""
-        },
-        {
-          "id": "work-careers-cfad7cf530",
-          "title": "Say ‘no’ to your AI three times",
-          "source": "Fast Company - work-life",
-          "teaser": "It’s the kind of headline that sends a shiver down your spine: A major law firm apologized for court filings riddled with AI-generated hallucinations. By now, it’s common knowledge that LLMs like ChatGPT can hallucinate—in other words, make things up—anything from nonexistent case law to fabricated ",
+          "id": "work-careers-92d03201bb",
+          "title": "B-Schools Mourn Warren Buffett, The ‘Oracle Of Omaha’",
+          "source": "Poets&Quants",
+          "teaser": "Legendary investor Warren Buffett died December 1 at the age of 96 The business school world mourned the death December 1 of Warren Buffett, the Columbia Business School alumnus who became the most ce",
+          "buzz": 3,
           "img": true
+        },
+        {
+          "id": "work-careers-31f4ab51d0",
+          "title": "Beyond coding: The new rules of IT campus hiring— As AI reshapes the IT workforce, companies are moving a",
+          "source": "The Times of India",
+          "teaser": "The bulk-hiring model has changed, with IT companies now looking for candidates with higher-order skills, says Ramkumar Ramamoorthy, partner at Catalincs and former CMD of Cognizant India. He has served on the governing bodies of several universities and bodies such as AICTE and NASSCOM. Amid report"
+        },
+        {
+          "id": "work-careers-4fde217b3e",
+          "title": "Deloitte India joins hands with BACL to offer end-to-end GCC solutions",
+          "source": "varindia",
+          "teaser": "Deloitte India and Bengaluru Airport City Limited (BACL) announced the signing of a Memorandum of Understanding (MoU) to establish a framework for collaboration aimed at jointly pursuing market opportunities in India’s rapidly expanding Global Capability Centre (GCC) sector.\nThe alliance seeks to cr",
+          "flags": [
+            "press-release phrasing: 'memorandum of understanding', 'world-class'"
+          ]
         }
       ]
     },
@@ -1146,44 +1141,47 @@
       "slug": "rajasthan",
       "stories": [
         {
-          "id": "rajasthan-649a188a25",
-          "title": "Women government staff entitled to 180-day maternity leave for third child: Rajasthan High Court",
+          "id": "rajasthan-a4cb866f8c",
+          "title": "Jaipur Northern Ring Road stuck over cost-sharing, state seeks policy exemption",
+          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
+          "teaser": "- News\n- City News\n- jaipur News\n- Jaipur Northern Ring Road stuck over cost-sharing, state seeks policy exemption\nTrending\nJaipur: Rajasthan has sought exemption from Centre’s Urban Decongestion Policy for the proposed Rs 11,000-crore Northern Ring Road, saying the project was initiated three to fo",
+          "img": true
+        },
+        {
+          "id": "rajasthan-3230d75fd5",
+          "title": "India Spinner Ravi Bishnoi Appointed As DSP In Rajasthan Police, Gets New Role Under Sports Quota; RR",
+          "source": "Free Press Journal",
+          "teaser": "Indian cricketer Ravi Bishnoi has added a new responsibility to his name. The leg-spinner has been appointed as a Deputy Superintendent of Police (DSP) in the Rajasthan Police.\nSports Quota\nThe Rajasthan government has selected the Jodhpur-born cricketer under its sports quota, recognising his contr",
+          "buzz": 2,
+          "dupes": [
+            "rajasthan-7735fcc95b"
+          ]
+        },
+        {
+          "id": "rajasthan-ff4b8bf1fd",
+          "title": "‘Infant’s welfare’ over administrative needs: Rajasthan High Court stays mother’s transfer",
           "source": "The Indian Express",
           "teaser": ""
         },
         {
-          "id": "rajasthan-afb08a275f",
-          "title": "Jaipur, Rajasthan: Farmers stage a protest at Shaheed Smarak, demanding the cancellation of the proposed Kotputli-Kishangarh Greenfield Expressway. Farmers from 114 affected villages are participating in the protest.",
-          "source": "X",
-          "teaser": "Jaipur, Rajasthan: Farmers stage a protest at Shaheed Smarak, demanding the cancellation of the proposed Kotputli-Kishangarh Greenfield Expressway. Farmers from 114 affected villages are participating in the protest.\n8:49 AM · Dec 1, 2026window.__xClientTextFormatters?.run(\"_R_nm35d9b6alimd56_\", \"fo",
-          "flags": [
-            "PR/stock-tip/listing source (X)"
-          ]
-        },
-        {
-          "id": "rajasthan-2a06cf014f",
-          "title": "Product Marketing 12th Pass Jobs In Gangapoi Chaukari Jaipur - 64+ Vacancies in December 2026",
-          "source": "Apna",
-          "teaser": "Explore similar jobs that match your interests\nFrequently Asked Questions\nApplying for Product Marketing 12th Pass Jobs In Gangapoi Chaukari Jaipur jobs is quick and easy! Simply download the Apna Job Search App and sign in using your mobile number. Browse through the latest Product Marketing 12th P"
-        },
-        {
-          "id": "rajasthan-7d4f46cbb5",
-          "title": "Students protest at Rajasthan College, write ‘missing’ on principal’s chair",
+          "id": "rajasthan-8d1ed98d4a",
+          "title": "Over 8,500 registrations for Pravasi Rajasthan Divas: Principal secy",
           "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
-          "teaser": "- News\n- City News\n- jaipur News\n- Students protest at Rajasthan College, write ‘missing’ on principal’s chair\nTrending\nJaipur: Rajasthan College students staged a protest Tuesday after principal Sunita Sharma refused to meet them. The students were kept waiting for more than three hours when they w",
+          "teaser": "- News\n- City News\n- jaipur News\n- Over 8,500 registrations for Pravasi Rajasthan Divas: Principal secy\nTrending\nJaipur: With preparations gathering pace for Pravasi Rajasthan Divas, principal secretary (Industries) T Ravikant Wednesday reviewed arrangements at the Jaipur Exhibition and Convention C",
           "img": true
         },
         {
-          "id": "rajasthan-644a6a7967",
-          "title": "Rajasthan water crisis : राजस्थान में सर्दियों में भी जल संकट! 3 जिलों के 3700 गांवों पर असर",
-          "source": "YouTube",
-          "teaser": ""
+          "id": "rajasthan-4459e3bc43",
+          "title": "Gehlot, Jully slam govt over police action against protesting docs in Jaipur",
+          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
+          "teaser": "- News\n- City News\n- jaipur News\n- Gehlot, Jully slam govt over police action against protesting docs in Jaipur\nTrending\nJaipur: Former chief minister Ashok Gehlot and Leader of Opposition Tika Ram Jully Wednesday criticised the BJP govt over the alleged use of force against doctors protesting in Ja",
+          "img": true
         },
         {
-          "id": "rajasthan-decf4b40b9",
-          "title": "Auto Cad Jobs In Mansarovar Jaipur - 140+ Vacancies in December 2026",
-          "source": "Apna",
-          "teaser": ""
+          "id": "rajasthan-9ced16d4a6",
+          "title": "22-year-old gives birth at examination centre while appearing for Rajasthan government job test",
+          "source": "Mathrubhumi English",
+          "teaser": "Kota: A 22-year-old government job aspirant gave birth to a baby boy at an examination centre in Rajasthan's Baran district on Wednesday, after experiencing labour pain during the test. Both mother and newborn are said to be healthy.\nThe incident took place at the Maa Sharda Senior Secondary School "
         }
       ]
     },
@@ -1192,52 +1190,49 @@
       "slug": "sport",
       "stories": [
         {
-          "id": "sport-b5387199a6",
-          "title": "World Chess Championship: Sindarov breaks down his exchange sacrifice ploy to attack Gukesh",
+          "id": "sport-786a1cadc8",
+          "title": "India to begin inaugural Champions Trophy campaign against England",
           "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
-          "teaser": "Javokhir Sindarov walked to the Fondation Martin Bodmer on a wintry Monday afternoon (November 31, 2026) in high spirits. By the time he came out, four hours later, it was colder, but his spirits were higher.\nAlso read | World chess championship: Sindarov doubles the trouble for Gukesh\nHe had extend",
+          "teaser": "India will play four of its five matches at Mumbai’s Brabourne Stadium when it hosts the inaugural women’s Champions Trophy. The remaining fixtures will be shared between Mumbai and Vadodara, with the final scheduled for February 28.\nSmriti Mandhana has her eyes on the silverware. “It looks like a g",
           "buzz": 2,
           "img": true,
           "dupes": [
-            "beyond-your-beat-8dc49fae1d"
+            "sport-fd314b3e0b"
           ]
         },
         {
-          "id": "sport-429270ab97",
-          "title": "‘Experience optional, transition permanent’: Shastri takes a dig at Gambhir’s cryptic remarks",
+          "id": "sport-b61db4aa0b",
+          "title": "The chess tribe is growing fast",
           "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
-          "teaser": "Former Indian head coach and commentator Ravi Shastri on Tuesday (December 1, 2026) took a dig at coach Gautam Gambhir post his cryptic press conference after India's two-match Test series against New Zealand ended in a draw.\n“Hats off to head coach India! Drawing a Test series with a team that is p",
+          "teaser": "For a non-spectator sport, the game of 64 squares has been attracting a large number of fans across the globe; many Indian aficionados have travelled to Geneva to witness the youngest World champion Gukesh defend his title against Sindarov\nLittle masters: Young chess enthusiasts test their skills ag",
           "img": true
         },
         {
-          "id": "sport-b877b3ac25",
-          "title": "Zayyan, Myrina, Surge Starlight, Quattro, Quantum and Perfect Attitude caught the eye",
+          "id": "sport-226318423b",
+          "title": "India captain Smriti juggles multiple challenges as women’s cricket team’s calendar features big ticket tournaments",
           "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
-          "teaser": "Zayyan, Myrina, Surge Starlight, Quattro, Quantum and Perfect Attitude catch the eye when the horses were exercised here on Tuesday morning (Dec. 1).\nInner sand:\n1000m: Scent Of Rain (Akahsy) 1-7, 600/40. In fine trim. Shining Ways (Suraj) 1-6.5, 600/38. Impressed. Waves Of Wonder (rb) 1-7, 600/38.5"
+          "teaser": "The gap between the Women’s Premier League and the inaugural Women’s Champions Trophy will be barely a week. For India captain Smriti Mandhana, ensuring that her players are physically and mentally ready for the challenge will be as important as getting the team’s combinations right.\nWith India set ",
+          "img": true
         },
         {
-          "id": "sport-4770f80059",
-          "title": "Lampard praises 'invaluable' match-winner Thomas-Asante",
+          "id": "sport-4dea97b3b2",
+          "title": "Premier League panel backs Yoro red despite FA overturning ban",
           "source": "BBC Sport",
-          "teaser": "Lampard praises 'invaluable' match-winner Thomas-Asante\nThis content is not available in your location.\nThere was an error\nCoventry City manager Frank Lampard praises Brandon Thomas-Asante's \"invaluable\" contribution after his two goals secure a \"big three points\" for the Sky Blues against Ipswich T",
-          "buzz": 2,
-          "img": true,
-          "dupes": [
-            "beyond-your-beat-ee26c8de1e"
-          ]
-        },
-        {
-          "id": "sport-669193cec7",
-          "title": "Ashwin: IPL really does compensate players 'very, very, very well'",
-          "source": "Cricket news from Cricinfo.com",
-          "teaser": "The former India offspinner says the IPL need not be concerned by the possibility of a few overseas players opting out of the league",
+          "teaser": "Premier League panel backs Yoro red card\n- Published\nThe Premier League's Key Match Incidents Panel has ruled that referee Sam Barrott was correct to send off Manchester United defender Leny Yoro at Liverpool.\nThe five members of the panel unanimously voted that the red card was not a mistake.\nYoro ",
           "img": true
         },
         {
-          "id": "sport-3fe5047114",
-          "title": "WTC final scenarios: Race heats up between India, Australia and New Zealand",
+          "id": "sport-99016efd67",
+          "title": "New Zealand coach confident quick bowlers will be fresh for Perth",
           "source": "Cricket news from Cricinfo.com",
-          "teaser": "While South Africa are comfortably placed at the top, Australia, New Zealand and India have series against one another in the next few months",
+          "teaser": "The team flew to Perth on Wednesday following the 0-0 draw with India ahead of four Tests in four weeks in Australia",
+          "img": true
+        },
+        {
+          "id": "sport-d27be43c0c",
+          "title": "Revamped Allianz could reignite bid to host men's Rugby World Cup",
+          "source": "BBC Sport",
+          "teaser": "Revamped Allianz could reignite bid to host men's Rugby World Cup\n- Published\nA revamped Allianz Stadium could be the centrepiece of a bid to bring the men's Rugby World Cup back to England for the first time in more than 20 years.\nEngland last hosted the men's tournament in 2015, but sold out the 8",
           "img": true
         }
       ]
@@ -1247,53 +1242,52 @@
       "slug": "beyond-your-beat",
       "stories": [
         {
-          "id": "beyond-your-beat-f9ab2b3f9f",
-          "title": "India's Tata Steel scraps asset sale plan to APL Apollo after investor backlash",
+          "id": "beyond-your-beat-e17ee233b9",
+          "title": "Russia pounds Ukraine with waves of drones, kills at least 17",
           "source": "Reuters",
           "teaser": "",
           "buzz": 2,
+          "dupes": [
+            "deep-tech-9f4e627d7a"
+          ]
+        },
+        {
+          "id": "beyond-your-beat-88ff297bc0",
+          "title": "Indian opposition youth wing protest against parliament expansion bills",
+          "source": "Reuters",
+          "teaser": ""
+        },
+        {
+          "id": "beyond-your-beat-40d5b47fc6",
+          "title": "FAO Innovation Award 2026 recognizes Moroccan company using AI to improve crop health",
+          "source": "Food and Agriculture Organization",
+          "teaser": "Initiatives from Brazil and Kenya receive special mentions for tackling food insecurity and reducing food losses\nFAO Director-General presents the FAO Innovation Award to DeepLeaf SARLAU\n©FAO/Rick Bajornas\n02/12/2026\n                        \n                    \nRome – DeepLeaf, a Moroccan company u",
           "flags": [
-            "intent, not an event (aims/plans/MoU, no number)"
-          ],
-          "dupes": [
-            "global-economics-3e73992fa8",
-            "global-economics-c7530a772e"
+            "company newsroom / vendor blog URL"
           ]
         },
         {
-          "id": "beyond-your-beat-7cdef021f7",
-          "title": "Samsung launches 14-inch Galaxy Book 6 in India with up to 25-hour battery life",
-          "source": "Mezha.net",
-          "teaser": "Samsung launches 14-inch Galaxy Book 6 in India with up to 25-hour battery life\nPhoto source: Gizmochina\nThe entry-level laptop goes on sale December 1, with launch promotional prices starting at Rs. 74,990.\nSamsung’s budget-friendly 14-inch Galaxy Book 6 is now available in India. The company began"
-        },
-        {
-          "id": "beyond-your-beat-4ed12d58de",
-          "title": "India’s cricket coach Gambhir faces criticism for excluding Mohammed Siraj",
-          "source": "Al Jazeera",
-          "teaser": "India’s cricket coach Gambhir faces criticism for excluding Mohammed Siraj\nPacer Siraj is India’s leading wicket-taker in the current World Test Championship cycle with 43 wickets in 11 matches.\nThe Indian cricket team’s head coach Gautam Gambhir has launched a scathing attack on his critics, saying"
-        },
-        {
-          "id": "beyond-your-beat-ec7cba6566",
-          "title": "Next-gen Nvidia GeForce Rubin GPUs leak: RTX 6090, RTX 6080 and more are coming",
-          "source": "Notebookcheck",
-          "teaser": "Next-gen Nvidia GeForce Rubin GPUs leak: RTX 6090, RTX 6080 and more are coming\nIt would be an understatement to say that the consumer gaming GPU market is in the gutter. It has been almost two years since the GeForce RTX 50 series first launched, and things have gotten worse rather than getting bet"
-        },
-        {
-          "id": "beyond-your-beat-d13a361931",
-          "title": "Rajya Sabha member Kamal Haasan to support the Delimitation Bill",
-          "source": "The Hindu",
-          "teaser": "Makkal Needhi Maiam founder and Rajya Sabha member Kamal Haasan on Tuesday (December 1, 22026) said the “proposed Constitution (132nd Amendment) Bill, 2026, Delimitation (Second) Bill, 2026, Union Territories Laws (Second Amendment) Bill, 2026, present a practical and equitable way forward”.\nAlso re",
-          "buzz": 2,
+          "id": "beyond-your-beat-fde2eafe77",
+          "title": "Marsh’s century flattens England stand-ins as Australia ease to T20 consolation win",
+          "source": "The Guardian",
+          "teaser": "At the end of a tour in which both series were won came a bit of a howler for England. Down the road from Parliament House they had the chance to turn their dominance in these T20s into a 4-1 scoreline, only to endure the kind of top-order collapse that even the slipperiest of politicians would stru",
+          "buzz": 3,
           "dupes": [
-            "india-16e66889e7"
+            "beyond-your-beat-b2c48bba74",
+            "beyond-your-beat-ba8379c616"
           ]
         },
         {
-          "id": "beyond-your-beat-9bdb946b0c",
-          "title": "New York Film Critics Circle Picks ‘You Can See Everything’ as Best Film of 2026",
-          "source": "The Hollywood Reporter",
-          "teaser": "",
-          "buzz": 2
+          "id": "beyond-your-beat-a994be0049",
+          "title": "Bill to expand India's parliament reaches upper house",
+          "source": "DW.com",
+          "teaser": "India: Rajya Sabha debates parliament expansion after Lok Sabha nod\nPublished December 2, 2026last updated December 2, 2026\nA 16-hour timeframe has been allocated across two days in the Rajya Sabha, the upper house of Indian parliament, for deliberations on the controversial bill to redraw India's p"
+        },
+        {
+          "id": "beyond-your-beat-59bc0e2738",
+          "title": "Hormuz tanker attacked, Saudi Arabia intercepts drones: 9 key Middle East war updates",
+          "source": "Gulf News",
+          "teaser": "LNG tanker struck in Strait of Hormuz as Saudi Arabia intercepts Houthi drones\nLast updated: \n3 MIN READ\nDubai: All crew members aboard a liquefied natural gas (LNG) tanker struck by a projectile in the Strait of Hormuz on Wednesday have been confirmed safe, while Saudi Arabia reported further drone"
         }
       ]
     }
