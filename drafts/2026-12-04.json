@@ -1,0 +1,556 @@
+{
+  "date": "2026-12-04",
+  "patterns": [
+    {
+      "name": "Nvidia chip-smuggling inquiry reaches its CEO under oath",
+      "line": "Nvidia CEO Jensen Huang told US senators supply-chain 'leakages' let chips reach China. Nvidia now requires non-US neocloud customers to run its Fleet monitoring software, and Congress weighs chip-export bills.",
+      "evidence": [
+        "ai-03329e0b5d"
+      ],
+      "force": "regulation",
+      "why": "If chips leak through resellers, Washington may tighten rules on Nvidia's customers, raising compliance costs and limiting sales.",
+      "watch": "Whether the Chip Security Act or AI Overwatch Act passes before year-end.",
+      "update": true,
+      "thread": {
+        "id": "t20261121-nvidia-faces-probes-over-china-chip",
+        "status": "ongoing",
+        "days": 10,
+        "days14": 10,
+        "weeks": 3,
+        "first": "2026-11-21",
+        "span_days": 13,
+        "prev": "2026-12-02"
+      }
+    },
+    {
+      "name": "AI-linked startups keep raising at higher valuations as public AI stocks wobble",
+      "line": "Cognition raised over $3 billion at a $78 billion valuation, tripling from $26 billion in May, with revenue run rate above $1.4 billion. Nvidia shares have fallen over 27% this month.",
+      "evidence": [
+        "ai-95d122f419",
+        "ai-03329e0b5d"
+      ],
+      "force": "capital",
+      "why": "Investors still pay for fast-growing coding tools while public AI-linked stocks fall; the gap matters if growth slows.",
+      "watch": "Whether more AI startup rounds hold valuations as public markets stay weak.",
+      "update": true,
+      "thread": {
+        "id": "t20261109-ai-trade-is-losing-political-and",
+        "status": "ongoing",
+        "days": 16,
+        "days14": 11,
+        "weeks": 4,
+        "first": "2026-11-09",
+        "span_days": 25,
+        "prev": "2026-12-03"
+      }
+    }
+  ],
+  "threads_touched": [
+    {
+      "thread": "t20261109-ai-lets-firms-grow-revenue-with",
+      "evidence": [
+        "work-careers-5a6fd3c309"
+      ]
+    },
+    {
+      "thread": "t20261113-ai-is-now-solving-research-level",
+      "evidence": [
+        "science-mind-eadf3418df",
+        "ai-cd51895401",
+        "ai-5d9c186827",
+        "global-economics-282a8de432"
+      ]
+    },
+    {
+      "thread": "t20261109-ai-chips-are-now-a-national",
+      "evidence": [
+        "deep-tech-c517a3af00"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "id": "world-dd11825d01",
+      "line": "The committee's independence now rests on a political appointment process, which gives critics like Trump an argument, even though the committee itself decides the winner.",
+      "context": "Norway's ruling Labour party declined to renew Nobel Peace Prize committee chair Jørgen Watne Frydnes, the first such case in the prize's 125-year history."
+    }
+  ],
+  "money": [
+    {
+      "id": "ai-95d122f419",
+      "company": "Cognition AI",
+      "amount": "$3 billion+",
+      "hq": "San Francisco, US",
+      "sector": "AI coding software",
+      "line": "Maker of the Devin coding agent; round led by Avenir, Founders Fund, General Catalyst, Khosla Ventures and Lightspeed at a $78 billion valuation."
+    },
+    {
+      "id": "indian-startups-285d0cb356",
+      "company": "Anubal Fusion",
+      "amount": "Rs 25 crore",
+      "sector": "Laser fusion deep tech",
+      "line": "Develops laser-driven nuclear fusion; round co-led by Rainmatter and Speciale Invest, funding research and indigenous laser manufacturing."
+    }
+  ],
+  "lead": {
+    "id": "beyond-your-beat-0616dca01b",
+    "headline": "India's upper house passes bills to expand parliament and state legislatures and redraw constituency boundaries",
+    "where": "India",
+    "hook": "The Rajya Sabha (India's upper house) approved bills on Thursday to increase the strength of parliament and state legislatures and redraw constituency boundaries.",
+    "points": [
+      "The bills expand both parliament and state legislatures and redraw constituency boundaries.",
+      "Reuters says the vote clears a key hurdle for Prime Minister Narendra Modi's government.",
+      "Only opening lines are available, so the seat numbers and timing are not stated here (summary from limited source text)."
+    ],
+    "developing": true
+  },
+  "frontpage": [
+    {
+      "id": "science-mind-eadf3418df",
+      "headline": "US NSA urges all critical systems to move to post-quantum encryption; what it means",
+      "where": "US",
+      "hook": "On 2 December the US National Security Agency urged every system handling critical information to migrate to 'post-quantum' cryptography, with eight big tech firms backing it.",
+      "points": [
+        "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly urged adopting NIST post-quantum standards 'as soon as possible'. The UK's NCSC issued a similar warning.",
+        "The NSA did not name the affected systems. Cloudflare CEO Matthew Prince says RSA and ECC, the two most common encryption methods, are the ones at risk.",
+        "The trigger is unclear: AI may have found ordinary-computer algorithms that break RSA or ECC, or better quantum algorithms. Nothing has been disclosed.",
+        "Anthropic's AI-made quantum algorithm attacks some lattice-based standards but is too slow for any conceivable quantum computer. IBM's Vadim Lyubashevsky would be 'shocked' if all lattices fell.",
+        "Individuals need do little beyond updating software; the work falls on operators of banking, water and similar infrastructure."
+      ],
+      "key_stat": "8 tech firms back NSA"
+    },
+    {
+      "id": "ai-cd51895401",
+      "headline": "Cloudflare moves quantum-safe rollout to 2027 as Germany's BSI joins the AI encryption warning",
+      "where": "Global",
+      "hook": "Cloudflare has moved its quantum-safe timeline up by two years, and Germany's cyber agency BSI now joins US agencies in urging a rapid shift.",
+      "points": [
+        "The NSA, CISA and ONCD issued an unusual warning about AI-driven risks to current encryption; Germany's BSI followed on Thursday.",
+        "Nine firms backed the joint statement: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle and SpaceX.",
+        "Post-quantum methods were built to resist future quantum computers.",
+        "The article says the crypto market shed $100 billion."
+      ],
+      "key_stat": "$100B crypto loss"
+    },
+    {
+      "id": "world-dd11825d01",
+      "headline": "Norway's ruling Labour party ousts Nobel Peace Prize committee chair; Trump calls it proof of political control",
+      "where": "Norway",
+      "hook": "Labour declined to nominate Jørgen Watne Frydnes for a second term as Nobel committee chair, the first such case in the prize's 125-year history.",
+      "points": [
+        "Labour put forward theologian Sturla Stålsett as chair from 2027, without giving a reason. Members normally serve a second term if they want one, under rules in place since 1897.",
+        "Frydnes faced accusations of financial mismanagement at Utøya, the group that rebuilt the island after the 2011 attacks; he denies wrongdoing. Reports say Labour's own infighting played a part.",
+        "The committee warned against a politicised appointment. Its secretary says the process could be used to sow doubt about independence.",
+        "Trump said it proves the committee is 'highly political'. PM Jonas Gahr Støre said the committee decides independently. Norway's Green party wants appointments based on expertise.",
+        "This year's winner, Navi Pillay, receives the prize at a ceremony next Thursday."
+      ],
+      "key_stat": "First in 125 years"
+    },
+    {
+      "id": "indian-startups-b43cf513a4",
+      "headline": "Walmart-owned Flipkart names PhonePe chair Rohit Bhagat as CEO and executive chair",
+      "where": "India",
+      "hook": "Flipkart named Rohit Bhagat, PhonePe's board chair, executive chair and CEO from late February 2027, replacing Kalyan Krishnamurthy, whose last day is December 4.",
+      "points": [
+        "Balaji Thiagarajan leads Flipkart until then. Inc42 sources said Walmart asked Krishnamurthy to step down; Walmart denies a link to its probe of alleged seller kickbacks.",
+        "Bhagat is a former BlackRock Asia-Pacific chairman and BCG partner. A source says his mandate is to prepare an IPO by reaching profitability and restoring governance.",
+        "Flipkart Group's FY26 revenue rose 18.2% to ₹1.45 lakh crore; net loss narrowed 2.1% to ₹8,468 crore.",
+        "Inc42 reports the IPO is deferred to at least 2028, with Walmart seeking EBITDA breakeven by end-FY27. Over 1,000 former employees sought clarity on stock-option liquidity."
+      ],
+      "key_stat": "₹8,468 Cr FY26 loss"
+    },
+    {
+      "id": "ai-03329e0b5d",
+      "headline": "Nvidia CEO Jensen Huang tells US senators chip smuggling comes from supply-chain 'leakages'",
+      "where": "US",
+      "hook": "Huang conceded under questioning that Nvidia chips have likely been smuggled into China but said Nvidia never knowingly diverted them.",
+      "points": [
+        "Megaspeed, the Singapore cloud firm where Alice Huang (with whom Huang had an affair) was an executive, reportedly bought $4.6 billion of Nvidia chips. Reuters says it logged $13.3 billion in contracts for controlled hardware. Nvidia put it on a no-sell list in 2025.",
+        "The NYT reported Blackwell chips in 28 servers tied to Alice Huang and her family. Huang says he did not believe Megaspeed diverted chips and denies she is a spy.",
+        "Huang blamed a long chain of resellers and said Megaspeed seemed not to want Nvidia to inspect shipments. Nvidia now requires non-US neocloud customers to use its Fleet monitoring software.",
+        "House members said he could not recall how many chips Megaspeed bought. The Chip Security Act and AI Overwatch Act have bipartisan support, and lawmakers want action this year.",
+        "Huang resigned November 12 and was reinstated on November 23 after Trump intervened."
+      ],
+      "key_stat": "$4.6B Megaspeed purchases",
+      "evidence_of": "Nvidia chip-smuggling inquiry reaches its CEO under oath",
+      "force": "regulation"
+    },
+    {
+      "id": "india-deep-tech-061c588e46",
+      "headline": "India sets up a conventional missile force cell and studies an unmanned command",
+      "where": "India",
+      "hook": "India's armed forces have created a cell for a conventional missile force and are studying an autonomous unmanned command, said Air Marshal Tejinder Singh, India's Chief of Integrated Defence Staff.",
+      "points": [
+        "He also said a cell for defence strategic communications exists and a roadmap for a Defence Communication Agency is finalised, to be announced soon.",
+        "A Carnegie India fellow says the aim is networked, integrated forces that respond quickly with less duplication.",
+        "He says Operation Sindoor reinforced the value of long-range unmanned platforms and missiles."
+      ]
+    },
+    {
+      "id": "world-eef807537a",
+      "headline": "Drug gangs now operate in more than half of Brazilian Amazon municipalities, report finds",
+      "where": "Brazil",
+      "hook": "Criminal groups are present in 423 of the Brazilian Amazon's 773 municipalities, up from 178 in 2023, the Brazilian Forum on Public Safety reports.",
+      "points": [
+        "Rio's Red Command is in at least 346 municipalities; São Paulo's PCC in 120. Twelve other groups also operate, including Venezuela's Tren de Aragua.",
+        "They want to control smuggling routes linking Bolivia, Colombia and Peru to Brazil's market and Europe, and are moving into illegal mining, logging and land-grabbing.",
+        "Some 56% of the Amazon's economy, about 591.8bn reais or 5.4% of Brazil's GDP, is exposed to organised crime; the footprint covers 86% of the region's population.",
+        "Vila Bela da Santíssima Trindade had a murder rate of 155 per 100,000 in 2023-2025, nearly twice Tijuana's.",
+        "President Lula starts his fourth term next month and named Geraldo Alckmin head of a new public security ministry."
+      ],
+      "key_stat": "423 of 773 municipalities"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "ai",
+      "stories": [
+        {
+          "id": "ai-5d9c186827",
+          "headline": "Bitcoin falls to a two-year low after AI and encryption warnings",
+          "where": "Global",
+          "hook": "Bitcoin fell as much as 14% on Thursday to below $50,800, its lowest in over two years, after the NSA's warning about AI and encryption.",
+          "points": [
+            "More than $2.6 billion in bullish crypto bets were wiped out in 12 hours; Ether fell as much as 11%.",
+            "This followed eight straight weekly losses. Treasury yields are above 5% and traders weigh a possible 50-basis-point Fed hike.",
+            "US spot Bitcoin ETFs saw a record $6.2 billion net outflow in November.",
+            "Block Scholes says no explicit link exists between Anthropic's November 30 papers and the cryptography securing blockchains.",
+            "Glassnode says a weekly close below $54,000 could start a deeper downtrend."
+          ],
+          "key_stat": "-14% intraday · $52.9K"
+        }
+      ],
+      "also": [
+        {
+          "id": "ai-8ed6dc2ad1",
+          "line": "Meta began selling its $299 Muse Charm, a pocket AI device that orders food and books services; early sales beat its CTO's expectations, and OpenAI's hardware is not due until 2027."
+        }
+      ]
+    },
+    {
+      "slug": "deep-tech",
+      "stories": [
+        {
+          "id": "deep-tech-eaac166382",
+          "headline": "Memory-chip squeeze could push 2027 smartphone shipments below 1 billion, IDC says",
+          "where": "Global",
+          "hook": "IDC projects 2027 global smartphone shipments will fall 12.6% to 953 million, below 1 billion for the first time since 2012.",
+          "points": [
+            "The earlier IDC estimate was a 2.9% decline, so this is a sharp downgrade.",
+            "AI demand is absorbing memory chip supply, pushing up handset prices.",
+            "This year's shipments are expected to fall 14% to 1.09 billion, making two straight double-digit declines."
+          ],
+          "key_stat": "953M units · -12.6%"
+        }
+      ],
+      "also": [
+        {
+          "id": "deep-tech-c517a3af00",
+          "line": "Nomura says Chinese suppliers will hold 64% of China's AI accelerator shipments this year, up from 41% in 2025, and US curbs may shift up to $20 billion of spending to local firms."
+        }
+      ]
+    },
+    {
+      "slug": "climate-energy",
+      "stories": [
+        {
+          "id": "climate-energy-40e499ed28",
+          "headline": "India's EV share in November: 6.6% of two-wheelers, 7.3% of cars, 57.5% of passenger three-wheelers",
+          "where": "India",
+          "hook": "Electric two-wheelers took 6.6% of India's November sales, down from 9.7% in October but up from 4.7% a year earlier.",
+          "points": [
+            "Cars: EVs were 7.3% of sales, from 7.5% in October and 4.2% a year ago. Tata sold 13,683 EVs (20.4% of its sales).",
+            "Electric passenger three-wheelers hit 57.5%, up from 36.7% a year ago; cargo three-wheelers reached 35%.",
+            "Bajaj's two-wheelers had the highest EV share among legacy makers at 18% (52,404 units); TVS sold 58,707 (9.5%).",
+            "Goods carriers: 3.7% EV, from 1.5% a year ago."
+          ],
+          "key_stat": "6.6% 2W EV share"
+        },
+        {
+          "id": "climate-energy-b633b9690c",
+          "headline": "Denmark's A.P. Moller Capital launches Aften Energy to build up to 5 GW of renewables in India",
+          "where": "India",
+          "hook": "A.P. Moller Capital launched Aften Energy to invest in and develop up to 5 GW of utility-scale renewable projects in India.",
+          "points": [
+            "It reached financial close on a 300 MW solar project in Tumkur, Karnataka, with Rays Power Infra; operations start in 2027.",
+            "The project has a long-term power purchase agreement with a central government buyer.",
+            "Founders Mayank Bansal and Rakesh Swaroop lead the India team; funding comes from the Emerging Markets Infrastructure Fund II."
+          ],
+          "key_stat": "5 GW target"
+        }
+      ],
+      "also": [
+        {
+          "id": "climate-energy-2d60b93c4c",
+          "line": "Honda began making its first EV, the Alpha electric SUV, at Tapukara, Rajasthan, priced from Rs 18.99 lakh with a 502 km range; deliveries start January 2027, and it will also be exported."
+        }
+      ]
+    },
+    {
+      "slug": "health-tech",
+      "stories": [
+        {
+          "id": "health-tech-6adcd95407",
+          "headline": "Study: where clinical trials happen depends on the country, not the disease burden",
+          "where": "Global",
+          "hook": "Country-level factors explain 88.9% of the variation in clinical trial participation across 78,117 trials, while disease burden explains little.",
+          "points": [
+            "The study covers 185.6 million participants across 16 disease categories from 2000 to 2024.",
+            "The Global North enrolls 71.9% of cardiovascular trial participants and 59% in maternal and neonatal trials, although the Global South bears 98.4% of that burden.",
+            "Participation tracks disease burden more than five times as closely in high-income countries as in low-income ones.",
+            "The authors argue disease-specific funding alone is insufficient without investment in research capacity, health infrastructure and governance."
+          ],
+          "key_stat": "88.9% country-level"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "agritech",
+      "stories": [
+        {
+          "id": "agritech-0b13e48f02",
+          "headline": "PI Industries launches Pioxazon, an insecticide from a molecule discovered in India",
+          "where": "India",
+          "hook": "PI Industries launched Pioxazon, built on Pioxaniliprole, which it calls India's first indigenously discovered insecticide molecule.",
+          "points": [
+            "It targets yellow stem borer in rice, fall armyworm in maize and pod borer in Bengal gram.",
+            "The company claims the fastest absorption (within 30 minutes), highest efficacy and safest profile for beneficial insects; these are company claims from a press release.",
+            "It will reach farmers through distributors and retailers with field demonstrations."
+          ],
+          "key_stat": "Pioxaniliprole 20% SC"
+        },
+        {
+          "id": "agritech-7e770df17e",
+          "headline": "CEEW: shifting part of public food buying from rice and wheat to millets and pulses could diversify diets",
+          "where": "India",
+          "hook": "Twelve public food channels bought about 23% of India's rice and wheat in 2024-25, supplying 21% of recommended calorie intake, CEEW's study finds.",
+          "points": [
+            "Rice and wheat were 99% of foodgrains bought at minimum support price. Pulses supply 11% of home protein against a recommended 19%.",
+            "CEEW proposes changing PDS (ration shop) entitlements from FY2028-29, starting with millets, then pulses.",
+            "The plan costs about ₹42,000 crore a year by 2047 before offsets. Pulse sales (₹19,500 crore) and lower grain purchases (₹5,900 crore) would offset part; ₹16,400 crore more could come from 176 million better-off beneficiaries from FY2034-35.",
+            "About 10% of 2024-25 rice area would shift by 2047, cutting emissions by about 10 million tonnes and water use by about 8 trillion litres a year.",
+            "School and anganwadi meals would need ₹10,420 crore a year more."
+          ],
+          "key_stat": "23% of rice and wheat"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "indian-startups",
+      "stories": [
+        {
+          "id": "indian-startups-09174dc794",
+          "headline": "Razorpay wrote off ₹645 crore on its Ezetap acquisition",
+          "where": "India",
+          "hook": "Razorpay wrote off the full ₹589 crore goodwill from buying Ezetap, plus about ₹56 crore of intangibles, in FY24, says its updated draft IPO prospectus.",
+          "points": [
+            "The write-off came less than two years after the acquisition.",
+            "The company cites slower merchant acquisition and operational challenges in offline payments.",
+            "Total impairments on acquired assets over recent fiscal years reached ₹778 crore.",
+            "It still plans to use IPO proceeds for growth and international expansion."
+          ],
+          "key_stat": "₹645 Cr write-down"
+        },
+        {
+          "id": "world-86765cb5c3",
+          "headline": "Anthropic to open an applied AI lab in India in early 2027",
+          "where": "India",
+          "hook": "Anthropic will open an applied frontier AI lab in India in early 2027, starting with a small team of local engineers.",
+          "points": [
+            "The team will work with central and state agencies, institutions and non-profits, using Anthropic's existing models on problems they choose, from citizen services to cyber defence and local-language support for farmers and teachers.",
+            "It builds on work with the National e-Governance Division and CERT-In.",
+            "In August Anthropic certified close to 5,000 people; it supports Modi's goal of training one crore citizens in AI skills.",
+            "It welcomes MeitY's planned AI regulation consultation paper."
+          ],
+          "key_stat": "Early 2027"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "india-deep-tech",
+      "stories": [],
+      "also": [
+        {
+          "id": "india-deep-tech-375a0caa1a",
+          "line": "Mumbai's InspeCity won its first international contract: 17 GITA green satellite propulsion systems for Taiwan's LETSCOM International."
+        }
+      ]
+    },
+    {
+      "slug": "global-economics",
+      "stories": [
+        {
+          "id": "global-economics-282a8de432",
+          "headline": "India to prioritise protecting Aadhaar and UPI after global encryption warnings",
+          "where": "India",
+          "hook": "A senior Indian official says the government is taking global post-quantum advisories 'very seriously' and will focus on digital public infrastructure like Aadhaar and UPI.",
+          "points": [
+            "It will engage regulators and custodians of such systems on risks, and may advance the National Quantum Mission, which runs in phases to 2030-31.",
+            "The NSA said frontier AI firms privately disclosed discoveries affecting some cryptography, but a second update said they 'do not present an immediate and widespread threat'.",
+            "The official says existing IT laws and DPDP already cover breaches, so private firms should prepare.",
+            "The Data Security Council's Vinayak Godse says the mission targets critical sectors around 2029 and others by 2032."
+          ],
+          "key_stat": "Critical sectors ~2029"
+        },
+        {
+          "id": "world-603e30f303",
+          "headline": "India's services activity hits five-month high but hiring stalls, PMI shows",
+          "where": "India",
+          "hook": "The HSBC India Services PMI rose to 56.0 in November from 55.8 in October, a five-month high, but services hiring stopped after 10 months of growth.",
+          "points": [
+            "A reading above 50 means expansion. New orders grew at the fastest pace since June, and export orders recovered after a 44-month low in October.",
+            "Business confidence hit a six-month high, though only about 18% of firms expect higher output.",
+            "Input cost inflation was near its weakest in about six and a half years; only 3% of firms raised fees.",
+            "The composite PMI rose to 56.6 from 56.2, helped by manufacturing hiring."
+          ],
+          "key_stat": "PMI 56.0"
+        },
+        {
+          "id": "global-economics-04532bcfe1",
+          "headline": "RBI makes banks and lenders accountable for AI model outcomes, even from vendors",
+          "where": "India",
+          "hook": "The RBI's final model risk guidelines hold all regulated entities accountable for AI and other models, including those from third-party vendors.",
+          "points": [
+            "They apply to banks, NBFCs, credit information companies and asset reconstruction companies. Boards must approve a model risk policy.",
+            "A senior committee approves high-risk models; every deployed model must be in an inventory, and each needs independent validation before and after deployment.",
+            "Models that could harm customers through unfair treatment, unsuitable products or denial of service should not be used.",
+            "The final rules eased the draft: discontinued models need only follow the entity's retention policy, not 10 years."
+          ],
+          "key_stat": "Final MRM rules"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "india",
+      "stories": [
+        {
+          "id": "india-4945b71a29",
+          "headline": "Jagannath Nayak becomes DRDO chief; Defence Secretary keeps financial charge",
+          "where": "India",
+          "hook": "Missile and laser weapons expert Jagannath Nayak became DRDO chairman, the first full-time chief in over four decades who does not also hold the DDR&D secretary post.",
+          "points": [
+            "Defence Secretary Rajesh Kumar Singh keeps additional charge as secretary of the Department of Defence R&D, which holds financial powers, until 31 October 2027 or further orders.",
+            "The roles were combined from 1982; Samir Kamat's retirement on 31 May left Singh holding both.",
+            "Nayak was DRDO's director general for missiles and strategic systems and led development of fibre optic gyroscopes and India's first directed energy weapon."
+          ],
+          "key_stat": "First split in 40+ years"
+        },
+        {
+          "id": "india-cfc1d5df36",
+          "headline": "Karnataka Cabinet approves Kannada Asmita Bill and an AI university",
+          "where": "Karnataka",
+          "hook": "Karnataka's Cabinet gave in-principle approval to a bill punishing insults to Kannada culture and the state anthem, and approved a bill for a Karnataka AI University.",
+          "points": [
+            "Officials say insults had been rising, causing public outrage and requiring stricter law.",
+            "The text does not give penalties or a timeline for the AI university."
+          ]
+        }
+      ],
+      "also": [
+        {
+          "id": "india-a5db27fb14",
+          "line": "India flagged positive signs from US trade talks in New Delhi (source unreachable — headline only)."
+        }
+      ]
+    },
+    {
+      "slug": "world",
+      "stories": [
+        {
+          "id": "world-1cae2e525b",
+          "headline": "Vatican report finds many nuns and friars abused by superiors, accuses church of 'gaslighting'",
+          "where": "Vatican",
+          "hook": "A Vatican commission report says about 24,000 abuse cases were reported last year and that many nuns and friars suffered sexual or spiritual abuse by superiors.",
+          "points": [
+            "The 192-page report says the situation has 'greatly improved' but 'much remains to be done'.",
+            "It says church authorities at times concealed abuse, pressured victims into silence and moved offending priests to other posts.",
+            "The commission reviews safeguarding at nine church entities, including seven major religious orders.",
+            "It recommends more resources and personnel to process cases, and clearer assignment of responsibility among Vatican offices."
+          ],
+          "key_stat": "24,000 cases last year"
+        },
+        {
+          "id": "agritech-32c0759678",
+          "headline": "US threatens to withhold funding from UN food agency over appointment",
+          "where": "Global",
+          "hook": "The US threatened to withhold funding from the UN Food and Agriculture Organization, accusing its Chinese chief of flouting agreed procedures to appoint a new inspector general (summary from limited source text).",
+          "points": [
+            "The US calls the new inspector general controversial and says agreed recruitment procedures were ignored.",
+            "The snippets do not give the funding amount."
+          ]
+        }
+      ],
+      "also": [
+        {
+          "id": "world-7dac2d359b",
+          "line": "Russia struck a Kyiv shopping centre in the Obolon district on Thursday, killing at least five people in its continuing daytime attacks on Ukraine."
+        }
+      ]
+    },
+    {
+      "slug": "science-mind",
+      "stories": [
+        {
+          "id": "science-mind-457939fa3c",
+          "headline": "20 minutes of cycling raises memory-linked brain waves, direct recordings show",
+          "where": "US",
+          "hook": "In 14 epilepsy patients, 20 minutes of stationary cycling increased hippocampal 'ripples', brief brain waves tied to memory, the University of Iowa team reports.",
+          "points": [
+            "Implanted electrodes (iEEG) recorded activity before and after exercise, a first for humans; earlier work relied on indirect imaging or rodents.",
+            "After exercise the ripples were more frequent and interacted with cortex regions involved in learning and memory.",
+            "The researchers believe the effect is general, since it matches fMRI results in healthy adults.",
+            "They have not shown that more ripples improve memory; memory tests are the next step."
+          ],
+          "key_stat": "14 patients · 20 min"
+        },
+        {
+          "id": "science-mind-91c5829785",
+          "headline": "Review proposes the choroid plexus regulates the brain's environment through 'hydrocrine' signalling",
+          "where": "Global",
+          "hook": "A Nature review argues the choroid plexus, long seen only as the source of cerebrospinal fluid, also acts as a brain-body interface (summary from limited source text).",
+          "points": [
+            "The authors define 'hydrocrine' function as coupled secretion of fluid and bioactive cargo.",
+            "They propose it works like a 'rheostat' tuning immune, metabolic and growth-factor balance in the brain.",
+            "The text provided is only the abstract."
+          ]
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "work-careers",
+      "stories": [
+        {
+          "id": "work-careers-5a6fd3c309",
+          "headline": "WEF: 28% of Indian jobs face disruption by 2032, with 82% of employers expecting AI to drive change",
+          "where": "India",
+          "hook": "The WEF says 82% of surveyed Indian employers expect generative and agentic AI to drive business transformation by 2032, versus 60% globally.",
+          "points": [
+            "Net job growth is projected at 60% for AI and machine learning specialists, 15% for sales managers and 8% for HR; administrative assistants fall 25% and data entry clerks 35%.",
+            "39% of workers' core skills in India will be disrupted, close to the 40% global figure. AI literacy is the top skill (72% of Indian employers against 53% globally).",
+            "Of workers, 38% could be upskilled, 22% reskilled and redeployed, and 13% are unlikely to get training.",
+            "About 45% of Indian employers expect their industry workforce to grow, versus 49% globally.",
+            "The survey covered over 1,500 employers in 55 economies from May to September 2026 and reflects expectations, not forecasts."
+          ],
+          "key_stat": "28% of jobs · 2032"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "sport",
+      "stories": [],
+      "also": [
+        {
+          "id": "sport-ca82500907",
+          "line": "A survey of 248 cricketers by the World Cricketers' Association found only 26% name Tests the most important format, down 23 points since 2024; 51% would consider rejecting a national contract for much higher pay."
+        }
+      ]
+    }
+  ],
+  "opportunities": []
+}
