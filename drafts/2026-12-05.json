@@ -1,0 +1,614 @@
+{
+  "date": "2026-12-05",
+  "patterns": [
+    {
+      "name": "India raises rates as food prices and drought squeeze households",
+      "line": "The RBI raised its repo rate (its lending rate to banks) by 50 basis points to 6%. A household survey shows food-price expectations rising, and microfinance lenders face drought-hit rural borrowers.",
+      "evidence": [
+        "global-economics-cfec97b536",
+        "global-economics-bb0dc2bad8",
+        "agritech-189d6624ea"
+      ],
+      "force": "capital",
+      "why": "Borrowers pay more just as rural incomes weaken. Lenders to poorer households face the most risk. Food drives inflation, and poorer families spend more of their budget on food.",
+      "watch": "RBI's next meeting: a further 25-50 basis point hike, or a pause.",
+      "update": true,
+      "thread": {
+        "id": "t20261116-energy-price-shock-is-forcing-india",
+        "status": "ongoing",
+        "days": 5,
+        "days14": 4,
+        "weeks": 3,
+        "first": "2026-11-16",
+        "span_days": 19,
+        "prev": "2026-12-01"
+      }
+    },
+    {
+      "name": "AI cryptography findings are pushing governments and markets to prepare for post-quantum encryption",
+      "line": "Unpublished OpenAI and Anthropic research prompted warnings from US agencies and tech firms. India has asked Aadhaar and NPCI (UPI's operator) to upgrade encryption, and Bitcoin fell about 5% on Friday.",
+      "evidence": [
+        "india-c1635e5717",
+        "deep-tech-cc5d58dd7f",
+        "ai-5c0908452c"
+      ],
+      "force": "technology",
+      "why": "Banks, identity systems and crypto must replace old encryption early. Markets are pricing risk before any attack is shown. Agencies say there is no immediate threat.",
+      "watch": "Bitcoin developers' post-quantum proposals, due by end of January 2027.",
+      "update": true,
+      "thread": {
+        "id": "t20261113-ai-is-now-solving-research-level",
+        "status": "ongoing",
+        "days": 8,
+        "days14": 7,
+        "weeks": 4,
+        "first": "2026-11-13",
+        "span_days": 22,
+        "prev": "2026-12-04"
+      }
+    }
+  ],
+  "threads_touched": [
+    {
+      "thread": "t20261109-ai-trade-is-losing-political-and",
+      "evidence": [
+        "global-economics-b97769b352"
+      ]
+    },
+    {
+      "thread": "t20261120-courts-and-states-press-on-platform",
+      "evidence": [
+        "india-34f412e5a2"
+      ]
+    },
+    {
+      "thread": "t20261109-climate-policy-shifts-from-preventing-to",
+      "evidence": [
+        "world-a29e51161d",
+        "climate-energy-ea07bb1f83"
+      ]
+    },
+    {
+      "thread": "t20261120-ai-boom-is-now-raising-inflation",
+      "evidence": [
+        "beyond-your-beat-5023b5e74a"
+      ]
+    },
+    {
+      "thread": "t20261121-nvidia-faces-probes-over-china-chip",
+      "evidence": [
+        "global-economics-6d7ea69ff3",
+        "ai-db1c620e61",
+        "world-0121577ef3"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "id": "india-3829158f2f",
+      "line": "If India holds the higher duty, the trade deal looks weak to the EU, which is negotiating with it. Importers of bulk Scotch pay more or hold stock at ports.",
+      "context": "French spirits maker Pernod Ricard says India broke its UK trade deal by charging 150% duty on bulk Scotch, against 75% agreed. The UK government called this unacceptable."
+    }
+  ],
+  "money": [],
+  "lead": {
+    "id": "global-economics-cfec97b536",
+    "headline": "India's central bank raises its repo rate by 50 basis points to 6% to curb inflation",
+    "where": "India",
+    "hook": "The RBI's rate panel raised the repo rate (its lending rate to banks) 50 basis points to 6% from 5.50%, more than expected, voting 5-1.",
+    "points": [
+      "Governor Sanjay Malhotra said headline inflation will stay above or near 6% for three quarters, easing from January-March. The RBI projects 6.3% for October-December and 6.1% for January-March.",
+      "Growth gave room to act: GDP grew 7.8% and 7.9% in the first two quarters of FY27. The RBI raised its FY27 growth forecast to 7.5% from 7.1%.",
+      "Risks the RBI named are high inflation expectations, extended El Niño, and strong credit growth. DBS economist Radhika Rao says food drove over half the inflation rise, and core pressures are broadening.",
+      "The stance stays 'calibrated tightening', which Malhotra said means a pause or a hike. Analysts read the forecasts as pointing to another 25-50 basis points.",
+      "To attract dollars, the RBI will create a 'Single Access Route' for foreign investment in corporate debt. It will also let banks issue general-purpose bonds."
+    ],
+    "key_stat": "Repo rate 6% · up 50 bps",
+    "developing": true,
+    "evidence_of": "India raises rates as food prices and drought squeeze households",
+    "force": "capital"
+  },
+  "frontpage": [
+    {
+      "id": "india-c1635e5717",
+      "headline": "India asks Aadhaar and UPI operator NPCI to upgrade encryption against AI threat",
+      "where": "India",
+      "hook": "India's government has asked Aadhaar and NPCI to raise their encryption standards, fearing advanced AI could crack the codes protecting them.",
+      "points": [
+        "The trigger was an Anthropic disclosure on 30 November: its AI found a flaw in lattice-based post-quantum cryptography, a newer encryption family built to resist quantum computers. RSA was not affected.",
+        "Independent experts say exploiting the flaw would need an impossibly large quantum computer, so there is no immediate threat. It showed AI can find mathematical weaknesses faster than humans.",
+        "MeitY put CERT-In, the Controller of Certifying Authorities and STQC on high alert. C-DAC and the IIT Madras quantum hub are building post-quantum cryptography.",
+        "Banking, telecom and defence networks are due to move to post-quantum algorithms by 2029. A 2,000 km quantum key distribution network is being deployed.",
+        "Officials warn of 'harvest now, decrypt later': stolen encrypted data is stored until tools can break it. No deadline for Aadhaar and NPCI upgrades was given."
+      ],
+      "key_stat": "2029 · post-quantum deadline",
+      "evidence_of": "AI cryptography findings are pushing governments and markets to prepare for post-quantum encryption",
+      "force": "technology"
+    },
+    {
+      "id": "climate-energy-ea07bb1f83",
+      "headline": "IEA says Hormuz crisis, 'largest energy shock in history', is speeding electrification",
+      "where": "Global",
+      "hook": "The International Energy Agency says the Hormuz crisis is the largest energy shock in history and is 'turbocharging' electrification, though the world is still on course for at least 2.4C of warming.",
+      "points": [
+        "Many countries now treat electrification as energy security. Global electricity generation is set to grow about a third by 2035 in all scenarios.",
+        "Central scenarios barely changed since last year. Oil and gas demand will be up to 15% lower in India and south-east Asia than expected last year, but higher in some exporters.",
+        "Global CO2 emissions might have peaked in 2025. Coal demand peaks this year. Renewables overtake all other sources in the early 2040s.",
+        "The outlook now stresses 'useful energy' (services consumers get). Cooling demand overtakes heating this year and drives over 40% of the rise in useful energy demand over the next decade.",
+        "Warming could return to 1.5C by 2100, but only after decades of overshoot reaching 1.7C."
+      ],
+      "key_stat": "2.4C · warming path"
+    },
+    {
+      "id": "beyond-your-beat-5023b5e74a",
+      "headline": "US economy lost 6,000 jobs in November, against forecasts of a 90,000 gain",
+      "where": "US",
+      "hook": "The US economy lost 6,000 jobs in November, well short of the 90,000 gain economists expected, though unemployment dipped to 4% from 4.1%.",
+      "points": [
+        "October job gains were revised down to 144,000 from 165,000. The 12-month average is 67,000 jobs a month.",
+        "Healthcare added 17,000 jobs and manufacturing 13,000. Transport and warehousing lost 13,000, retail 6,000 and finance 5,000.",
+        "Unemployed people take longer to find work: average duration is over 27 weeks, against 23 a year ago.",
+        "Job openings rose to 7.7 million, but announced layoffs of 75,000 were up 71% from last month, the highest since 2022.",
+        "Markets give a 92.9% chance the Federal Reserve raises rates 25 basis points next week."
+      ],
+      "key_stat": "-6,000 jobs · vs +90,000 forecast"
+    },
+    {
+      "id": "global-economics-6d7ea69ff3",
+      "headline": "Nvidia delays quarterly filing amid board investigation of CEO Jensen Huang",
+      "where": "US",
+      "hook": "Nvidia will file its quarterly report late, citing a board investigation into CEO Jensen Huang and possible export-control violations; shares fell 8% in trading and 2% more after hours.",
+      "points": [
+        "It could not file its 10-Q for the quarter ended 25 October without unreasonable effort. The delay gives five extra days, and Nvidia plans to file within it.",
+        "It says it did not maintain an effective control environment, as senior management failed to set the right tone and report relationships.",
+        "It is re-evaluating some Taiwan shipments for export compliance. Lawmakers are scrutinising alleged chip diversion to China and Huang's relationship with Alice Huang, whom US officials accuse of Chinese intelligence ties; Beijing denies it.",
+        "S&P Global put Nvidia's credit rating on watch for a possible downgrade, saying the board's independence may be compromised.",
+        "Nvidia went 33 years without a chief compliance officer, creating the role last month. Analyst Gil Luria said new disclosures are likely the cause, but restatements would worry investors."
+      ],
+      "key_stat": "-8% · shares on Friday"
+    },
+    {
+      "id": "india-0c087bfc16",
+      "headline": "PM Modi to visit Canada on December 11-12, expected to seal trade deal",
+      "where": "India, Canada",
+      "hook": "Prime Minister Narendra Modi will visit Canada on December 11-12, where India and Canada are expected to sign a trade deal targeting CAD 70 billion in bilateral trade by 2030.",
+      "points": [
+        "The Comprehensive Economic Partnership Agreement (CEPA) is finalised and expected to be signed. Defence, energy and AI cooperation may also be announced.",
+        "It is Modi's first bilateral visit to Canada since 2015. He will address a diaspora rally of over 30,000 at Rogers Stadium in Toronto, with extra security over possible Khalistani protests and the Nijjar killing.",
+        "The trip is part of an eight-day tour of the Czech Republic, Canada, the US for the G-20 summit, and Belgium, where the EU-India FTA is to be signed.",
+        "The rally host's honorary chair is Prem Watsa of Fairfax, whose IDBI takeover was cleared in October; IDBI staff are protesting."
+      ],
+      "key_stat": "CAD 70B · trade goal by 2030"
+    },
+    {
+      "id": "science-mind-8cdcf338a6",
+      "headline": "OpenAI paper on matrix multiplication hides a major computer-science result nobody noticed",
+      "where": "Global",
+      "hook": "An OpenAI paper on matrix multiplication contains the first known superlinear lower bound for a Boolean-circuit problem, a question open since the early 1970s, researchers say.",
+      "points": [
+        "OpenAI's unreleased model solved the 'matrix multiplication exponent is nine fourths' problem. On the way it showed a lower bound of n (log n)^a for element distinctness, checking whether list items differ.",
+        "All earlier Boolean-circuit lower bounds were linear. Or Zamir (Tel Aviv University) and Ryan Williams (MIT) spotted the result after release.",
+        "Zamir says it may raise odds of proving P vs NP from about 1% to 5%. The paper is long and obscure, so researchers do not yet understand how the bound was reached.",
+        "The matrix result was checked in Lean, a proof-checking language. Zamir is confident of the small extra maths.",
+        "Zamir says the oversight shows AI answers the question asked, leaving humans to pick good questions. OpenAI did not comment."
+      ],
+      "key_stat": "First superlinear bound · since 1970s"
+    },
+    {
+      "id": "world-06fcf5597f",
+      "headline": "US F-16 goes down near Strait of Hormuz, pilot rescued by drone boat",
+      "where": "Iran, Hormuz",
+      "hook": "A US F-16 fighter went down near the Strait of Hormuz on Friday, and an American drone boat rescued the pilot, the Wall Street Journal reported (summary from limited source text).",
+      "points": [
+        "The Journal, citing people familiar, said a US unmanned surface vessel retrieved the airman after the jet crashed into the sea.",
+        "A US official also confirmed the rescue, according to Fox News."
+      ],
+      "developing": true
+    },
+    {
+      "id": "indian-startups-ec2a156988",
+      "headline": "India clarifies tax-treaty rules for foreign investors after Tiger Global ruling",
+      "where": "India",
+      "hook": "India amended Rule 75 of its income tax rules to spell out the documents foreign investors need to claim treaty benefits, ten months after Tiger Global lost its Supreme Court case.",
+      "points": [
+        "In January the Supreme Court ruled that a foreign tax residency certificate alone is not enough for treaty benefits on Tiger Global's $1.6 billion Flipkart stake sale.",
+        "Investors must show where directors live, where key decisions are made, and where the main bank account is held, plus financial statements and tax returns.",
+        "For pre-April 2017 investments, officials must accept residency if documents are provided. For newer ones, they need written reasons and senior approval to ask for more.",
+        "Treaties with Mauritius and Singapore no longer exempt gains on shares bought on or after April 1, 2017, so many funds may not need the fuller documentation.",
+        "Lawyers say compliance burden rises, including Form 41 disclosures on ownership. Industry body IVCA says its main concerns are largely met; the challenge is consistent application."
+      ],
+      "key_stat": "Rule 75 · amended"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "india",
+      "stories": [
+        {
+          "id": "india-34f412e5a2",
+          "headline": "Kashmir Times says India blocked its YouTube and WhatsApp channels and website",
+          "where": "India",
+          "hook": "Kashmir Times editor Anuradha Bhasin says five of its YouTube videos were blocked in India on a government order, and its WhatsApp channel was suspended a day later.",
+          "points": [
+            "YouTube said the block followed an order related to national security or public order. Bhasin said readers in J&K and across India could not open the website.",
+            "WhatsApp rejected the review request without giving a reason. Bhasin called it a coordinated attempt to silence the outlet.",
+            "The paper, founded in 1954, suspended its print edition in 2021-2022 and went digital. In 2025 J&K Police claimed arms were found at its Jammu office; the editors rejected this."
+          ],
+          "key_stat": "5 videos · blocked"
+        },
+        {
+          "id": "india-3829158f2f",
+          "headline": "Pernod Ricard says India broke UK trade deal by charging 150% duty on bulk Scotch",
+          "where": "India, UK",
+          "hook": "Pernod Ricard says India breached three provisions of its UK trade deal by charging 150% duty (162.5% with local tax) on bulk Scotch, against 75% agreed.",
+          "points": [
+            "Indian authorities treat bulk concentrates as raw materials outside the concession. The levy is higher than the 150% before the deal, which took effect in July.",
+            "The UK government called the problem unacceptable and urged India to resolve it. Hundreds of thousands of litres of bulk Scotch were held at ports last month.",
+            "Pernod got 11 containers (over 150,000 litres) released after depositing duties and guarantees, and is challenging those terms in court.",
+            "About 80% of Scotch imports into India are bulk, used for blends like Pernod's Royal Stag. India is Pernod's largest market by volume. The EU is watching as it negotiates with India."
+          ],
+          "key_stat": "150% duty · vs 75% agreed"
+        },
+        {
+          "id": "india-29eaddcfb3",
+          "headline": "India's Youth Congress takes Meta's automated takedowns to Delhi High Court",
+          "where": "India",
+          "hook": "Meta restricted 5.44 million items in India in the first half of 2026, up over 130 times from 41,357 in the prior six months, and the Indian Youth Congress is challenging it in court.",
+          "points": [
+            "The petition, filed Nov. 25, names the IT ministry, home ministry and Meta. It targets Rule 4(4), which since Feb. 10 forces large platforms to auto-block content 'exactly identical' to material already removed. Meta opposed it Dec. 3; the next hearing is Jan. 18.",
+            "Government takedown deadlines were cut from 36 hours to three. About 298,000 URLs were routed to platforms from March to July 2026, 82% from state authorities.",
+            "Meta says it is catching identical copies. The petition says benign posts were blocked, including birthday greetings, whenever Rahul Gandhi's name or photo appeared. A cartoonist and LiveLaw were also hit.",
+            "India and Indonesia made up about 96% of Meta's 27.1 million local-law restrictions worldwide. If MeitY issued no orders, the petition argues, Meta acted on its own and broke Rule 4(8) requiring notice and reasons."
+          ],
+          "key_stat": "5.44M items · H1 2026"
+        },
+        {
+          "id": "beyond-your-beat-0f26a439ec",
+          "headline": "SpiceJet halts scheduled flights for six days amid cash crunch",
+          "where": "India",
+          "hook": "SpiceJet will suspend all scheduled flights from December 5 to 10 and resume on December 11, operating only charters, as it tries to raise up to Rs 5,500 crore.",
+          "points": [
+            "The airline said the pause gives it a window to regroup and prepare a more reliable schedule.",
+            "It blamed the Middle East crisis for more than doubling aviation turbine fuel costs.",
+            "Its board approved the Rs 5,500 crore raise on November 18, and the airline says it is talking to potential investors."
+          ],
+          "key_stat": "Rs 5,500 crore · planned raise"
+        }
+      ],
+      "also": [
+        {
+          "id": "india-8f6ebd7f7b",
+          "line": "The OECD raised India's FY27 GDP forecast by 40 basis points to 7.5%, matching the RBI's new forecast (headline only, source text unavailable)."
+        }
+      ]
+    },
+    {
+      "slug": "world",
+      "stories": [
+        {
+          "id": "world-a29e51161d",
+          "headline": "Canada's Carney admits country will miss 2030 emissions target as House passes fast-track project bill",
+          "where": "Canada",
+          "hook": "Prime Minister Mark Carney said Canada is on track to cut emissions about 25% from 2005 levels by 2030, short of the 40-45% target.",
+          "points": [
+            "His plan puts investment and incentives ahead of bans. It would double electricity supply by 2050 and cut emissions by up to two-thirds, with no 2030 estimate.",
+            "Hours later the House of Commons passed the Building Canada Strong Act 169-153, letting Ottawa preapprove projects such as pipelines. It now goes to the Senate.",
+            "The Assembly of First Nations wants the bill withdrawn, and Greenpeace Canada called it the largest rollback of environmental protections in Canadian history.",
+            "Carney backs a pipeline from Alberta's oil sands to the Pacific coast and says the world needs a trusted oil and gas supplier for decades.",
+            "Copernicus said November was a record, more than 2.05C above preindustrial levels."
+          ],
+          "key_stat": "~25% cut by 2030 · vs 40-45% goal"
+        },
+        {
+          "id": "world-677163f7c6",
+          "headline": "Five killed in fire at Russia's Sarov nuclear research centre",
+          "where": "Russia",
+          "hook": "Five workers died in a fire at a non-nuclear site of the Russian Federal Nuclear Centre near Sarov, which officials blamed on a powder charge detonating at an ammunition facility.",
+          "points": [
+            "Emergency officials said there is no threat to the public or environment. Germany's monitors and the EU's EURDEP network show no radiation release.",
+            "The blast was around 9pm on Thursday. The centre is Russia's main nuclear weapons research site, formerly Arzamas-16.",
+            "The IAEA is seeking information, and Germany asked Russia for transparency. Russian officials did not link the incident to Ukrainian drone strikes that damaged two Nizhny Novgorod facilities.",
+            "Five Sarov scientists also died in a 2019 rocket-test accident."
+          ],
+          "key_stat": "5 dead"
+        },
+        {
+          "id": "world-e0c487f236",
+          "headline": "Christine Lagarde picked to chair World Economic Forum",
+          "where": "Europe",
+          "hook": "The World Economic Forum board unanimously chose outgoing European Central Bank president Christine Lagarde, 70, as its next chair, and she plans to accept.",
+          "points": [
+            "She would likely start in the second half of March, after leaving the ECB in February following January's Davos summit. The ECB's Ethics Committee and Governing Council must approve.",
+            "The role follows founder Klaus Schwab's exit last year during a misconduct probe; he was later cleared of material wrongdoing.",
+            "Co-chairs Larry Fink of BlackRock and Andre Hoffmann of Roche have led the forum since."
+          ],
+          "key_stat": "Starts ~March 2027"
+        },
+        {
+          "id": "world-0121577ef3",
+          "headline": "Trump joins TSMC groundbreaking as Taiwanese chipmaker adds $100 billion to Arizona plans",
+          "where": "US",
+          "hook": "TSMC added $100 billion to its Arizona plans, taking total investment there to $365 billion from an expected $265 billion, at a Phoenix groundbreaking with Trump.",
+          "points": [
+            "The 900-acre south campus will create 40,000 construction jobs, 18,000 of them direct TSMC jobs. TSMC also proposes a $22.6 billion Texas plant.",
+            "TSMC got $6.6 billion in grants and $5 billion in loans under the Biden-era CHIPS Act, which Trump asked Congress to scrap in 2025.",
+            "Constraints: a projected shortfall of skilled graduates and water use. The first plant uses about 1.7 billion gallons a year, and Phoenix is in drought alert.",
+            "Shares fell: TSMC over 4%, Nvidia 7.4%, Broadcom and AMD 7.5% each. Nasdaq fell 2.3%. Nvidia's Jensen Huang did not attend."
+          ],
+          "key_stat": "$365B · Arizona total"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "global-economics",
+      "stories": [
+        {
+          "id": "global-economics-bb0dc2bad8",
+          "headline": "Indian households expect higher prices, RBI survey finds",
+          "where": "India",
+          "hook": "Indian households' one-year inflation expectation rose 20 basis points to 10.2%, in the RBI's November survey of 6,037 households in 19 cities.",
+          "points": [
+            "Three-month expectations rose 10 basis points to 10%. Current perceived inflation was unchanged at 8.4%.",
+            "86.3% expect food prices to rise over three months, up from 84.9%.",
+            "Crisil's Dipti Deshpande says food is the bigger worry than fuel: weak kharif and rabi crops follow the Iran conflict and poor monsoon. Inflation for the bottom 20% of households has risen more than for the top.",
+            "Crisil expects demand to moderate in the second half of the year, cushioned by fiscal transfers. The RBI governor flagged low reservoirs and El Niño as risks to rural demand."
+          ],
+          "key_stat": "10.2% · one-year expectation",
+          "evidence_of": "India raises rates as food prices and drought squeeze households",
+          "force": "capital"
+        },
+        {
+          "id": "deep-tech-cc5d58dd7f",
+          "headline": "Bitcoin falls on fears AI may weaken encryption",
+          "where": "Global",
+          "hook": "Bitcoin fell another 5% on December 4 to around $52,000, its lowest since August 2024, as warnings about post-quantum cryptography spread.",
+          "points": [
+            "The NSA issued an advisory December 2 urging national security systems to move to post-quantum standards. A day later Anthropic published a joint statement signed by eight firms including Amazon, Apple, Google, Microsoft and OpenAI.",
+            "Cloudflare CEO Matthew Prince warned RSA and elliptic curve cryptography could face risks. Bitcoin uses elliptic curve signatures.",
+            "About $1.4 billion of leveraged positions were liquidated in 24 hours, nearly 90% bullish bets. US spot Bitcoin ETFs saw $6.2 billion in November outflows and the 10-year Treasury yield passed 5%.",
+            "US agencies said there is no immediate widespread threat. Bitcoin developers aim to draft proposals by the end of January 2027."
+          ],
+          "key_stat": "-5% · ~$52,000",
+          "evidence_of": "AI cryptography findings are pushing governments and markets to prepare for post-quantum encryption",
+          "force": "technology"
+        },
+        {
+          "id": "agritech-221f3019be",
+          "headline": "World food prices fall for second month in November",
+          "where": "Global",
+          "hook": "The UN Food and Agriculture Organization's food price index fell for a second straight month in November, led by lower sugar and cereal prices (summary from limited source text).",
+          "points": [
+            "Prices remain well above a year earlier."
+          ]
+        }
+      ],
+      "also": [
+        {
+          "id": "global-economics-b97769b352",
+          "line": "Nvidia, AMD, Broadcom and Intel shares fell up to 14% after a Wall Street Journal report that OpenAI is behind its fourth-quarter revenue targets (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "science-mind",
+      "stories": [
+        {
+          "id": "science-mind-20910ecad8",
+          "headline": "CERN's ATLAS experiment sees hint of 'instantons', quantum tunnelling events predicted 50 years ago",
+          "where": "Switzerland",
+          "hook": "ATLAS found about 4,000 more collisions than expected, 32,789 in total, with the round particle spray predicted for instantons, at 3.5 sigma, short of the 5 sigma needed for discovery.",
+          "points": [
+            "An instanton is a one-off tunnelling event in the strong-force field, which should produce a round spray of particles. The data is from 2015 low-intensity runs at 13 trillion electron volts, and the paper is an unreviewed preprint.",
+            "3.5 sigma means a chance excess about once in 4,300 tries. A discovery needs 5 sigma, about 1 in 3.5 million.",
+            "Ordinary collisions could still explain it. The excess is a little over twice the predicted rate, but that prediction could be off by about 20 times.",
+            "Confirmation would show the 'topology of the vacuum'. The team will test other methods and collision types."
+          ],
+          "key_stat": "3.5 sigma · vs 5 needed"
+        },
+        {
+          "id": "science-mind-e186c4d9e0",
+          "headline": "Brain activity tracks the shape of each breath, UC San Diego study finds",
+          "where": "US",
+          "hook": "Brain recordings from 16 epilepsy patients show the shape of each breath, not just its rate, is mirrored in brainwaves tied to thinking, emotion and memory.",
+          "points": [
+            "Researchers modelled breaths as waveforms and compared them with intracranial electrical activity, published in the Journal of Neuroscience.",
+            "Earlier work found people recall slightly better when information arrives as they inhale.",
+            "It might help study sudden unexpected death in epilepsy and infant death syndrome, but it cannot predict them.",
+            "The data came from invasive recordings, so noninvasive replication in more people is needed."
+          ],
+          "key_stat": "16 patients"
+        },
+        {
+          "id": "science-mind-059297f77e",
+          "headline": "Tohoku team finds rule explaining why paired-atom catalysts beat single atoms in fuel cells",
+          "where": "Japan",
+          "hook": "Analysing more than 200 dual-atom catalysts, Tohoku University researchers found they show two performance peaks, 'dual-Sabatier optima', rather than the single peak models predict.",
+          "points": [
+            "Fuel cells often need costly platinum for the oxygen reduction reaction. Dual-atom catalysts use two metal atoms working together.",
+            "These catalysts mostly follow a dissociative pathway, unlike single-atom ones. The two peaks arise as the speed bottleneck shifts between reaction stages.",
+            "A machine-learning framework can pick promising structures. The team aims for an autonomous system to design catalysts."
+          ],
+          "key_stat": "200+ catalysts analysed"
+        }
+      ],
+      "also": [
+        {
+          "id": "science-mind-a4cefb4a58",
+          "line": "Researchers identified a brain circuit linking the orbitofrontal cortex and striatum that updates hidden beliefs to weigh opportunity costs, such as taking a modest offer now (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "health-tech",
+      "stories": [
+        {
+          "id": "health-tech-4117d4ddd7",
+          "headline": "Google releases open medical AI model MedGemma 2",
+          "where": "Global",
+          "hook": "Google's MedGemma 2 adds tool calling so developers can build apps that fetch patient records, run clinical calculations and cite medical sources, in 26-billion and 4-billion-parameter versions.",
+          "points": [
+            "It generates SQL and FHIR queries to read electronic health records. The 26B model activates 4B parameters per token and runs on one 80 GB GPU for hospital servers; the E4B version targets mobile and offline use.",
+            "Google says the 26B version improved 31% in F1 score over Gemma 4 on the AgentEHR benchmark, and E4B did 2.5 times better.",
+            "Calculation accuracy rose 10% (26B) and 56% (E4B) on MedCalc-Bench-Verified. These are Google's reported results.",
+            "MedGemma has had over 10 million downloads since 2025. Clinical use needs further validation."
+          ],
+          "key_stat": "10M+ downloads"
+        },
+        {
+          "id": "health-tech-593b8fb8a1",
+          "headline": "Hospital use of generative AI rises, led by scribes and billing tools",
+          "where": "US",
+          "hook": "STAT's health tech newsletter reports hospital adoption of generative AI is growing, driven by AI scribes and billing tools (summary from limited source text).",
+          "points": [
+            "No figures were available in the text."
+          ]
+        }
+      ],
+      "also": [
+        {
+          "id": "health-tech-f2d73cd515",
+          "line": "STAT reports the FDA approved the first drug for central nervous system lymphoma (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "ai",
+      "stories": [
+        {
+          "id": "ai-5c0908452c",
+          "headline": "Unpublished OpenAI and Anthropic research prompted encryption warnings, FT reports",
+          "where": "US, UK",
+          "hook": "Unpublished research from OpenAI and Anthropic triggered recent warnings from US agencies and tech firms to move to post-quantum cryptography, the Financial Times reports.",
+          "points": [
+            "The findings suggest AI could threaten existing encryption sooner than expected. RSA-2048 has not been affected, and Anthropic's Monday paper was not the trigger.",
+            "The new findings affect other algorithms in use, said Ollie Whitehouse, CTO of the UK's National Cyber Security Centre.",
+            "The NSA earlier asked OpenAI and Anthropic to pause cryptography research and limit work to small teams, the New York Times reported.",
+            "Details stay secret to avoid helping attackers. Agencies see no immediate danger, and companies want clarity."
+          ],
+          "evidence_of": "AI cryptography findings are pushing governments and markets to prepare for post-quantum encryption",
+          "force": "technology"
+        },
+        {
+          "id": "ai-07f8a00dcb",
+          "headline": "India's Bhashini expands dialect voice collection while consent rules lag",
+          "where": "India",
+          "hook": "Bhashini's CEO says it will collect more dialect data via state governments, including about 100 dialects in Maharashtra, while consent safeguards 'fall in place over time'.",
+          "points": [
+            "Next drives cover Garhwali and Kumaoni in Uttarakhand, and Awadhi, Braj, Bhojpuri and Bundelkhandi in Hindi-speaking states.",
+            "Voice recordings can be personal data, but most consent rules in the Digital Personal Data Protection Act take effect only in May 2027.",
+            "Panellists from Africa and New Zealand argued consent and community control must come before collection and that contributors should be paid.",
+            "Microsoft's Kalika Bali said machine-translated benchmarks cannot test safety, since weak low-resource language coverage lets people bypass safeguards."
+          ],
+          "key_stat": "May 2027 · consent rules start"
+        }
+      ],
+      "also": [
+        {
+          "id": "ai-db1c620e61",
+          "line": "Nvidia CEO Jensen Huang agreed to a closed-door classified briefing for the US House Intelligence Committee on December 10, as lawmakers press over his affair with a suspected Chinese spy."
+        }
+      ]
+    },
+    {
+      "slug": "agritech",
+      "stories": [
+        {
+          "id": "agritech-189d6624ea",
+          "headline": "India's rate hikes during drought may test microfinance lenders",
+          "where": "India",
+          "hook": "Microfinance faces drought in six states and 75 basis points of RBI rate hikes in two months (summary from limited source text).",
+          "points": [
+            "Slowing rural incomes and higher funding costs could test collections and asset quality in coming months."
+          ],
+          "key_stat": "75 bps · two months",
+          "evidence_of": "India raises rates as food prices and drought squeeze households",
+          "force": "capital"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "indian-startups",
+      "stories": [
+        {
+          "id": "indian-startups-df831c7da8",
+          "headline": "Starlink says it meets India's security conditions and awaits approvals",
+          "where": "India",
+          "hook": "Starlink says it has shown compliance with all Indian security conditions, but can launch only after approvals and spectrum assignment, and has not been told of outstanding requirements.",
+          "points": [
+            "It demonstrated its systems to over 30 officials on October 30-31, 2025.",
+            "User data stays in India, with access limited to Indian personnel. Its network supports lawful interception and can geofence or disable terminals.",
+            "All Indian traffic must pass an Indian gateway, even with laser inter-satellite links. Illicit terminals would not work.",
+            "Musk accused 'oligarchs' of blocking the launch in October; the communications ministry denied it. Jio Satellite and Eutelsat OneWeb are at a similar stage."
+          ]
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "india-deep-tech",
+      "stories": [],
+      "also": [
+        {
+          "id": "india-deep-tech-375a0caa1a",
+          "line": "Mumbai's InspeCity won its first international contract, supplying 17 GITA satellite propulsion systems to Taiwan's LETSCOM International (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "other-interests",
+      "stories": [
+        {
+          "id": "other-interests-5bcd4c39ab",
+          "headline": "YouTube excludes fully AI music from subscription payouts and adds voice detection",
+          "where": "Global",
+          "hook": "YouTube is rolling out changes to exclude fully AI-generated tracks from subscription payouts and a tool that detects AI imitations of artists' singing voices.",
+          "points": [
+            "Participating artists choose whether to request removal of voice-matching content.",
+            "The aim is to keep more subscriber money with human artists.",
+            "YouTube labels songs where AI plays a significant part and says recommendations reduce low-quality AI tracks."
+          ]
+        }
+      ],
+      "also": [
+        {
+          "id": "other-interests-c6d2ce576e",
+          "line": "The 12th India International Dance and Music Festival opened in Delhi's Connaught Place on December 4 with 157 artists from 13 countries and runs to December 6 (summary from limited source text)."
+        }
+      ]
+    },
+    {
+      "slug": "longform",
+      "stories": [
+        {
+          "id": "longform-c13d8bbf85",
+          "headline": "Southeast Asia is stuck between Trump's US and Xi's China",
+          "where": "Southeast Asia",
+          "hook": "Trump's tariffs and waning interest, plus Beijing's demand for reassurance, are making Southeast Asia's old hedging between the two powers harder to sustain.",
+          "points": [
+            "Trump announced tariff rates of 49% on Cambodia and 46% on Vietnam; most were negotiated lower before the Supreme Court struck them down in February. New tariffs came in late November.",
+            "The US still leads on defence networks, 91.9 to China's 30.3 on the Lowy index, but the last US carrier left the western Pacific in August.",
+            "Malaysia handles 13% of world chip assembly and testing, and was caught between US export controls and Huawei chips."
+          ],
+          "signal": "A clear account of how a US-China thaw does not help the middle states, and what selective commitments they might make."
+        },
+        {
+          "id": "longform-03fabdb0df",
+          "headline": "Super El Niño's Kelvin waves roil Pacific in NASA satellite images",
+          "where": "Global",
+          "hook": "NASA says this is the biggest El Niño in over 30 years of precise sea-level records, bigger by every measure than 1997.",
+          "points": [
+            "Ocean surface temperatures spiked 5.5F above normal in September, against a projection of 3.6F.",
+            "Kelvin waves are subsurface pulses up to 1,000 miles long. They hug coasts and raise sea level, and are expected to fade by year-end.",
+            "Sea levels stay high through next year's Pacific storm season, with flooding likely. The Pacific had 25 named storms this year."
+          ],
+          "key_stat": "5.5F · above normal",
+          "signal": "Short and clear: NASA's satellite view of the strongest El Niño on record, and what it means for coasts next year."
+        }
+      ],
+      "also": []
+    }
+  ],
+  "opportunities": []
+}
