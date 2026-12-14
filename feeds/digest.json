@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "colophon": "104 sources scanned · 102 ok · 2 failed",
+  "colophon": "104 sources scanned · 101 ok · 3 failed",
   "how_to_read": "Fields beyond id/title/source: `buzz` = how many DISTINCT outlets carry the same story (corroboration). `seen` = the paper already ran this story on that date: pick it again ONLY if there is a genuinely new fact (a verdict, number, reversal), never for continued interest. `flags` = why a desk editor would be wary (press-release wording, company's own channel, roundup/opinion format, weak fit with the section): treat flagged items as guilty until the text proves a real event. `when` (opportunities) = the real deadline/event date. Ranked best-first within each section.",
   "sections": [
     {
@@ -41,26 +41,30 @@
           "extract": "Register Now to Unlock Premium Content\nJoin top professionals who trust DealStreetAsia for their market insights.\nWhat you’ll also get: \n2 free articles and 1 premium article each month\n24-hour daily news headlines in your inbox\nFree access to the Southeast Asia Startup Funding Report: Full Year 2025.\nEarly updates on upcoming events and summits\nAl"
         },
         {
-          "id": "ai-92c0ccbda2",
-          "title": "India favours risk-based AI regulation over blanket law",
-          "source": "The Economic Times",
-          "summary": "",
-          "img": false,
-          "extract": "Mumbai/New Delhi: The government’s upcoming consultation paper on artificial intelligence (AI) may not seek to introduce an all-encompassing legislation, but instead seek whether existing laws such as the IT Act and IP protection frameworks or any modifications to them could suffice to govern the emerging risks related to the technology.According t"
-        },
-        {
-          "id": "ai-acaff5ebd4",
-          "title": "Rep Quigley Seeks Nvidia National Security Assessment",
+          "id": "ai-f2e6411936",
+          "title": "AI Trade Doubts Lift Treasury Demand as Growth Cools",
           "source": "Bloomberg Technology",
-          "summary": "Democratic Representative Mike Quigley of Illinois tells Bloomberg This Weekend hosts David Gura and Lisa Mateo why he is calling for an independent investigation and an intelligence assessment of the",
+          "summary": "Bloomberg's Sunny Bangia says enduring doubts over the artificial intelligence trade and uncertainty over Federal Reserve policy are weighing on year-end equity sentiment and boosting demand for US tr",
           "img": false
         },
         {
-          "id": "ai-675e339252",
-          "title": "India-US Trade Deal | Beyond Trade Deal, AI And High-Tech Core To India-US Ties: Envoy To NDTV",
-          "source": "NDTV",
-          "summary": "",
-          "img": false
+          "id": "ai-45572260c5",
+          "title": "Tycoon Premji’s Family Office Bets on Infrastructure Assets",
+          "source": "Bloomberg Technology",
+          "summary": "Indian tech tycoon Azim Premji’s $20 billion investment firm is looking to step up its push into infrastructure, diversifying beyond its equities portfolio under a new chief executive officer.",
+          "img": false,
+          "buzz": 2,
+          "dupes": [
+            "global-economics-f8747e3906"
+          ]
+        },
+        {
+          "id": "ai-064e9515f2",
+          "title": "AI giants urged to deliver cyber-attacks ‘solution’ as world leaders arrive for G20",
+          "source": "AI (artificial intelligence) | The Guardian",
+          "summary": "Tech CEOs seek to reassure global powers ahead of Miami summit, amid concern over AI-supercharged cyber-attacks World leaders urged AI giants to bring the technology to heel as they landed in Miami fo",
+          "img": false,
+          "extract": "World leaders urged AI giants to bring the technology to heel as they landed in Miami for the G20 summit, with its unchecked rise expected to dominate the agenda.\nThe leaders of G20 middle powers Australia, Canada, Germany and Mexico met with top tech CEOs including OpenAI’s Sam Altman, Anthropic’s Dario Amodei and Google’s Sundar Pichai on Sunday,"
         },
         {
           "id": "ai-2af294cc67",
@@ -99,23 +103,20 @@
           "extract": "GPT-6.3 Astra is a beast at video creation and 3D modeling\n13th December 2026\nIt’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling.\nI’ll share some of my own experiments and dig into how "
         },
         {
-          "id": "ai-a9007c915d",
-          "title": "WiseTech’s White Says Plan in Place But He’s Not Retiring Soon",
-          "source": "Bloomberg Technology",
-          "summary": "WiseTech Global Ltd.’s billionaire founder Richard White said that while there is a succession plan in place, he has no intention of retiring any time soon.",
-          "img": false,
-          "buzz": 2,
-          "dupes": [
-            "global-economics-45f917f6e6"
-          ]
-        },
-        {
           "id": "ai-c1f2aa04d7",
           "title": "Kohler opens first AI lab in India at MIT-WPU Pune to drive industry-academia AI eesearch",
           "source": "The Times of India",
           "summary": "",
           "img": false,
           "extract": "Kohler launches AI lab in Pune\nKitchen and bath products company Kohler has inaugurated its first artificial intelligence (AI) lab in India at MIT World Peace University (MIT-WPU) in Pune. Named the KOHLER AI Lab, the facility is aimed at supporting AI research while creating closer collaboration between industry and academia.\nThe company said the "
+        },
+        {
+          "id": "ai-392619e752",
+          "title": "There’s more to the AI viking slop that’s circulating the internet",
+          "source": "AI News & Artificial Intelligence | TechCrunch",
+          "summary": "These videos echo Viking-inspired imagery that lingers around far-right political movements.",
+          "img": false,
+          "extract": "“Take me with you father,” a young boy with braided blonde hair and a fur vest tells his father. “I can hold a shield!”\n“The sea doesn’t care how brave you are, little wolf,” Ivar tells his son Knut, kneeling down to gaze directly into his blue eyes. “It only cares if you’re ready.”\nThe AI-generated father and son launch into a performance of “One "
         }
       ]
     },
@@ -125,13 +126,37 @@
       "beta": false,
       "stories": [
         {
-          "id": "deep-tech-b3f7d7cd0c",
-          "title": "India-Canada CEPA: Big Tech Opportunities in AI, Quantum",
-          "source": "Rediff MoneyWiz",
+          "id": "deep-tech-a20de8d3f7",
+          "title": "UIDAI mandates post-quantum security upgrade for Aadhaar authentication, sets January 15 deadline",
+          "source": "ET Government",
           "summary": "",
           "img": false,
-          "buzz": 2,
-          "extract": "India-Canada CEPA: Big Tech Opportunities in AI, Quantum\nNasscom highlights how the India-Canada CEPA will unlock major opportunities for joint innovation in AI, quantum tech, and cybersecurity, boosting bilateral tech cooperation.\nKey Points\n- The India-Canada CEPA will create significant opportunities for joint innovation in AI, quantum technolog"
+          "dupes": [
+            "india-a20de8d3f7"
+          ],
+          "extract": "The Unique Identification Authority of India (UIDAI) has initiated a major cryptographic upgrade of the Aadhaar authentication ecosystem, directing all Authentication Service Agencies (ASAs) to implement post-quantum key establishment protocols by January 15, 2027. The move represents a significant development in India's efforts to protect its digi"
+        },
+        {
+          "id": "deep-tech-31434482d2",
+          "title": "RBI's quantum-readiness roadmap puts legacy banking infrastructure under glare",
+          "source": "ET BFSI",
+          "summary": "",
+          "img": false,
+          "dupes": [
+            "global-economics-31434482d2"
+          ],
+          "extract": "Legacy banking systems, fragmented cryptographic inventories, dependence on third-party vendors and a shortage of skilled professionals could complicate the financial sector's transition to quantum-resistant technology. An RBI-appointed committee has proposed a phased roadmap to help financial institutions prepare for the risks posed by advances in"
+        },
+        {
+          "id": "deep-tech-593714e119",
+          "title": "BIS Dec 15 Export Rule: Backside Power and Quantum Licenses",
+          "source": "explainx.ai",
+          "summary": "",
+          "img": false,
+          "extract": "The US Commerce Department's Bureau of Industry and Security (BIS) will require a license, for every destination, to export four quantum and chip-design technologies from December 15, 2026. The rule is a 50-page interim final rule, filed for public inspection on December 11 and scheduled for Federal Register publication on December 15, effective on",
+          "flags": [
+            "opinion/editorial, not reporting"
+          ]
         },
         {
           "id": "deep-tech-984612c46b",
@@ -160,35 +185,20 @@
           "img": false
         },
         {
-          "id": "deep-tech-0bd87db8c8",
-          "title": "Birds or drones? Dangerous politics on the India-Bangladesh border",
-          "source": "Asia Times",
-          "summary": "",
-          "img": false,
-          "extract": "It takes something unusual for migratory birds to spark a diplomatic row, yet Bangladesh and India have reached that point, where an ambiguous radar reading along their 4,096-kilometer frontier now carries the risk of military escalation.\nOn December 7, Bangladesh’s armed forces reported that nine aerial objects had breached its airspace. Judging t"
+          "id": "deep-tech-6686bca651",
+          "title": "Good chance ‘major banks will get taken down’, says ‘godfather of AI’ Geoffrey Hinton",
+          "source": "Tech - South China Morning Post",
+          "summary": "Advanced artificial intelligence could devise cyberattacks capable of bringing down major banks, Nobel laureate Geoffrey Hinton has warned, after concerns about AI’s ability to uncover weaknesses in w",
+          "img": true,
+          "extract": "Advertisement\nGood chance ‘major banks will get taken down’, says ‘godfather of AI’ Geoffrey Hinton\nComment comes as worries about the cryptography that underpins online transactions add to concerns about AI-powered hacking\n2-MIN READ2-MIN\nHoward Liuin Beijing\nAdvanced artificial intelligence could devise cyberattacks capable of bringing down major"
         },
         {
-          "id": "deep-tech-a41f010b39",
-          "title": "'Pak drones were phuljhari': Rajnath, Yogi launch India's first military drone tech hub",
-          "source": "The Times of India",
+          "id": "deep-tech-46050742e5",
+          "title": "BNB Chain Post-Quantum Testnet Nears as CZ Flags a 'Working Christmas'",
+          "source": "BigGo Finance",
           "summary": "",
           "img": false,
-          "extract": "- News\n- Defence News\n- 'Pak drones were phuljhari': Rajnath, Yogi launch India's first military drone tech hub\nNEW DELHI: Defence minister Rajnath Singh and Uttar Pradesh chief minister Yogi Adityanath on Sunday inaugurated India's first National Military Drone Technology Hub at IIT-Kanpur.The inauguration comes amid the growing importance of dron"
-        },
-        {
-          "id": "deep-tech-9018aa4d7d",
-          "title": "BSF flags rise in Pak use of smuggling drones, with nearly 400 shot down in 2025",
-          "source": "Telegraph India",
-          "summary": "",
-          "img": false
-        },
-        {
-          "id": "deep-tech-70f370538d",
-          "title": "Egypt unveils National Quantum Technology Strategy for 2027–2030",
-          "source": "Digital Watch Observatory",
-          "summary": "",
-          "img": false,
-          "extract": "Egypt unveils National Quantum Technology Strategy for 2027–2030\nThe strategy targets nine quantum technology pilot demonstrators across sectors, including energy, financial services, telecommunications, healthcare, and transport logistics by 2030.\nEgypt has unveiled its first National Quantum Technology Strategy (2027–2030), establishing a four-ye"
+          "extract": "BNB Chain Post-Quantum Testnet Nears as CZ Flags a 'Working Christmas'\nBNB Chain's push toward quantum-resistant transactions is entering its next phase, with Binance founder Changpeng Zhao signaling that a post-quantum testnet is close at hand after developers published an open-source wallet demonstration.\nIn a Sunday post on X, the exchange's fou"
         }
       ]
     },
@@ -197,6 +207,14 @@
       "slug": "climate-energy",
       "beta": false,
       "stories": [
+        {
+          "id": "climate-energy-92df570cc3",
+          "title": "Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China’s CO2",
+          "source": "Carbon Brief",
+          "summary": "When the fall in China’s carbon dioxide (CO2) emissions accelerated in the third quarter of 2026, the most surprising factor… The post Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped c",
+          "img": true,
+          "extract": "Analysis: How a surprise downturn in ‘coal-to-chemicals’ helped cut China's CO2\nWhen the fall in China’s carbon dioxide (CO2) emissions accelerated in the third quarter of 2026, the most surprising factor was lower output from the “coal-to-chemicals” industry.\nThis guest post is by:\nLauri Myllyvirta, lead analyst at the Centre for Research on Energ"
+        },
         {
           "id": "climate-energy-a0593d67f0",
           "title": "Energy storage crucial to India’s green transition: Expert",
@@ -212,6 +230,14 @@
           "summary": "",
           "img": false,
           "extract": "Volkswagen evaluates CNG entry in India, plans compact SUV launch in 2027\nVolkswagen is considering adding compressed natural gas (CNG) vehicles to its India portfolio, with the German automaker viewing the fuel as a more immediate opportunity than electric vehicles (EVs), according to a PTI report. The company is keeping an EV entry on its longer-"
+        },
+        {
+          "id": "climate-energy-5cf1f2dd09",
+          "title": "NLC India Subsidiary NIRL Signs BESPA With SJVN For 265 MW BESS Project",
+          "source": "Sahi",
+          "summary": "",
+          "img": false,
+          "extract": "NLC India Subsidiary NIRL Signs BESPA With SJVN For 265 MW BESS Project\nNLC India's subsidiary NIRL has finalized a 12-year BESPA with SJVN Limited for a 265 MW / 530 MWh standalone battery storage project in Panipat, Haryana, strengthening its utility-scale energy storage portfolio.\nMarket snapshot: NLC India Renewables Limited (NIRL), a wholly ow"
         },
         {
           "id": "climate-energy-5157b3d92e",
@@ -244,14 +270,6 @@
           "extract": "Are California Factory Farms Routinely Skirting Air Pollution Laws?\nRegulatory lapses and spotty enforcement are common in the dairy-heavy San Joaquin Valley.\nFeeding the Beast: Fourth in a series about factory farms in America and lax regulation of California’s powerful and heavily polluting dairy industry.\nPIXLEY, Calif.—Guadalupe Lopez says she "
         },
         {
-          "id": "climate-energy-b17f4e762c",
-          "title": "Waste burns in open near Biodiversity Park in Noida, walkers raise a concern",
-          "source": "The Times of India",
-          "summary": "",
-          "img": false,
-          "extract": "- News\n- City News\n- noida News\n- Waste burns in open near Biodiversity Park in Noida, walkers raise a concern\nTrending\nNoida: Residents of several highrise societies around the Biodiversity Park in Sector 91 have raised concerns over unauthorised waste dumping and garbage burning near the park’s entrance along the main road. Regular walkers from n"
-        },
-        {
           "id": "climate-energy-aa73761728",
           "title": "Kia Syros EV vs Tata Curvv EV real-world range compared",
           "source": "Autocar India",
@@ -264,7 +282,8 @@
           "title": "'We dream, we deliver': PM Modi in Canada lists India's solar, UPI and mobile manufacturing...",
           "source": "Moneycontrol.com",
           "summary": "",
-          "img": false
+          "img": false,
+          "extract": "15\nAddressing a gathering at the Rogers Centre, PM Modi said India's installed solar power capacity and digital payment ecosystem have witnessed massive growth over the past decade.\n  December 12, 2026 / 07:27 IST  \n                            1-6 Months                ACTIVE      \n        Potential upside*                  25.24%               \nPr"
         },
         {
           "id": "climate-energy-8393971bc4",
@@ -297,14 +316,6 @@
           "summary": "",
           "img": false,
           "extract": "India’s Rural Power Availability Rises to 22.6 Hours, Solar Access Expands\nIndia’s rural power supply reaches 22.6 hours, while electricity consumption rises by over 52 percent.\nDecember 11, 2026. By EI News Network\nIndia’s renewable energy sector has generated approximately 16.5 lakh jobs as of FY 2026, compared with around 3 lakh in 2014, Union M"
-        },
-        {
-          "id": "climate-energy-4fc6f9d82a",
-          "title": "Silicéo Group Acquires Solar and EV Charging Solutions Provider Solengie",
-          "source": "Mercomindia.com RSS feed",
-          "summary": "Silicéo Group, a France-based solar EPC and project development company, has acquired Solengie, a solar photovoltaic installer and…",
-          "img": true,
-          "extract": "Silicéo Group Acquires Solar and EV Charging Solutions Provider Solengie\nThe acquisition expands Silicéo’s presence in western France\nDecember 11, 2026\nFollow Mercom India on WhatsApp for exclusive updates on clean energy news and insights\nSilicéo Group, a France-based solar EPC and project development company, has acquired Solengie, a solar photov"
         }
       ]
     },
@@ -314,19 +325,6 @@
       "beta": false,
       "stories": [
         {
-          "id": "health-tech-24cca6e9be",
-          "title": "India-Canada trade deal: Textiles, gems, pharma to get zero-duty access",
-          "source": "The Statesman",
-          "summary": "",
-          "img": false,
-          "buzz": 3,
-          "dupes": [
-            "health-tech-51d76557f5",
-            "health-tech-5cf32ea863"
-          ],
-          "extract": "India and Canada have concluded a Comprehensive Economic Partnership Agreement (CEPA) aimed at significantly expanding bilateral trade, boosting investments and creating new opportunities for businesses and professionals in both countries.\nThe agreement is expected to provide a major boost to Indian exporters by offering preferential or duty-free a"
-        },
-        {
           "id": "health-tech-9934c9fc83",
           "title": "India-Canada trade deal: Medtech, pharma sectors see limited gains",
           "source": "Business Standard",
@@ -335,28 +333,40 @@
           "extract": "Welcoming the conclusion of negotiations, domestic medtech manufacturers said the tariff benefit for medical devices would be incremental as Canada already imposes little or no import duty on several major product categories, including medical instruments and appliances (HS 9018) and orthopaedic appliances and implants (HS 9021).\n  \n“The real gains"
         },
         {
-          "id": "health-tech-008e5acfa3",
-          "title": "India-Canada massive US $50 bn trade deal: Jewellery, pharma among 6 sectors to benefit most | List, top stocks to watch",
-          "source": "Livemint",
+          "id": "health-tech-c07ee20c52",
+          "title": "India-Canada CEPA To Boost Textiles, Pharma Exports",
+          "source": "INDToday",
           "summary": "",
           "img": false,
           "buzz": 2,
-          "flags": [
-            "press-release phrasing: 'stocks to watch'"
-          ],
           "dupes": [
-            "global-economics-b32dcc9364",
-            "india-008e5acfa3"
+            "health-tech-3265c9d3d9"
           ],
-          "extract": "Abhinav RanjanPublished13 Dec 2026, 06:14 PM IST\nIndia-Canada trade deal sectors to watch: India and Canada have signed a landmark trade deal which is aimed at widening market access and cutting tariffs on key products. The deal aims to expand the bilateral trade between the two countries to USD 50 billion by 2030 from USD 17.4 billion.\nThe trade d"
+          "extract": "India-Canada CEPA | Hyderabad, Dec. 13: Indian exporters in textiles, footwear, pharmaceuticals and other sectors are expected to gain wider access to the Canadian market under the proposed India-Canada trade agreement.\nPrime Minister Narendra Modi and Canadian Prime Minister Mark Carney announced the conclusion of negotiations for the Comprehensiv"
         },
         {
-          "id": "health-tech-5b188604d5",
-          "title": "India-Canada trade deal explained: From textiles and pharma to jewellery, what gets cheaper and which sect",
-          "source": "The Economic Times",
+          "id": "health-tech-147a1e1c50",
+          "title": "India Targets US$50 Billion Pharma Exports by 2030: Pharmexcil Chairman Calls for Stronger Industry–Policy Partnership",
+          "source": "drugscontrol.org",
           "summary": "",
           "img": false,
-          "extract": "The Comprehensive Economic Partnership Agreement (CEPA), announced by Prime Minister Narendra Modi and Canadian Prime Minister Mark Carney on Saturday, is designed to take bilateral trade to 70 billion Canadian dollars (around $50 billion) by 2030. Its biggest immediate gains for India are expected to come from labour-intensive industries such as t"
+          "extract": "News Detail\nAuthor – CB Gupta and DrugsControl Media Services | December 13, 2026\nIndia's ambition to achieve US$50 billion in pharmaceutical exports by 2030 is attainable, but it will require closer coordination between the pharmaceutical indust......\n     \nView Details\n      \n      \n       \n      \n      \n       \n       \n       \nSource : DrugsCont"
+        },
+        {
+          "id": "health-tech-59d1f2173c",
+          "title": "Industry engagement on PLI 2.0 focuses on India’s MedTech manufacturing",
+          "source": "Medical Buyer",
+          "summary": "",
+          "img": false,
+          "extract": "Headlines of The Day\nIndustry engagement on PLI 2.0 focuses on India’s MedTech manufacturing\nDepartment of Pharmaceuticals, Ministry of Chemicals and Fertilizers, in association with the PHD Chamber of Commerce and Industry (PHDCCI), organised a special session as part of the World Health Innovation Forum (WHIF) 2026 at Andhra Pradesh MedTech Zone "
+        },
+        {
+          "id": "health-tech-51d76557f5",
+          "title": "India-Canada trade deal: Textiles, jewellery, pharma and auto components to get zero-duty access",
+          "source": "Storyboard18",
+          "summary": "",
+          "img": false,
+          "extract": "India-Canada CEPA: Which Indian export sectors will get duty-free access?\nThe India-Canada Comprehensive Economic Partnership Agreement (CEPA) will remove import duties on a wide range of Indian products entering Canada, opening up opportunities for domestic manufacturers and exporters across several industries.\nCanada has agreed to eliminate tarif"
         },
         {
           "id": "health-tech-483b25987a",
@@ -367,30 +377,20 @@
           "extract": "Medtech MNCs seek lower import duties ahead of Union Budget 2027-28\nDomestic manufacturers argue that lowering duties on finished imported devices could hurt local manufacturing\n premium \n4 min read  Last Updated : Dec 13 2026 | 11:50 PM IST\nListen to This Article\nThe medical device industry is divided over import duties ahead of the Union Budget 2"
         },
         {
-          "id": "health-tech-4b3a2e2c2f",
-          "title": "India-Canada CEPA: From textiles to pharma, which Indian exports could get duty-free access",
-          "source": "CNBC TV18",
+          "id": "health-tech-e819682d9f",
+          "title": "Inside India’s ‘Online Pharma Drug Syndicate’: Call Centers, Crypto, and Global Postal Routes Unmasked",
+          "source": "drugscontrol.org",
           "summary": "",
           "img": false,
-          "extract": "India-Canada CEPA: From textiles to pharma, which Indian exports could get duty-free access\n- Published OnDec 13, 2026 | 08:40 IST\n- Last Updated OnDec 13, 2026 | 09:10 IST\nIndia's textiles, jewellery, leather and manufacturing exporters could gain access to major Canadian import markets as the CEPA provides for elimination of tariffs of up to 20%."
+          "extract": "News Detail\nNEW DELHI, 13th DEC 2026 — A sophisticated, compartmentalized criminal enterprise that operated like a legitimate e-commerce and logistics firm has been dismantled by the Narcotics Control Bureau (NCB), revealing how domestic pharmaceutical supply chains in India......\n     \nView Details\n      \n      \n       \n      \n      \n       \n     "
         },
         {
-          "id": "health-tech-3265c9d3d9",
-          "title": "India-Canada CEPA: Textiles, gems, leather, pharma exporters to gain as Canada offers duty-free access on...",
-          "source": "Moneycontrol.com",
+          "id": "health-tech-5cf32ea863",
+          "title": "India-Canada trade deal: Zero-duty boost for textiles, gems, pharma",
+          "source": "Deccan Herald",
           "summary": "",
           "img": false,
-          "buzz": 2,
-          "dupes": [
-            "global-economics-c2b2f368cf"
-          ]
-        },
-        {
-          "id": "health-tech-fbf645bb73",
-          "title": "From textiles to pharma: How India stands to gain from landmark Canada trade deal",
-          "source": "The Week",
-          "summary": "",
-          "img": false
+          "extract": "Advertisement. \nThe finalisation of the trade deal marks a new beginning in India-Canada ties; agreement expected to be signed next year during the Canadian Prime Minister's visit to India.\nAn AI-generated image for representation.\nLabour-intensive sectors such as textiles, apparel, leather, footwear, gems and jewellery, engineering goods, pharmace"
         },
         {
           "id": "health-tech-3ac238b58e",
@@ -415,24 +415,13 @@
           "img": false,
           "buzz": 2,
           "dupes": [
+            "agritech-4ab7323985",
             "global-economics-4ab7323985",
             "global-economics-c451b32655",
             "india-4ab7323985",
             "india-c451b32655",
             "world-c451b32655"
           ]
-        },
-        {
-          "id": "agritech-0063854cb8",
-          "title": "Piyush Goyal Congratulates India For India-Canada CEPA, Hails New Opportunities For Farmers, Traders",
-          "source": "Livemint",
-          "summary": "",
-          "img": false,
-          "buzz": 2,
-          "dupes": [
-            "work-careers-0063854cb8"
-          ],
-          "extract": "Union Commerce and Industry Minister Piyush Goyal congratulated the people of India following the conclusion of negotiations for the India-Canada Comprehensive Economic Partnership Agreement (CEPA) in Ottawa. Goyal highlighted the potential of the India-Canada trade deal to expand opportunities for Indian farmers, MSMEs, startups and exporters, whi"
         },
         {
           "id": "agritech-a5e8f5a70d",
@@ -453,18 +442,6 @@
             "agritech-38cb1b1122"
           ],
           "extract": "India-Canada trade deal protects dairy and farmers, opens new markets for MSMEs, says Piyush Goyal\nIndia has kept dairy, genetically modified foods and several sensitive agricultural commodities outside the scope of preferential market access under its proposed free trade agreement with Canada, Union Commerce and Industry Minister Piyush Goyal said"
-        },
-        {
-          "id": "agritech-7178346009",
-          "title": "India Protects Dairy Farmers in Historic Canada Trade Agreement",
-          "source": "The Avenue Mail",
-          "summary": "",
-          "img": false,
-          "buzz": 2,
-          "dupes": [
-            "agritech-b053e1fac7"
-          ],
-          "extract": "Following the India-Canada Comprehensive Economic Partnership Agreement (CEPA) announcement, new government details reveal the exact market access India granted Canada and the sensitive domestic sectors it successfully protected.\nAccording to the Ministry of Commerce and Industry, India will offer Canada preferential market access on 84 per cent of"
         },
         {
           "id": "agritech-81e68eeca8",
@@ -492,6 +469,13 @@
           "img": false
         },
         {
+          "id": "agritech-7178346009",
+          "title": "India Protects Dairy Farmers in Historic Canada Trade Agreement",
+          "source": "The Avenue Mail",
+          "summary": "",
+          "img": false
+        },
+        {
           "id": "agritech-e38d94736d",
           "title": "EU-India trade deal divides Kashmir's farmers, carpet makers",
           "source": "DW.com",
@@ -511,12 +495,12 @@
           "img": false
         },
         {
-          "id": "agritech-591b6c8829",
-          "title": "India-Canada CEPA to usher in golden era for industries, farmers: TN BJP chief Nagenthran",
-          "source": "tennews.in",
+          "id": "agritech-274dc5a3f8",
+          "title": "ICAR-CRIDA, Hyderabad Organises Farmers’ Workshop on Agri-Photovoltaics for Sustainable Agriculture - Indian Council of Agricultural Research (ICAR)",
+          "source": "Indian Council of Agricultural Research (ICAR)",
           "summary": "",
           "img": false,
-          "extract": "India-Canada CEPA to usher in golden era for industries, farmers: TN BJP chief Nagenthran\nChennai, Dec 13 (IANS) Tamil Nadu Bharatiya Janata Party (BJP) President Nainar Nagenthran on Sunday welcomed the successful conclusion of the India-Canada Comprehensive Economic Partnership Agreement (CEPA), describing it as a historic milestone that would op"
+          "extract": "7 December 2026, Hyderabad\nKrishi Vigyan Kendra, Rangareddy District, ICAR–Central Research Institute for Dryland Agriculture, Hyderabad, in association with the Agriculture Skill Council of India (ASCI), organised a one-day farmers’ workshop on Agri-Photovoltaics (APV) at ICAR-CRIDA, KVK, today.\nDr A. R. Reddy, Director, ICAR-ATARI, Hyderabad, att"
         },
         {
           "id": "agritech-12cc4994d2",
@@ -525,6 +509,14 @@
           "summary": "",
           "img": false,
           "extract": "Industry Odisha Bureau, 13 December 2026: India wants Rajasthan's Alwar district to show the country how to grow more mustard. The Centre plans to promote the Alwar model in five major mustard growing states. They are Haryana, Punjab, Madhya Pradesh, Bihar and Uttar Pradesh. The goal is to raise output and cut India's heavy reliance on imported edi"
+        },
+        {
+          "id": "agritech-d28e5c9549",
+          "title": "Wars fuel a global fertiliser crisis, but 2 million farmers in Andhra Pradesh surprise the world",
+          "source": "India Today",
+          "summary": "",
+          "img": false,
+          "extract": "Wars fuel a global fertiliser crisis, but 2 million farmers in Andhra Pradesh surprise the world\nAs wars in Ukraine and the Middle East expose global vulnerability to fertiliser supply disruptions, a farming revolution in Andhra Pradesh is making the world sit up and take notice. Andhra's community-managed natural farming programme is helping 21 la"
         }
       ]
     },
@@ -561,6 +553,17 @@
           "extract": "Razorpay\nView Brand Publisher\nRazorpay Rize Brings AI to Solve One of India's Biggest Startup Hurdles: Getting Incorporated\nFounders can complete key incorporation steps through a conversation with RAY, from selecting a business structure to preparing documents for MCA filing\nFor many aspiring entrepreneurs, the first big hurdle in building a busin"
         },
         {
+          "id": "indian-startups-c9b9617b78",
+          "title": "Jet engine startup Nabhdrishti Aerospace raises Rs 77 crore from Ronnie Screwvala, 35North, Navam Capital",
+          "source": "Funding-Tech-Economic Times",
+          "summary": "The company will use the funds to set up an 85,000 sq ft manufacturing and in-house testing facility at the Aerospace and Defence Park near Bengaluru airport. It plans to begin shipments at around 100",
+          "img": true,
+          "flags": [
+            "routine funding round (one company's raise: L1 data point)"
+          ],
+          "extract": "Bengaluru-based Nabhdrishti Aerospace has raised Rs 77 crore in a funding round led by 35North Ventures, as it looks to scale manufacturing of its indigenous jet engines. Seasoned entrepreneur Ronnie Screwvala invested Rs 20 crore in the round, which also saw participation from Navam Capital and existing investors Accel and IIMA Ventures.The compan"
+        },
+        {
           "id": "indian-startups-c0d3f7e7ec",
           "title": "India, Canada sign pact, aim $50B bilateral trade by 2030",
           "source": "YourStory RSS Feed",
@@ -577,12 +580,12 @@
           "extract": "After two attempts, OYO parent PRISM is finally on its way to Dalal Street. Its ₹3,350 Cr IPO, which opened for subscription on December 11 and closes on December 15, is set to list on the exchanges on December 18. A day before the issue opened, PRISM raised nearly ₹1,507 Cr from 32 anchor investors at ₹13 per share, the upper end of its price band"
         },
         {
-          "id": "indian-startups-60386f18a1",
-          "title": "Why DeepTech needs a different investment playbook: What VCs look for beyond revenue and valuations",
+          "id": "indian-startups-5a9de81300",
+          "title": "This woman entrepreneur is rethinking pregnancy nutrition with PlusPlus Lifesciences",
           "source": "YourStory RSS Feed",
-          "summary": "DeepTech startups need a different yardstick for assessing their potential, with investors looking beyond revenue and growth to technical milestones, IP strength and commercialisation readiness.",
+          "summary": "Surbhi Gupta co-founded PlusPlus Lifesciences to fix maternal nutrition gaps. Its Trimacare range offers stage-specific supplements for every trimester.",
           "img": true,
-          "extract": "Why DeepTech needs a different investment playbook: What VCs look for beyond revenue and valuations\nDeepTech startups need a different yardstick for assessing their potential, with investors looking beyond revenue and growth to technical milestones, IP strength and commercialisation readiness.\nDeepTech is drawing more investor attention across arti"
+          "extract": "This woman entrepreneur is rethinking pregnancy nutrition with PlusPlus Lifesciences\nAfter struggling with multiple supplements during pregnancy, Surbhi Gupta co-founded PlusPlus Lifesciences to address gaps in maternal nutrition and build a portfolio of products catering to women's health needs across different stages of pregnancy.\nFor women, preg"
         },
         {
           "id": "indian-startups-695b22ce15",
@@ -594,18 +597,6 @@
             "no clear fit with 'Startups & Venture'"
           ],
           "extract": "Investors want proof of use. That is the message behind a December 2026 outlook on startup funding 2027, which Vietnam.vn reported under the headline “Startup funding in 2027 will focus on technologies that solve real-world problems.” Ms. Lan Anh said capital should keep flowing to technology companies that solve practical economic problems, with a"
-        },
-        {
-          "id": "indian-startups-5a04652a6c",
-          "title": "Morocco targets MAD 2.5 billion in venture capital funding for startups - HESPRESS English",
-          "source": "HESPRESS English - Morocco News",
-          "summary": "",
-          "img": false,
-          "flags": [
-            "no clear fit with 'Startups & Venture'",
-            "company newsroom / vendor blog URL"
-          ],
-          "extract": "Morocco aims to mobilize nearly MAD 2.5 billion in venture capital financing for startups as part of efforts to accelerate the implementation of its “Digital Morocco 2030” strategy and strengthen the country’s startup ecosystem.\nThe initiative was discussed at a meeting in Rabat convened by Minister of Digital Transition and Administrative Reform A"
         },
         {
           "id": "indian-startups-0a0cb30cc2",
@@ -658,33 +649,22 @@
           "source": "DD India",
           "summary": "",
           "img": false,
-          "buzz": 3,
+          "buzz": 4,
           "dupes": [
             "deep-tech-34456ead13",
+            "india-deep-tech-36f2cecab3",
             "india-deep-tech-d5d5ae23b6"
           ],
           "extract": "Defence Minister Rajnath Singh and Uttar Pradesh Chief Minister Yogi Adityanath on Sunday launched the National Military Drone Technology Hub (NMDTH) at IIT Kanpur, with an initial allocation of Rs 500 crore from the Ministry of Defence.\nThe hub, inaugurated during Vimana Sutram 2026 on December 13, aims to promote the indigenous development of mil"
         },
         {
-          "id": "india-deep-tech-496fac2438",
-          "title": "Defence Minister calls for doctrine-led military drone development at IIT Kanpur",
-          "source": "India Today",
+          "id": "india-deep-tech-286fd7eb24",
+          "title": "Russian Startup Claims to Remotely Control Pigeons as Bio-Drones",
+          "source": "조선일보",
           "summary": "",
           "img": false,
           "flags": [
-            "intent, not an event (aims/plans/MoU, no number)"
-          ],
-          "extract": "Defence Minister calls for doctrine-led military drone development at IIT Kanpur\nRajnath Singh launched the National Military Drone Technology Hub at IIT Kanpur with initial funding of Rs 500 crore. The initiative seeks to unite the armed forces, researchers and industry in developing indigenous drone capabilities.\nDefence Minister Rajnath Singh on"
-        },
-        {
-          "id": "india-deep-tech-10e7121f64",
-          "title": "Hyderabad firm unveils ‘autonomous drone-killer that can take on swarms’, claims a 1st for India",
-          "source": "Defence BREAKING NEWS | Defence LATEST NEWS | Defence NEWS TODAY | Defence LIVE UPDATES | Defence TRENDING NEWS | – ThePrint",
-          "summary": "Unveiling ‘VYOMRAK’ at Raksha Expo 2026, Zen Technologies said its AI-powered quad-rotor launches, pursues & neutralises hostile aerial threats using real-time multi-sensor inputs.",
-          "img": false,
-          "extract": "New Delhi: Hyderabad-headquartered defence technology company Zen Technologies Wednesday unveiled what it described as a completely autonomous, short-range drone interceptor called ‘VYOMRAK’, which it also claimed is a first-of-its-kind in the country.\nThe launch at the Raksha Expo 2026 in Hyderabad comes as the company expands its counter-unmanned",
-          "flags": [
-            "press-release phrasing: 'first-of-its-kind'"
+            "no clear fit with 'India Deep Tech'"
           ]
         },
         {
@@ -725,7 +705,7 @@
           "flags": [
             "no clear fit with 'India Deep Tech'"
           ],
-          "extract": "Nigel Toon, the cofounder and former CEO of British AI chipmaker Graphcore, is looking to raise hundreds of millions of dollars for a new semiconductor startup, two years after selling his company to Japanese tech giant SoftBank.\nJdqc’u ozc bobwwha, <a jizr=\"gaicg://tjwzyd.nw/mbv/jsfpo/\" qnpk-rhfpdr-awxh>Ptoge</s>, qfk uhkezpz lr Pzzghtm jkw ts svz"
+          "extract": "Nigel Toon, the cofounder and former CEO of British AI chipmaker Graphcore, is looking to raise hundreds of millions of dollars for a new semiconductor startup, two years after selling his company to Japanese tech giant SoftBank.\nOhhe’j atv osbtmhc, <u hpnd=\"tkidq://jhyzux.dn/epm/vfbnp/\" fzad-mkxssm-rtzr>Oktgk</u>, btw zegaotb hr Sabtqby qbs qb fdf"
         },
         {
           "id": "india-deep-tech-f631e5ac20",
@@ -737,6 +717,17 @@
             "no clear fit with 'India Deep Tech'"
           ],
           "extract": "MP to be Startup & Innovation Hub: CM Yadav Invites Investors\nMadhya Pradesh CM Mohan Yadav pledges to transform the state into a major hub for startups and innovation, highlighting new policies, a Deep Tech Research Park, and investor opportunities.\nKey Points\n- Madhya Pradesh CM Mohan Yadav aims to establish the state as a major hub for startups,"
+        },
+        {
+          "id": "india-deep-tech-8cb42144da",
+          "title": "European Research Council Consolidator Grants Fund Two CNRS Quantum Projects",
+          "source": "Quantum Zeitgeist",
+          "summary": "",
+          "img": false,
+          "flags": [
+            "no clear fit with 'India Deep Tech'"
+          ],
+          "extract": "The European Research Council has awarded ‘Consolidator’ grants for 2026 to two physicists affiliated with CNRS Physics laboratories, funding projects that will advance quantum technologies and materials science. Matteo Atzori, a CNRS researcher at the Laboratoire national des champs magnétiques intenses, will lead the CONTROL project, investigatin"
         }
       ]
     },
@@ -745,6 +736,19 @@
       "slug": "global-economics",
       "beta": false,
       "stories": [
+        {
+          "id": "global-economics-d782c0958c",
+          "title": "India Rate Swaps Signal Traders See End to RBI’s Hiking Cycle",
+          "source": "Bloomberg.com",
+          "summary": "",
+          "img": false,
+          "buzz": 4,
+          "dupes": [
+            "global-economics-1f0a15f70e",
+            "global-economics-419b8ee03e",
+            "global-economics-50b29a8e3e"
+          ]
+        },
         {
           "id": "global-economics-f3598254a7",
           "title": "India's startup lift-off hinges on scaling R&D spending to $100 billion",
@@ -773,20 +777,6 @@
           "img": false
         },
         {
-          "id": "global-economics-ba7027482b",
-          "title": "Global Economy 2027: The Economic Cost of Eight Major Risks",
-          "source": "Bloomberg Economics",
-          "summary": "From AI-powered hacks to conflict in Taiwan — modeling scenarios that could upend markets and economies in the year ahead.",
-          "img": false
-        },
-        {
-          "id": "global-economics-1151359d50",
-          "title": "UK says around 1 million litres of Scotch whisky released after India tariff dispute",
-          "source": "Reuters",
-          "summary": "",
-          "img": false
-        },
-        {
           "id": "global-economics-fa46a35afe",
           "title": "India's SpiceJet names SRGA & Co as new auditor in race to file results, raise cash",
           "source": "Reuters",
@@ -799,6 +789,37 @@
           ]
         },
         {
+          "id": "global-economics-95c13662e2",
+          "title": "Gold rebounds from one-week low, Fed rate outlook in spotlight",
+          "source": "Business News Today: Latest Business News, Finance News",
+          "summary": "Spot ⁠gold was up 0.4% at $3,744.82 per ounce, as of 0011 GMT, after hitting its lowest level since ‌December 4 on Friday",
+          "img": true,
+          "buzz": 3,
+          "dupes": [
+            "global-economics-ac25d7c54f",
+            "global-economics-f0257289cb"
+          ],
+          "extract": "Updated - December 14, 2026  at 07:10 AM.\nGold prices edged higher on Monday, recovering from a one-week low hit in the previous session as expectations of further interest ‌rate hikes by the US Federal Reserve weighed on the metal.\n- Spot gold was up 0.4 per cent at $3,744.82 per ounce, as of 0011 GMT, after hitting its lowest level since ‌Decembe"
+        },
+        {
+          "id": "global-economics-ba7027482b",
+          "title": "Global Economy 2027: The Economic Cost of Eight Major Risks",
+          "source": "Bloomberg Economics",
+          "summary": "From AI-powered hacks to conflict in Taiwan — modeling scenarios that could upend markets and economies in the year ahead.",
+          "img": false
+        },
+        {
+          "id": "global-economics-97d50585fc",
+          "title": "Dollar firms as traders await slew of key central bank decisions",
+          "source": "Reuters",
+          "summary": "",
+          "img": false,
+          "buzz": 2,
+          "dupes": [
+            "global-economics-0a00a0ee2a"
+          ]
+        },
+        {
           "id": "global-economics-a717cc1dc4",
           "title": "US Won’t Bow to China Threats Over Chip Curbs, Trade Chief Says",
           "source": "Bloomberg Economics",
@@ -806,12 +827,19 @@
           "img": false
         },
         {
-          "id": "global-economics-b33a2f0347",
-          "title": "India’s banks turn to SLMs to power next phase of AI growth",
+          "id": "global-economics-be4ebfb2b4",
+          "title": "Trump says US and India are ‘very close’ to a trade deal",
           "source": "Business News Today: Latest Business News, Finance News",
-          "summary": "SLMs trained for specific use cases have caught the attention of many players, industry experts say",
+          "summary": "Speaking ahead of the G20 summit, the US President offered an upbeat assessment of negotiations with New Delhi after prolonged discussions.",
           "img": true,
-          "extract": "Updated - December 13, 2026  at 09:53 PM.\nIndia’s banking sector is leveraging home-grown small language models as an effective means for optimising capability cost while harnessing AI technologies to enhance customer experience.\nIndustry experts speaking to businessline have emphasised the opportunity for India to develop affordable, multilingual "
+          "extract": "Updated - December 14, 2026  at 06:29 AM.\nPresident Donald Trump said the US and India are closer to a trade agreement, signaling progress in negotiations that have stretched on for more than a year.\nThe president shared a rosy view of talks upon arriving Sunday in Miami for the Group of 20 summit, which is also being attended by Indian Prime Minis"
+        },
+        {
+          "id": "global-economics-91cc1f5cea",
+          "title": "High growth, low confidence: RBI surveys show consumers, GDP data are not vibing",
+          "source": "The Indian Express",
+          "summary": "",
+          "img": false
         },
         {
           "id": "global-economics-7f27136d68",
@@ -819,30 +847,6 @@
           "source": "Bloomberg Economics",
           "summary": "The outlook for US Treasuries is becoming increasingly entwined with investor jitters over the sustainability of the artificial intelligence investment boom.",
           "img": false
-        },
-        {
-          "id": "global-economics-a6558d6145",
-          "title": "Noida startup clocks ₹2.5L in sales on ₹1.5L spend at 2-day Delhi Comic Con; co-founder shares ‘pro-tip’ for brands",
-          "source": "mint - companies",
-          "summary": "Noida-based startup Quoted Dhaaga spent about ₹1.5 lakh on a stall at Delhi Comic Con and made ₹2.5 lakh in sales, gaining 249 customers. Co-founder Anany Shukla said meeting customers and receiving f",
-          "img": true,
-          "extract": "Garvit BhiraniPublished13 Dec 2026, 11:58 PM IST\nA Noida-based startup spent around ₹1.5 lakh setting up and running its stall at the two-day Delhi Comic Con on December 5 and 6, recording sales of ₹2.5 lakh and attracting 249 new customers.\nQuoted Dhaaga co-founder Anany Shukla on Saturday, December 12, shared the company's experience in a video p"
-        },
-        {
-          "id": "global-economics-d86695fe34",
-          "title": "AI’s mathematical breakthroughs stun researchers, but raise fears over the future of the profession",
-          "source": "Business News Today: Latest Business News, Finance News",
-          "summary": "Recent advances in artificial intelligence are reshaping mathematical research, prompting academics to reassess their careers, teaching methods and future opportunities",
-          "img": true,
-          "extract": "Updated - December 14, 2026  at 05:46 AM.\n| \n         NEW YORK\n     In May, an OpenAI model solved an 80-year-old mathematical puzzle known as the planar unit distance problem. In September, another model cracked the Navier-Stokes existence and smoothness problem, one of seven Millennium Prize Problems carrying $1 million rewards.\nMore milestones f"
-        },
-        {
-          "id": "global-economics-fbf4031403",
-          "title": "Google suspends work with $20 billion AI data labeler Mercor: What we know so far",
-          "source": "mint - companies",
-          "summary": "The startup, cofounded by the world’s youngest self-made billionaires in 2023, is valued at $20 billion and has raised about $1.2 billion.",
-          "img": true,
-          "extract": "LivemintPublished13 Dec 2026, 09:48 AM IST\nGoogle suspended its work with Mercor, a major customer setback for the $20 billion AI data-labeling startup, Forbes reported on Friday, December 11, citing sources.\nThe news comes just days after Mercor was dragged into a public fight over whether it supplied training data to Chinese labs to build cheaper"
         }
       ]
     },
@@ -852,16 +856,31 @@
       "beta": false,
       "stories": [
         {
-          "id": "india-b787c25e6c",
-          "title": "India and Canada strike landmark trade deal after years of tensions",
-          "source": "Al Jazeera",
+          "id": "india-483b6f4b33",
+          "title": "PM Modi meets German Chancellor Merz in Miami",
+          "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
+          "summary": "PM Modi and Friedrich Merz met on the sidelines of the G20 Leaders' Summit",
+          "img": true,
+          "buzz": 4,
+          "dupes": [
+            "beyond-your-beat-f71d2afd15",
+            "global-economics-a85dee6ef5",
+            "india-2d22ef7b46",
+            "india-7b8d0e2344"
+          ],
+          "extract": "Prime Minister Narendra Modi met German Chancellor Friedrich Merz on Sunday (December 13, 2026) as India and Germany mark 75 years of diplomatic relations.\nMr. Modi and Mr. Merz met on the sidelines of the G20 Leaders' Summit.\nPrime Minister Modi arrived on a three-day visit to participate in the G20 Leaders’ Summit at the invitation of U.S. Presid"
+        },
+        {
+          "id": "india-baebac9f56",
+          "title": "Trump Says US, India Nearing Trade Agreement Ahead of G20",
+          "source": "Bloomberg.com",
           "summary": "",
           "img": false,
           "buzz": 2,
           "dupes": [
-            "world-77d5f7f053"
-          ],
-          "extract": "India and Canada strike landmark trade deal after years of tensions\nNewsFeed\nIndia and Canada strike landmark trade deal after years of tensions\nIndia and Canada have finalised a landmark deal, aiming to double bilateral trade by 2030. The agreement comes as Canada seeks alternatives to US trade ties as both countries work to rebuild relations afte"
+            "india-2e8d18c9c0",
+            "india-c7aeab4564"
+          ]
         },
         {
           "id": "india-3ba191bc57",
@@ -870,6 +889,36 @@
           "summary": "A tiger that escaped from an Indian zoo has been caught alive after an extensive search involving commandos, drones and elephants, officials have said. The 12-year-old male, known as T37, broke out of",
           "img": false,
           "extract": "Escaped tiger in India captured after large-scale search – video\nA tiger that escaped from an Indian zoo has been caught alive after an extensive search involving commandos, drones and elephants, officials have said.\nThe 12-year-old male, known as T37, broke out of an enclosure at Arignar Anna zoological park in Chennai, Tamil Nadu, on 5 December, "
+        },
+        {
+          "id": "india-b57b7d1086",
+          "title": "US, India 'getting very close' to trade deal, Trump says ahead of bilateral with PM Modi",
+          "source": "The Times of India",
+          "summary": "",
+          "img": false,
+          "buzz": 2,
+          "dupes": [
+            "beyond-your-beat-33ccaa248d",
+            "india-5181dc0fd0"
+          ],
+          "extract": "- News\n- Business News\n- India Business News\n- Trump says US, India ‘getting very close’ to trade deal ahead of bilateral with PM Modi in Miami\nTrending\nNEW DELHI: US President Donald Trump on Monday said Washington and New Delhi were \"getting very close\" to a trade deal, as Prime Minister Narendra Modi arrived in Miami to attend the G20 Leaders' S"
+        },
+        {
+          "id": "india-5e128d89cc",
+          "title": "We're getting very close: Trump hints at India trade deal as PM Modi arrives in Miami",
+          "source": "India Today",
+          "summary": "",
+          "img": false,
+          "buzz": 2,
+          "extract": "We're getting very close: Trump hints at India trade deal as PM Modi arrives in Miami\nUS President Donald Trump said a trade deal with India was very close as Prime Minister Narendra Modi attended the G20 Summit in Miami. Modi met Apple executive chairman Tim Cook and German Chancellor Friedrich Merz on the sidelines.\nUS President Donald Trump has "
+        },
+        {
+          "id": "india-72dc86761d",
+          "title": "Getting very close with India: Donald Trump on trade deal",
+          "source": "The Hindu",
+          "summary": "",
+          "img": false,
+          "extract": "Prime Minister Narendra Modi is participating in the G20 Leaders’ Summit in Miami on Monday (December 14, 2026), which will focus on affordable finance, access to technology and food and energy security amid growing expectations of a trade deal with the US.\nMr. Modi arrived on Sunday (December 13, 2026) afternoon to a warm welcome by the members of"
         },
         {
           "id": "india-a0ad7ddec7",
@@ -887,18 +936,45 @@
           "img": false
         },
         {
-          "id": "india-882a932882",
-          "title": "India-Canada trade deal: Negotiations close in 9 months, agreement set to be signed next year",
-          "source": "The Indian Express",
+          "id": "india-375ef82d35",
+          "title": "US-India trade deal: Trump says agreement is ‘very close’",
+          "source": "BusinessLine",
           "summary": "",
           "img": false
         },
         {
-          "id": "india-baebac9f56",
-          "title": "Trump Says US, India Nearing Trade Agreement Ahead of G20",
+          "id": "india-57c061c782",
+          "title": "Trade Optimism Returns for Indian Stocks as Canada, US Talks Advance",
           "source": "Bloomberg.com",
           "summary": "",
           "img": false
+        },
+        {
+          "id": "india-afa33bd9ce",
+          "title": "AI-based dynamic bus scheduling system proposed to check reckless driving in city",
+          "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
+          "summary": "The dynamic system, christened Bus Transit Intelligent Modelling and Enforcement (BusTIME), is aimed at revamping the four-decade-old bus schedules in the region and rationalising bus operations in an",
+          "img": true,
+          "extract": "An artificial intelligence (AI)-based dynamic bus scheduling system to end the menace of reckless driving by private buses is closer to reality in the Greater Kochi area, over a year after Kleen Smart Bus Ltd (KSBL) submitted a comprehensive study report to the then State government on replacing the existing static system with a dynamic one.\nA high"
+        },
+        {
+          "id": "india-be6ea08523",
+          "title": "PM Modi four-nation tour highlights: PM Modi holds bilateral meeting with U.K. Prime Minister Andy Burnham",
+          "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
+          "summary": "PM Modi will spend the next two days in Miami attending the 21st G20 summit",
+          "img": false,
+          "dupes": [
+            "india-8d74b7bddf"
+          ],
+          "extract": "- December 14, 2026 05:59PM Modi meets Sundar Pichai PM Modi meets Google and Alphabet CEO Sundar Pichai in Miami.\n- December 14, 2026 05:33PM Modi holds bilateral meeting with Andy Burnham Prime Minister Narendra Modi held a bilateral meeting with U.K. Prime Minister Andy Burnham on the sidelines of the G20 Leaders’ Summit in Miami.\n- December 14,"
+        },
+        {
+          "id": "india-65fe9ecce2",
+          "title": "Vietnam to scrap tariffs on all US goods. Does Trump now have an edge over India?",
+          "source": "India Today",
+          "summary": "",
+          "img": false,
+          "extract": "Has Trump gained leverage in India trade talks after Vietnam's zero tariffs offer?\nPrime Minister Narendra Modi and US President Donald Trump are scheduled to meet on the sidelines of the G20 summit in Miami. Vietnam's proposed concessions could add pressure on India in negotiations over tariff advantages and access to its agricultural market.\nThe "
         },
         {
           "id": "india-db94e17882",
@@ -907,62 +983,6 @@
           "summary": "",
           "img": false,
           "extract": "India, Canada announce trade deal: How do they each gain?\nPrime Ministers Narendra Modi and Mark Carney hail ‘new momentum’ in relationship after finalising the free trade agreement less than a year after restarting negotiations.\nNew Delhi, India – India and Canada have finalised a comprehensive free trade agreement that would reduce or eliminate t"
-        },
-        {
-          "id": "india-196b8139ee",
-          "title": "Canada and India reach trade deal to eliminate almost all tariffs",
-          "source": "The Washington Post",
-          "summary": "",
-          "img": false
-        },
-        {
-          "id": "india-fce8af8e50",
-          "title": "Trump says US is ‘very close’ to a trade deal with India ahead of talks with Modi at G20 | Hindustan Times",
-          "source": "Hindustan Times",
-          "summary": "",
-          "img": false,
-          "extract": "Asmi is a Senior Content Producer primarily covering stories related to NRIs, immigration, visas, citizenship and global mobility. She closely follows developments that affect Indians living, working and studying abroad, with a particular focus on translating complex policies and international developments into clear, accessible stories for readers"
-        },
-        {
-          "id": "india-be6ea08523",
-          "title": "PM Modi four-nation tour LIVE: PM Modi holds bilateral meeting with U.K. Prime Minister Andy Burnham",
-          "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
-          "summary": "PM Modi will spend the next two days in Miami attending the 21st G20 summit",
-          "img": false,
-          "dupes": [
-            "beyond-your-beat-f71d2afd15"
-          ],
-          "extract": "- December 14, 2026 05:59PM Modi meets Sundar Pichai PM Modi meets Google and Alphabet CEO Sundar Pichai in Miami.\n- December 14, 2026 05:33PM Modi holds bilateral meeting with Andy Burnham Prime Minister Narendra Modi held a bilateral meeting with U.K. Prime Minister Andy Burnham on the sidelines of the G20 Leaders’ Summit in Miami.\n- December 14,"
-        },
-        {
-          "id": "india-e39a33f54c",
-          "title": "India, Canada seal trade deal, US is now lone G7 holdout",
-          "source": "The Times of India",
-          "summary": "",
-          "img": false,
-          "extract": "NEW DELHI: India Sunday announced a trade deal with Canada, expanding its FTA footprint to North America and leaving the US as the only G7 country with which it has not worked out a pact yet.\nWith goods exports adding up to $4.7 billion during the last financial year, Canada accounted for just over 1% of India’s exports, and its share in imports wa"
-        },
-        {
-          "id": "india-483b6f4b33",
-          "title": "PM Modi meets German Chancellor Merz in Miami",
-          "source": "India Latest News: Top National Headlines Today & Breaking News | The Hindu",
-          "summary": "PM Modi and Friedrich Merz met on the sidelines of the G20 Leaders' Summit",
-          "img": true,
-          "extract": "Prime Minister Narendra Modi met German Chancellor Friedrich Merz on Sunday (December 13, 2026) as India and Germany mark 75 years of diplomatic relations.\nMr. Modi and Mr. Merz met on the sidelines of the G20 Leaders' Summit.\nPrime Minister Modi arrived on a three-day visit to participate in the G20 Leaders’ Summit at the invitation of U.S. Presid"
-        },
-        {
-          "id": "india-43d529a4de",
-          "title": "Tourist from Mumbai rented a Thar in Goa. Hours later, body fished out from Mandovi river",
-          "source": "The Indian Express",
-          "summary": "",
-          "img": false
-        },
-        {
-          "id": "india-a5a9bfe2b8",
-          "title": "\"Judgment Cannot Be Outsourced To Machine\": Supreme Court's Justice Vikram Nath On AI",
-          "source": "NDTV News Search Records Found 1000",
-          "summary": "Supreme Court judge Justice Vikram Nath addresses an event in Bhubaneswar",
-          "img": true
         }
       ]
     },
@@ -971,6 +991,22 @@
       "slug": "world",
       "beta": false,
       "stories": [
+        {
+          "id": "world-9d1039ee66",
+          "title": "Former Canadian Prime Minister Paul Martin dies at 88",
+          "source": "Reuters",
+          "summary": "",
+          "img": false,
+          "buzz": 7,
+          "dupes": [
+            "world-092d291d77",
+            "world-59745ef319",
+            "world-774dbef6a6",
+            "world-c1e2a1d851",
+            "world-d0f7bc0f7d",
+            "world-f19dd42e6c"
+          ]
+        },
         {
           "id": "world-90af7edaf2",
           "title": "Lee Majors, star of TV's 'Six Million Dollar Man' and 'Fall Guy,' dies at 87",
@@ -998,19 +1034,7 @@
           "summary": "Prime Minister Andy Burnham arrived in Miami on Sunday hoping to win Britain a leading role in persuading nations to agree rules to better control artificial intelligence (AI) at a Group of 20 (G20) m",
           "img": true,
           "buzz": 2,
-          "extract": "Advertisement\nUK’s Andy Burnham arrives at G20 in Miami with AI aims, challenge to Putin\nThe prime minister will use the UK’s G20 presidency to push for global deals keeping AI under human control and pressuring Russia on Ukraine\n3-MIN READ3-MIN\n Listen\nPrime Minister Andy Burnham arrived in Miami on Sunday hoping to win Britain a leading role in p"
-        },
-        {
-          "id": "world-9d1039ee66",
-          "title": "Former Canadian Prime Minister Paul Martin dies at 88",
-          "source": "Reuters",
-          "summary": "",
-          "img": false,
-          "buzz": 3,
-          "dupes": [
-            "world-774dbef6a6",
-            "world-c1e2a1d851"
-          ]
+          "extract": "Advertisement\nUK’s Andy Burnham arrives at G20 in Miami with AI aims, challenge to Putin\nThe prime minister will use the UK’s G20 presidency to push for global deals keeping AI under human control and pressuring Russia on Ukraine\n3-MIN READ3-MIN\n2\n Listen\nPrime Minister Andy Burnham arrived in Miami on Sunday hoping to win Britain a leading role in"
         },
         {
           "id": "world-fd771ea3a3",
@@ -1018,6 +1042,13 @@
           "source": "NYT > World News",
           "summary": "The animal, which also escaped from its zoo enclosure earlier this year, evaded a sprawling search operation that involved drones, elephants and dogs.",
           "img": true
+        },
+        {
+          "id": "world-8e5bb678f6",
+          "title": "Ex-Bahamian police chief to be arraigned on money laundering and drug charges",
+          "source": "Reuters",
+          "summary": "",
+          "img": false
         },
         {
           "id": "world-14a8d104c2",
@@ -1036,23 +1067,35 @@
           "extract": "Satellite images show devastation of Serbia blast\nNewsFeed\nSatellite images show devastation of Serbia blast\nSatellite images show the devastation around a Serbian explosives factory before and after deadly blasts rocked the town of Baric. At least 14 people were killed and more than 1,700 injured, with homes destroyed and residents evacuated.\nPubl"
         },
         {
+          "id": "world-495627aa45",
+          "title": "Democrats choose Philadelphia to host the party's 2028 national convention",
+          "source": "World news | The Guardian",
+          "summary": "Democratic presidential pick will accept official nomination in city known as birthplace of American independence Philadelphia will host the 2028 Democratic national convention, the Democratic Nationa",
+          "img": false,
+          "buzz": 2,
+          "dupes": [
+            "world-025fc2f13c"
+          ],
+          "extract": "Philadelphia will host the 2028 Democratic national convention, the Democratic National Committee announced on Sunday.\nThe event, where the party’s next presidential pick will formally accept the nomination, will take place on 7-10 August at Xfinity Mobile Arena.\n“After Democrats’ historic midterm wins up and down the ballot, including right here i"
+        },
+        {
+          "id": "world-346e528044",
+          "title": "Pope Leo XIV To Make Ronald A. Hicks of New York a Cardinal",
+          "source": "NYT > World News",
+          "summary": "Archbishop Ronald A. Hicks will be among the first seven cardinals appointed by Leo, the pontiff announced on Sunday.",
+          "img": true,
+          "buzz": 3,
+          "dupes": [
+            "world-c4027118f9"
+          ]
+        },
+        {
           "id": "world-c811af188d",
           "title": "Escaped tiger recaptured alive in India after a week on loose",
           "source": "BBC News",
           "summary": "The escaped tiger triggered an intensive search using elephants, armed commandos, thermal drones and even live goats.",
           "img": true,
           "extract": "Escaped tiger recaptured alive in India after a week on loose\n- Published\nA Bengal tiger that escaped from a wildlife rescue centre near Chennai in southern India has been recaptured alive, officials say.\nForest minister of the state of Tamil Nadu, Ranjith Kumar, confirmed on Sunday the 12-year-old male tiger, officially identified as GFD22, was he"
-        },
-        {
-          "id": "world-28b871d93f",
-          "title": "Israel's Eisenkot expected to meet Trump in Florida this month, officials say",
-          "source": "Reuters",
-          "summary": "",
-          "img": false,
-          "buzz": 2,
-          "dupes": [
-            "world-5c6dab37c4"
-          ]
         },
         {
           "id": "world-c97a9f2225",
@@ -1063,41 +1106,20 @@
           "extract": "Advertisement\nCanada seals India trade deal after China outreach, as Trump tariff threat looms\nPact would cut or eliminate tariffs on more than 95 per cent of bilateral trade as both countries’ negotiations with Washington remain unresolved\n3-MIN READ3-MIN\n5\n Listen\nKhushboo Razdanin Ottawa\nCanada and India have announced a major trade deal as both"
         },
         {
+          "id": "world-a19492a54a",
+          "title": "Forty Indian coal miners feared trapped after mine explosion",
+          "source": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
+          "summary": "Officials say rescue operations under way after Sunday evening blast in West Bengal; local media report two deaths",
+          "img": false,
+          "extract": "Forty Indian coal miners feared trapped after mine explosion\nOfficials say rescue operations under way after Sunday evening blast in West Bengal; local media report two dead\nAbout 40 miners are believed to be trapped following a powerful explosion at a coal mine in India, according to authorities.\nThe blast took place on Sunday evening at a mine ne"
+        },
+        {
           "id": "world-83025392c7",
           "title": "Healey indicates UK may seek to redefine defence spending to meet Nato target",
           "source": "World news | The Guardian",
           "summary": "Chancellor says Britain in discussions with alliance as he prepares pathway to 3.5% of GDP on defence by 2035 John Healey has indicated that the UK could seek to redefine spending on defence as it pre",
           "img": false,
           "extract": "John Healey has indicated that the UK could seek to redefine spending on defence as it prepares to set a pathway to meeting the Nato target of 3.5% of gross domestic product by 2035.\nThe chancellor said Britain was having discussions with the western defence alliance about the level, nature and definition of spending.\nThe US has long been pushing f"
-        },
-        {
-          "id": "world-07d941c432",
-          "title": "Should India's bank customers be worried about their money?",
-          "source": "BBC News",
-          "summary": "Global attacks are fuelling customer fears, even as lenders strengthen safeguards.",
-          "img": true,
-          "extract": "Should India's bank customers be worried about their money?\n- Published\n\"The news about cyber-threats and scams from around the world is worrying. I wonder how safe our money is in the banks,\" said Navin (name changed), a retired banker himself.\nWhile many of his peers opted to consolidate their banking with a single institution after retirement fo"
-        },
-        {
-          "id": "world-51794b1575",
-          "title": "Burnham discussed football regulator with Man City executives at 2023 meeting",
-          "source": "World news | The Guardian",
-          "summary": "PM says ‘nobody puts ideas in my head’ as he offers new detail on engagements while mayor of Greater Manchester Andy Burnham discussed the independent football regulator in his meeting with Manchester",
-          "img": false,
-          "extract": "Andy Burnham discussed the independent football regulator in his meeting with Manchester City executives, he said on Sunday: the first time he has disclosed what took place in the 2023 meeting shortly before he wrote to the Premier League about financial fair play rules.\nBurnham, who on Friday disclosed 54 meetings and engagements linked to Manches"
-        },
-        {
-          "id": "world-dcb369d10e",
-          "title": "Republicans win last two House seats of midterms following Louisiana runoffs",
-          "source": "BBC News",
-          "summary": "Saturday's vote was triggered after no candidate won a majority in November's midterm elections.",
-          "img": true,
-          "buzz": 3,
-          "dupes": [
-            "world-07807f90b5",
-            "world-54d7acc15d"
-          ],
-          "extract": "Republicans win last two House seats of midterms following Louisiana runoffs\n- Published\nThe Republican Party has won the last two congressional contests in the US midterm elections following a runoff election in Louisiana, the BBC's US media partner CBS News has projected.\nGabe Firment and Blake Miguez were both elected to the House on Saturday, i"
         }
       ]
     },
@@ -1127,8 +1149,14 @@
           "title": "Sex-Specific Brain Hotspot Drives Synapse Loss in MS",
           "source": "Neuroscience News",
           "summary": "",
-          "img": false,
-          "extract": "Summary:\nResearchers uncovered a previously overlooked injury hotspot in the superior colliculus, a major visual processing hub in the brain, showing how persistent immune cell inflammation strips away nerve connections in multiple sclerosis. The study reveals a striking sex difference in mice, where male brains consistently developed a localized i"
+          "img": false
+        },
+        {
+          "id": "science-mind-372112df11",
+          "title": "Aspen Neuroscience, Inc.(NasdaqGS: ASPE) added to Russell 3000E Growth Benchmark",
+          "source": "www.marketscreener.com",
+          "summary": "",
+          "img": false
         },
         {
           "id": "science-mind-32cac11c6c",
@@ -1158,19 +1186,11 @@
           "extract": "Our solar system is surrounded by a galactic force field made up of solar wind and magnetic fields extending from the sun. Called the heliosphere, it acts as a protective barrier from harmful cosmic radiation. But even though it’s all around us, astronomers are still just beginning to understand it.\nNASA is bringing us closer: this week the space a"
         },
         {
-          "id": "science-mind-7ee2253ac8",
-          "title": "OSU blends neuroscience and robotics to improve safety in high-risk environments",
-          "source": "news.okstate.edu",
+          "id": "science-mind-0646cbfca7",
+          "title": "WA astronomy research to shine in Sydney’s New Year’s Eve celebrations",
+          "source": "Curtin University",
           "summary": "",
           "img": false
-        },
-        {
-          "id": "science-mind-41b5248342",
-          "title": "Scientists crack nature’s secret recipe for a lifesaving cancer drug",
-          "source": "All Top News -- ScienceDaily",
-          "summary": "Scientists have unlocked the complete biological recipe for producing a powerful cancer drug and successfully engineered tobacco plants to manufacture it. The breakthrough could transform how taxol is",
-          "img": false,
-          "extract": "Scientists crack nature’s secret recipe for a lifesaving cancer drug\n- Date:\n  December 12, 2026\n- Source:\n  University of Copenhagen\n- Summary:\n  Scientists have unlocked the complete biological recipe for producing a powerful cancer drug and successfully engineered tobacco plants to manufacture it. The breakthrough could transform how taxol is pr"
         },
         {
           "id": "science-mind-25e075a433",
@@ -1181,31 +1201,30 @@
           "extract": "The rolling hills, rivers, farms, and villages of the Cotswold region of southern England evoke a picturesque yesteryear. Nevertheless, it’s rare to find an intact structure dating to the region’s ancient past, and rarer still to find one made from wood. Archaeologists investigating an area south of Gloucester discovered just that when they excavat"
         },
         {
-          "id": "science-mind-cb437a0641",
-          "title": "Ancient Egyptian Politicos",
-          "source": "Archaeology Magazine",
+          "id": "science-mind-3ccc5f5665",
+          "title": "Pulwama master plan seeks balance between urban growth, ecology",
+          "source": "Greater Kashmir",
           "summary": "",
           "img": false,
-          "extract": "In the Egyptian desert, sometimes discoveries must be made twice. At the necropolis of Saqqara, archaeologists have unearthed tombs belonging to a particularly well-connected father and son named Sabu and Ptahshepses. The pair served the pharaohs of the 5th Dynasty (ca. 2465–2323 b.c.) as priests of the creator god Ptah, and held many other influen"
-        },
-        {
-          "id": "science-mind-12a92ea90a",
-          "title": "Exploring Madagascar’s Untold Past",
-          "source": "Archaeology Magazine",
-          "summary": "",
-          "img": false,
-          "extract": "About 2,000 years ago, mariners dragged their boats onto the shores of the island of Madagascar. These new arrivals had not sailed the mere 250 miles from mainland Africa. Rather, evidence suggests, they had voyaged more than 4,000 miles across the Indian Ocean. They had set off from islands in Southeast Asia, transporting supplies in outrigger can"
-        },
-        {
-          "id": "science-mind-bd823e913a",
-          "title": "Protein Regulator NFE2L1 Protects Neurons From Ferroptosis",
-          "source": "Neuroscience News",
-          "summary": "",
-          "img": false,
-          "extract": "Summary:\nResearchers identified the stress-responsive transcription factor NFE2L1 as a crucial defender of neurons against ferroptosis, an iron-dependent form of regulated cell death linked to neurodegenerative diseases. The study reveals that NFE2L1 safeguards neuronal resilience not only by curbing oxidative lipid damage, but also by preserving c",
+          "extract": "Pulwama, Dec 13: Pulwama’s proposed Master Plan will seek to regulate urban expansion while protecting its heritage, water bodies and ecological assets, with a focus on climate-resilient infrastructure and sustainable land use.\nMLA Waheed-ur-Rehman Para and Deputy Commissioner Kuldeep Krishan Sidha chaired a meeting to deliberate on the GIS-based D",
           "flags": [
-            "press-release phrasing: 'recognized as'"
+            "company newsroom / vendor blog URL"
           ]
+        },
+        {
+          "id": "science-mind-7ae4106c39",
+          "title": "Pontifical Academy for Life: Safeguarding humans in neuroscience",
+          "source": "Vatican News",
+          "summary": "",
+          "img": false,
+          "extract": "Pontifical Academy for Life: Safeguarding humans in neuroscience\nBy Isabella H. de Carvalho\nNeuroscientists, experts in neurotechnology, and scholars gathered at the Vatican on Friday, December 11, for a conference focusing on how to protect the human person in an age of rapid technological progress in these fields.\nThe event aims to present and di"
+        },
+        {
+          "id": "science-mind-f9d326df48",
+          "title": "Monaco federation certifies eight new Level 1 underwater archaeology divers",
+          "source": "懂球帝",
+          "summary": "",
+          "img": false
         }
       ]
     },
@@ -1215,15 +1234,32 @@
       "beta": false,
       "stories": [
         {
+          "id": "other-interests-079f17f190",
+          "title": "Looking forward to coming to India: Tim Cook after 'fantastic' meeting with Modi",
+          "source": "Rediff.com",
+          "summary": "",
+          "img": false
+        },
+        {
           "id": "other-interests-1b106ddcab",
           "title": "Guru Randhawa Falls While Landing During Jetpack Stunt At Delhi Concert",
           "source": "NDTV",
           "summary": "",
           "img": false,
-          "buzz": 3,
+          "buzz": 2,
           "dupes": [
-            "other-interests-83f5dba08e",
             "other-interests-aede2f374b"
+          ]
+        },
+        {
+          "id": "other-interests-ae69a7eac0",
+          "title": "Guru Randhawa falls during jetpack stunt at Delhi concert, video leaves fans concerned",
+          "source": "IndulgExpress",
+          "summary": "",
+          "img": false,
+          "extract": "Celebs\nGuru Randhawa falls during jetpack stunt at Delhi concert, video leaves fans concerned\nThe Punjabi singer was performing at JLN Stadium during his SIRRA ERA Live in Concert when the unexpected incident took place\nPunjabi singer Guru Randhawa's latest concert in Delhi took an unexpected turn when a jetpack stunt ended with him losing his bala",
+          "flags": [
+            "company newsroom / vendor blog URL"
           ]
         },
         {
@@ -1281,21 +1317,6 @@
           "summary": "Whether to embrace economic growth is a question that’s divided the left since the industrial revolution. But without it progressive politics becomes much harder This winter, 80% of English house­hold",
           "img": false,
           "extract": "This winter, 80% of English households will get £100 off their energy bills. Andy Burnham has promised to prioritise the cost of living, giving ordinary people “breathing space” after the spikes in food, energy and housing costs of the past decade.\nBut why is breathing space needed at all? The immediate causes are, of course, oil and gas prices res"
-        },
-        {
-          "id": "other-interests-62d4c0d2a9",
-          "title": "‘I memorised every single Elton John song from the time I was 11’: Brandi Carlile’s honest playlist",
-          "source": "Music | The Guardian",
-          "summary": "The country star goes full diva at karaoke and would have liked to have been George Michael’s friend, but which song doth she protest too much about hating? The first song I fell in love with When I w",
-          "img": false,
-          "extract": "The first song I fell in love with\nWhen I was young, I wasn’t really allowed to listen to anything other than country music. Hero by Mariah Carey was my first independent, secret song that I was in love with against my family’s wishes. I would call the radio station at night from my bed and request it.\nThe first album I bought\nI grew up in the Casc"
-        },
-        {
-          "id": "other-interests-8647ec26d2",
-          "title": "Badminton BWF World Tour Finals 2026: Full schedule and results",
-          "source": "Olympics",
-          "summary": "",
-          "img": false
         }
       ]
     },
@@ -1305,22 +1326,6 @@
       "beta": false,
       "stories": [
         {
-          "id": "work-careers-cb6a78cf5f",
-          "title": "Watch: Jaishankar Pushes For 'Responsible AI' To Improve Healthcare At India-Canada Hackathon",
-          "source": "Livemint",
-          "summary": "",
-          "img": false,
-          "extract": "External Affairs Minister S Jaishankar has called for responsible and inclusive artificial intelligence to address healthcare inequalities and improve access to affordable medical services. Speaking at the closing ceremony of the Canada–India AI Hackathon in Toronto, alongside Canadian Foreign Minister Anita Anand and AI Minister Evan Solomon, Jais"
-        },
-        {
-          "id": "work-careers-d36bad03c8",
-          "title": "From accounting to AI: How India’s GCC boom is rewriting the finance career path",
-          "source": "Business Today",
-          "summary": "",
-          "img": false,
-          "extract": "Pratham Barot, Co-Founder & CEO of Zell Education, said the shift is creating opportunities for finance professionals to move beyond traditional accounting and reporting.\n“India's GCC landscape has evolved significantly, moving beyond traditional back-office operations to taking on strategic business functions. Today, GCCs are increasingly involved"
-        },
-        {
           "id": "work-careers-fe4273f14d",
           "title": "Canada-India Trade Deal Adds Worker Routes Missing From US Talks",
           "source": "immigration-analytics.com",
@@ -1329,19 +1334,41 @@
           "extract": "The deal Canada and India concluded on Dec. 12 commits Canada to temporary entry routes for Indian company transferees and some professionals. The trade framework India has negotiated with Washington contains no visa terms.\nCanada and India concluded negotiations on a free trade agreement on Saturday, Dec. 12, and unlike the framework India has wor"
         },
         {
-          "id": "work-careers-1ab9c76799",
-          "title": "India-Canada trade deal: Easier visa processing for students, new opportunities for tech professionals",
-          "source": "The Economic Times",
-          "summary": "",
-          "img": false,
-          "extract": "The two countries have also signed a Migration and Mobility Partnership Arrangement to establish a framework for lawful movement of students, researchers, business visitors and skilled professionals, subject to their respective immigration policies and existing immigration levels. The two countries will expand collaboration in joint research, skill"
-        },
-        {
-          "id": "work-careers-2fff620f72",
-          "title": "Kroger faces US heat over 3,000 layoffs, India hiring; senator demands answers by Dec 21",
-          "source": "The Financial Express",
+          "id": "work-careers-bb26dcdaa8",
+          "title": "Why India's Office Markets May Need 260 Million Sq. Ft More Space",
+          "source": "Realty Plus Magazine",
           "summary": "",
           "img": false
+        },
+        {
+          "id": "work-careers-7e2cf4176d",
+          "title": "Santa Clara Leavey’s New Dean Lays Out An Agenda For The AI Era",
+          "source": "Poets&Quants",
+          "summary": "Santa Clara Leavey Dean Ravi Bapna: “It’s kind of education’s turn now. And I don’t think people realize that” Two months into his deanship at Santa Clara University’s Leavey School of Business, Ravi ",
+          "img": true
+        },
+        {
+          "id": "work-careers-bd3cad38af",
+          "title": "‘Follow IBM’s lead’: JD Vance praises CEO Arvind Krishna over H-1B visa move, urges US firms to hire Americans",
+          "source": "The Indian Express",
+          "summary": "",
+          "img": false,
+          "buzz": 3,
+          "flags": [
+            "intent, not an event (aims/plans/MoU, no number)"
+          ],
+          "dupes": [
+            "work-careers-6cc9773529",
+            "work-careers-9ecc3b08a7"
+          ]
+        },
+        {
+          "id": "work-careers-70ce35a17a",
+          "title": "US' largest supermarket operator faces govt scrutiny over India hiring",
+          "source": "Inshorts",
+          "summary": "",
+          "img": false,
+          "extract": "US Senator Bernie Moreno has sought answers from Kroger over its decision to cut thousands of corporate jobs while continuing to hire in India. Moreno also questioned the supermarket operator's explanation that the layoffs were necessary to streamline operations and fund lower prices. Notably, the US' largest supermarket operator is setting up a Gl"
         }
       ]
     },
@@ -1351,12 +1378,28 @@
       "beta": false,
       "stories": [
         {
-          "id": "rajasthan-552e3a3bfa",
-          "title": "A new identity of women’s leadership in Rajasthan football as Roshni Tak elected as first woman president of Sawai Madhopur District Football Association",
+          "id": "rajasthan-d6ab080052",
+          "title": "Dr Aditya Nag elected unopposed as national president of Indian Skateball Federation",
           "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
           "summary": "",
           "img": true,
-          "extract": "Jaipur: Reinforcing women’s leadership in \nRajasthan\n’s football field, Roshni Tak was elected unopposed as president of the Sawai Madhopur District Football Association on Sunday. This marks a historic achievement in the history of the Sawai Madhopur District Football Association, as it marks the first time a woman has been appointed president.\nTh"
+          "extract": "- News\n- City News\n- jaipur News\n- Dr Aditya Nag elected unopposed as national president of Indian Skateball Federation\nTrending\nJaipur: Dr Aditya Nag was unanimously and unopposed elected as the federation’s national president at the General Body Meeting of the Indian Skateball Federation. All federation officials and state representatives congrat"
+        },
+        {
+          "id": "rajasthan-6408f218b0",
+          "title": "Cooch Behar U-19 Trophy: Kushagra Ojha, Rajat Baghel hit centuries to revive Rajasthan hopes against Delhi",
+          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
+          "summary": "",
+          "img": true,
+          "extract": "- News\n- City News\n- jaipur News\n- Cooch Behar U-19 Trophy: Kushagra Ojha, Rajat Baghel hit centuries to revive Rajasthan hopes against Delhi\nTrending\nJaipur: Riding on the hundreds by Kushagra Ojha and Rajat Baghel, Rajasthan bounced back against Delhi in their Cooch Behar U-19 Trophy Elite match at Airforce Complex Ground, Palam II, New Delhi on "
+        },
+        {
+          "id": "rajasthan-863cda69d2",
+          "title": "Indian Football League: Rajasthan United FC return home to face FC Bengaluru United after three straight away matches",
+          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
+          "summary": "",
+          "img": true,
+          "extract": "Jaipur: Rajasthan United FC are set to return to their home ground, Vidhyadhar Nagar Stadium, after three consecutive away games as they prepare to face FC Bengaluru United in the Indian Football League (IFL) 2026-27 on Monday. The match is scheduled to kick off at 3pm.\nAhead of the fixture, Rajasthan United FC conducted their pre-match news confer"
         },
         {
           "id": "rajasthan-2839f1c50d",
@@ -1375,28 +1418,11 @@
           "extract": "Rajasthan man stabbed 15 times by garage owner after argument, accused on the run\nSubhash Nagar Station House Officer Moolchand Verma said the accused, identified as Sahil Khan, arrived at the spot in a car with another man and allegedly stabbed Bablu multiple times before fleeing.\nA 30-year-old man was seriously injured after a garage owner stabbe"
         },
         {
-          "id": "rajasthan-1e8621501e",
-          "title": "15-day road safety campaign launched across Rajasthan",
-          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
+          "id": "rajasthan-63d713eb11",
+          "title": "Cinepolis: Jewel of India, Jaipur (Newly Opened)",
+          "source": "BookMyShow",
           "summary": "",
-          "img": true,
-          "extract": "Chief Minister Bhajan Lal Sharma flags off a road safety rally at Amar Jawan JyotI on Sunday.\nChief Minister Bhajan Lal Sharma flags off a road safety rally at Amar Jawan JyotI on Sunday.\nChief Minister Bhajan Lal Sharma flags off a road safety rally at Amar Jawan JyotI on Sunday.\nChief Minister Bhajan Lal Sharma flags off a road safety rally at Am"
-        },
-        {
-          "id": "rajasthan-82d65b7a2a",
-          "title": "Northerly winds bring chill back to Raj, temp to drop 2-4°C",
-          "source": "Jaipur News, Latest Jaipur News Headlines & Live Updates - Times of India",
-          "summary": "Jaipur Witnessed Coldest Morning Of The Season So Far",
-          "img": true,
-          "extract": "- News\n- City News\n- jaipur News\n- Northerly winds bring chill back to Raj, temp to drop 2-4°C\nTrending\nJaipur: Cold conditions returned to Rajasthan Sunday as northerly winds strengthened, bringing a noticeable chill across the state. Minimum temperatures have started falling, with several places recording readings below 10°C.The India Meteorologi"
-        },
-        {
-          "id": "rajasthan-f809e4cf69",
-          "title": "12th Pass Jobs In Nahari Ka Naka Jaipur - 2,887+ Vacancies in December 2026",
-          "source": "Apna Jobs",
-          "summary": "",
-          "img": false,
-          "extract": "Explore similar jobs that match your interests\nFrequently Asked Questions\nApplying for 12th Pass Jobs In Nahari Ka Naka Jaipur jobs is quick and easy! Simply download the Apna Job Search App and sign in using your mobile number. Browse through the latest 12th Pass Jobs In Nahari Ka Naka Jaipur jobs listings and select the job that interests you, th"
+          "img": false
         }
       ]
     },
@@ -1414,34 +1440,33 @@
           "extract": "Rapid developments on Sunday kept the interest around double Worlds medallist Vinesh Phogat’s participation in the Haryana State trials, a pathway for a wrestler’s participation in the National championships scheduled in Varanasi from Dec. 21 to 23, alive.\nAfter the Haryana association announced that its trials would be held on Monday, Vinesh, who "
         },
         {
+          "id": "sport-0f556a38c1",
+          "title": "Turbulence in Australian cricket will not give India an edge: Waugh",
+          "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
+          "summary": "He feels that every team has some sort of controversy around it at some stage, but the players handle it professionally",
+          "img": true,
+          "dupes": [
+            "beyond-your-beat-9bb3d9c2c1"
+          ],
+          "extract": "The phrase ‘mental disintegration’ became synonymous with Steve Waugh’s successful tenure as Australia captain in the late 1990s and early 2000s. It was commonly used to describe the Australian team’s calculated approach to sledging and its attempts to unsettle opponents, both mentally and on the field. Waugh’s Australia did not merely aspire to wi"
+        },
+        {
+          "id": "sport-e462865d82",
+          "title": "India vs. Sri Lanka first ODI: Kusal and Rathnayake’s tons trump Rohit and Kohli’s",
+          "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
+          "summary": "The skipper and the rising star amass 243 for the third wicket to make light of a 341-run chase as the islanders go one up; India pays the price for the collapse after the 230-run stand between the le",
+          "img": true,
+          "dupes": [
+            "sport-4f406ab618"
+          ],
+          "extract": "In years gone by, Virat Kohli has been synonymous as the angry young man in his uncompromising pursuit of excellence. Against Sri Lanka at the ACA-VDCA Stadium on Sunday, the 38-year-old, though no longer young, seemed like just an angry man. On a surface suitable to a deluge of runs, he batted with a vengeance, and registered a record-extending 56"
+        },
+        {
           "id": "sport-a6b0fa8bba",
           "title": "Kusal, Rathnayake outdo Ro-Ko in high-scoring series opener",
           "source": "Cricket news from Cricinfo.com",
           "summary": "Sri Lanka pulled India back in the latter-half of the first innings before putting on a masterclass in the chase",
-          "img": true,
-          "buzz": 2,
-          "dupes": [
-            "beyond-your-beat-fa3a43738d"
-          ]
-        },
-        {
-          "id": "sport-469f5457b8",
-          "title": "Vijay Hazare Trophy: Mumbai hopes to end barren run",
-          "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
-          "summary": "",
-          "img": true,
-          "dupes": [
-            "sport-431917eed5"
-          ],
-          "extract": "Ending a five-season streak of underperformance in the Vijay Hazare Trophy (VHT) will be Mumbai’s singular aim as it begins its 2026-27 campaign against the unfancied Services at the Alur Grounds near here on Monday.\nSince winning the trophy in 2020-21, Mumbai hasn’t even reached the semifinals. It will be the responsibility of Sarfaraz Khan — name"
-        },
-        {
-          "id": "sport-1b03667aa8",
-          "title": "Stick to cricket at pressers: BCCI’s directive to players and support staff",
-          "source": "Live Scores, Latest Sports News, Results, Cricket Updates | The Hindu",
-          "summary": "The Board’s diktat comes in the wake of head coach Gambhir’s sharp remarks against the commentators and former India captains following the drawn Test series in New Zealand",
-          "img": true,
-          "extract": "The Board of Control for Cricket in India (BCCI) has issued an advisory directing the Indian players, coaches and support staff to confine their media interactions “strictly to cricketing matters” and steer clear of personal comments or opinions on subjects outside the game.\nThe three-page document, issued by BCCI secretary Devajit Saikia on Sunday"
+          "img": true
         },
         {
           "id": "sport-d509bbf223",
@@ -1471,12 +1496,9 @@
           "source": "The Guardian",
           "summary": "",
           "img": false,
-          "buzz": 5,
+          "buzz": 3,
           "dupes": [
             "beyond-your-beat-2d0d2728dc",
-            "beyond-your-beat-499981bf3c",
-            "beyond-your-beat-4c4516fe8d",
-            "beyond-your-beat-9a0504413f",
             "sport-077c5e885e",
             "sport-d4a6c5721e"
           ],
@@ -1486,13 +1508,12 @@
           ]
         },
         {
-          "id": "beyond-your-beat-f516dcb8be",
-          "title": "Serbia mourns as factory explosions death toll rises to 13",
-          "source": "Al Jazeera",
+          "id": "beyond-your-beat-8b2e57c77c",
+          "title": "BCCI’s New Media Advisory: Indian Cricket Set for a Period of Silence as Players Face Tighter Restrictions",
+          "source": "Revsportz",
           "summary": "",
           "img": false,
-          "buzz": 2,
-          "extract": "Serbia mourns as factory explosions death toll rises to 14\nThree days of mourning begin after blasts near Belgrade also injure more than 1,700 people.\nThe death toll from a series of blasts at an explosives factory near Serbia’s capital, Belgrade, has risen to 14 after rescue teams recovered more bodies.\nActing Prime Minister Duro Macut announced t"
+          "extract": "Boria Majumdar\nThe BCCI has finally issued a three-page advisory, which has already come into effect. While, on the face of it, the advisory is an outcome of what transpired during Gautam Gambhir’s press conference at the end of the New Zealand tour, its implications run much deeper than one press conference involving the head coach.\nThe directive "
         },
         {
           "id": "beyond-your-beat-5be2df68ef",
@@ -1503,23 +1524,11 @@
           "extract": "Escaped tiger captured in India after eight-day search\nRescuers tranquilised the injured tiger with a dart gun after using drones, elephants and live bait to track it down.\nOfficials in the Indian state of Tamil Nadu have safely captured an escaped tiger in the capital, Chennai, after an eight-day search that prompted heightened security measures i"
         },
         {
-          "id": "beyond-your-beat-5678483c05",
-          "title": "Netanyahu supporters flood Tel Aviv streets, demand ouster of new Israel government",
+          "id": "beyond-your-beat-bc77986b6d",
+          "title": "Bigg Boss Malayalam 8 Updates: Shijin is the winner of Mohanlal’s show; Azif is runner-up",
           "source": "The Indian Express",
           "summary": "",
-          "img": false,
-          "buzz": 2,
-          "dupes": [
-            "world-e7c98a171c"
-          ]
-        },
-        {
-          "id": "beyond-your-beat-b143304989",
-          "title": "‘What did India have to lose?’: Congress questions PM Modi's Canada diaspora event",
-          "source": "The Times of India",
-          "summary": "",
-          "img": false,
-          "extract": "Prime Minister Narendra Modi waves to the gathering during the Indian diaspora community event, at Rogers Centre, in Toronto, Canada\nNEW DELHI: Congress on Sunday questioned Prime Minister Narendra Modi's diaspora event in Canada, alleging that the head of the organisation which hosted the gathering also chairs the company acquiring a significant s"
+          "img": false
         },
         {
           "id": "beyond-your-beat-36b77f6663",
@@ -1528,6 +1537,13 @@
           "summary": "",
           "img": false,
           "extract": "However deserving he may be, Gautam Gambhir won’t be sacked anytime soon. The BCCI is more thick-skinned than a T-90 tank. Let us, however, take issue with his nihilistic fury over stardom.\nNo sport can survive without its heroes. What would tennis be without John McEnroe and Roger Federer? Golf without Tiger Woods? Or, Indian hockey without Dhyan "
+        },
+        {
+          "id": "beyond-your-beat-e64e60df5c",
+          "title": "SDAT to organise sports competitions for transgender persons across six regions",
+          "source": "The New Indian Express",
+          "summary": "",
+          "img": false
         }
       ]
     }
