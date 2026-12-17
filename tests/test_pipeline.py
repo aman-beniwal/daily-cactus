@@ -388,6 +388,9 @@ def test_v8_newsroom():
     w = nr.reset_wait_seconds("You've hit your session limit · resets 2:30am (UTC)", now)
     check("newsroom v9: usage-limit reset time parsed (2:30 UTC = 166 min + grace)", abs(w - (166 * 60 + 120)) < 1)
     check("newsroom v9: limit errors recognised", bool(nr.LIMIT_RE.search("You've hit your session limit")))
+    check("newsroom: weekly limit recognised (14-16 Dec 2026)",
+          bool(nr.LIMIT_RE.search("editor failed: You've hit your weekly limit · resets 10am (UTC)")))
+    check("newsroom: an auth error is not a usage limit", not nr.LIMIT_RE.search("Invalid OAuth token (401)"))
     check("newsroom v9: 10:30 IST deadline", nr.deadline_utc("2026-09-27").strftime("%d %H:%M") == "27 05:00")
     check("newsroom v9: no backup wire edition any more", not hasattr(nr, "wire_edition"))
 
@@ -407,6 +410,17 @@ def test_v82_usage_guard():
     nr.LOG.write_text("\n".join(_j.dumps(r) for r in rows[:-1]))
     nr.usage_check("2026-09-16")
     check("usage guard: a same-day re-run of normal size raises nothing", not nr.ALERT_FILE.exists())
+    # Dec 2026: three usage-limit days (0 tokens) and Duet-thread estimates
+    # must not drag the median to 0 and false-alarm the next normal paper.
+    normal = [{"date": f"2026-12-{d:02d}", "run": str(d), "input_tokens": 100000, "output_tokens": 15000} for d in range(7, 14)]
+    zeros = [{"date": f"2026-12-{d:02d}", "run": f"z{d}{i}", "model": "claude-opus-5-5", "input_tokens": 0, "output_tokens": 0}
+             for d in (14, 15, 16) for i in range(3)]
+    duet = [{"date": f"2026-12-{d:02d}", "run": "duet-thread", "model": "duet-thread", "input_tokens": 15000, "output_tokens": 4000}
+            for d in (14, 15, 16)]
+    nr.LOG.write_text("\n".join(_j.dumps(r) for r in normal + zeros + duet +
+                                [{"date": "2026-12-17", "run": "17", "input_tokens": 115000, "output_tokens": 15000}]))
+    nr.usage_check("2026-12-17")
+    check("usage guard: failed 0-token runs and Duet estimates don't false-alarm a normal day", not nr.ALERT_FILE.exists())
     try:
         nr.call_claude("editor", "x", "y" * 200_000, "m", None, "2026-09-17")
         refused = False

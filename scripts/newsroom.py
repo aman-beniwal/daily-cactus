@@ -70,7 +70,10 @@ ALERT_FILE = ROOT / "newsroom_alert.txt"   # the workflow turns this into an iss
 # Claude use; the error says when it resets ("resets 2:30am (UTC)"). Wait for
 # that and retry, but never publish later than this (IST, same day).
 RETRY_DEADLINE_IST = (10, 30)
-LIMIT_RE = re.compile(r"session limit|usage limit|rate.?limit|limit reached|overloaded|\b429\b|\b529\b", re.I)
+# Dec 2026: the weekly cap reads "You've hit your weekly limit · resets 10am (UTC)";
+# the old pattern missed it, so 14-16 Dec failed as a generic error.
+LIMIT_RE = re.compile(r"session limit|usage limit|weekly limit|hit your \w*\s*limit|rate.?limit|limit reached|"
+                      r"overloaded|\b429\b|\b529\b", re.I)
 
 
 class LimitError(RuntimeError):
@@ -118,6 +121,10 @@ def usage_check(date: str) -> None:
     # (24 Sep: the overnight trial + a re-run summed to 2x and false-alarmed).
     by_run, order = {}, []
     for r in rows:
+        # Dec 2026: runs made by hand in a Claude Duet thread log char-based
+        # estimates, not real usage; keep them out of the baseline.
+        if r.get("run") == "duet-thread" or r.get("model") == "duet-thread":
+            continue
         k = (r.get("date"), r.get("run") or f"{r.get('date')}-legacy")
         if k not in by_run:
             order.append(k)
@@ -126,7 +133,11 @@ def usage_check(date: str) -> None:
         return
     this = order[-1]
     today = by_run[this]
-    past = [by_run[k] for k in order[:-1]][-7:]
+    # Dec 2026: runs refused by a usage limit log 0 tokens. Three such days made
+    # the median 0 and the first normal paper after them (17 Dec) "spiked".
+    past = [by_run[k] for k in order[:-1] if by_run[k] > 0][-7:]
+    if not today or not past:
+        return
     median = sorted(past)[len(past) // 2]
     print(f"  usage: this run {today:,} tokens vs recent median {median:,}")
     if today > SPIKE_FLOOR_TOKENS and today > SPIKE_FACTOR * median:
@@ -1126,8 +1137,13 @@ def no_paper(date: str, stage: str, ex: Exception) -> None:
     """v9: no backup paper. Log, raise an alert issue, exit non-zero (the
     workflow then skips publishing and opens its own failure issue)."""
     print(f"  !! {stage} failed ({ex}) — NO paper for {date} (no backup editions since v9)")
-    alert(f"No paper today: the {stage} failed",
-          f"{date}: {ex}\n\nNothing was published. To publish later today, run Actions -> "
+    if LIMIT_RE.search(str(ex)):
+        title = "No paper today: Claude usage limit reached"
+        hint = ("\n\nThe subscription's limit is shared with your own Claude use (chat, Code, "
+                "Duet). Run the newsroom by hand after the reset time above.")
+    else:
+        title, hint = f"No paper today: the {stage} failed", ""
+    alert(title, f"{date}: {ex}{hint}\n\nNothing was published. To publish later today, run Actions -> "
           "\"Newsroom — select & write\" -> Run workflow (date blank).")
     usage_check(date)
     sys.exit(2)
