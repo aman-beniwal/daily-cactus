@@ -376,3 +376,13 @@ Token: fine-grained GitHub token, this repo only, permission **Actions: read and
 write**, nothing else; expires after a year at most, so renew it then
 (a failing job emails you from cron-job.org). A successful call returns 204.
 
+**Check, 17 Dec 2026:** the Mac trigger made every morning paper 2-17 Dec. GitHub's
+own schedule now starts 4-15 h late: its first start each day landed between 07:18
+and 20:58 IST (10 Dec-17 Dec). So with the Mac off, a paper still appears, but
+usually in the afternoon. For a laptop-free morning paper, set up the cron-job.org
+job above. 14-16 Dec had no automatic paper because the subscription's **weekly**
+limit was used up (shared with your own Claude use); those three were made by hand
+in Claude Duet. Fixed the same day: the weekly-limit message is now recognised,
+the token-spike alarm ignores 0-token failed runs and Duet runs, and the watchdog
+no longer checks tomorrow's paper after midnight.
+

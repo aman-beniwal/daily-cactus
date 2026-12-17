@@ -28,7 +28,12 @@ jobs:
       - name: Look for today's edition
         id: look
         run: |
+          # Dec 2026: this cron now starts 14-17 h late, i.e. after IST midnight,
+          # so it checked the NEXT day's paper before it was due and opened a
+          # false "no edition" issue almost daily (#48-#52). Before 11:00 IST,
+          # check yesterday's paper instead.
           TODAY=$(TZ=Asia/Kolkata date +%Y-%m-%d)
+          if [ "$(TZ=Asia/Kolkata date +%H)" -lt 11 ]; then TODAY=$(TZ=Asia/Kolkata date -d yesterday +%Y-%m-%d); fi
           echo "today=$TODAY" >> "$GITHUB_OUTPUT"
           if [ -f "editions/$TODAY.json" ]; then echo "missing=0" >> "$GITHUB_OUTPUT"; else echo "missing=1" >> "$GITHUB_OUTPUT"; fi
 
@@ -38,9 +43,12 @@ jobs:
         with:
           script: |
             const d = '${{ steps.look.outputs.today }}';
+            const title = `Daily Cactus: no edition for ${d}`;
+            const open = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'health', per_page: 100 });
+            if (open.data.some(i => i.title === title)) { core.info(`already open: ${title}`); return; }
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: `Daily Cactus: no edition for ${d}`,
+              title,
               labels: ['health'],
               body: [
                 `No editions/${d}.json on gh-pages yet.`,
