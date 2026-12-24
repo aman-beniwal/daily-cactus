@@ -1,0 +1,568 @@
+{
+  "date": "2026-12-24",
+  "patterns": [
+    {
+      "name": "AI is producing research results faster than experts can check them",
+      "line": "Anthropic released 222 AI-written cryptography manuscripts, some claiming to cut the assumptions behind indistinguishability obfuscation (a way to hide how code works) from four to one. Scientific American says practical effects are limited.",
+      "evidence": [
+        "science-mind-9db1b98861"
+      ],
+      "force": "discovery",
+      "why": "Theory advances faster than people can verify it. Cryptographers gain new post-quantum ideas, while systems like Bitcoin's elliptic-curve encryption face unconfirmed AI-found risks.",
+      "watch": "Whether outside cryptographers confirm the iO claim.",
+      "update": true,
+      "thread": {
+        "id": "t20261218-ai-labs-move-from-tools-to",
+        "status": "back",
+        "days": 2,
+        "days14": 2,
+        "weeks": 2,
+        "first": "2026-12-18",
+        "span_days": 6,
+        "prev": "2026-12-18"
+      }
+    },
+    {
+      "name": "Drought spreads beyond the north to Tamil Nadu",
+      "line": "Tamil Nadu declared 24 of its 38 districts drought-affected after a deficient northeast monsoon and ordered ₹1,000 crore in first-phase farmer relief.",
+      "evidence": [
+        "agritech-19b85d1f2c"
+      ],
+      "force": "climate",
+      "why": "State governments now carry relief costs while crop losses mount. Further districts may be added after the monsoon season ends on 31 December.",
+      "watch": "Which more districts are declared after 31 December.",
+      "update": true,
+      "thread": {
+        "id": "t20261121-el-ni-o-drought-hits-india",
+        "status": "ongoing",
+        "days": 16,
+        "days14": 8,
+        "weeks": 5,
+        "first": "2026-11-21",
+        "span_days": 33,
+        "prev": "2026-12-23"
+      }
+    }
+  ],
+  "threads_touched": [
+    {
+      "thread": "t20261203-russian-strikes-and-spillover-test-nato",
+      "evidence": [
+        "agritech-9b16d96822"
+      ]
+    },
+    {
+      "thread": "t20261109-india-is-building-energy-security-through",
+      "evidence": [
+        "climate-energy-7953d57597"
+      ]
+    },
+    {
+      "thread": "t20261109-ai-lets-firms-grow-revenue-with",
+      "evidence": [
+        "work-careers-87b2ff8cd6"
+      ]
+    },
+    {
+      "thread": "t20261121-nvidia-faces-probes-over-china-chip",
+      "evidence": [
+        "ai-cb8529f90c",
+        "global-economics-f2c928fbb8",
+        "world-1d4b1ce8a0"
+      ]
+    }
+  ],
+  "takeaways": [
+    {
+      "id": "ai-6c894be269",
+      "line": "Whoever owns the messaging app can pick AI winners. India's 500 million WhatsApp phones are a cheap route to users for startups, so a CCI ruling could decide who competes.",
+      "context": "India's competition regulator will examine Meta for blocking rival AI agents on WhatsApp while its own Muse agent runs there."
+    }
+  ],
+  "money": [],
+  "lead": {
+    "id": "ai-cb8529f90c",
+    "headline": "China reportedly weighs rare earth export ban in retaliation for US AI chip curbs",
+    "where": "China / US",
+    "hook": "China is reportedly considering new rare earth export limits, possibly a full ban, after the US Congress passed a bill tightening AI chip curbs; Reuters could not confirm any decision.",
+    "points": [
+      "China may also extend controls to foreign-made chipmaking equipment containing Chinese rare earths, giving it leverage over chipmakers worldwide, including in the US.",
+      "The US Congress bill would pressure allies including the Netherlands and Japan to tighten chip equipment sales to China or face unilateral US curbs. Trump declined to say whether he will sign it, texting the Wall Street Journal it would 'likely cause a large-scale trade war'.",
+      "China made 91% of the world's refined rare earths used in magnets in 2024, per the International Energy Agency. Its current rules need licences for seven of 17 rare earth elements.",
+      "Earlier rare earth curbs in October 2025 were suspended under a truce, which analysts credit with hastening it. Since April, Chinese rules let Beijing penalise foreign firms that help enforce foreign restrictions it deems unlawful.",
+      "Brookings fellow Kyle Chan says toolmakers could be punished by whichever side they do not comply with, since they depend on both US technology and Chinese magnets."
+    ],
+    "key_stat": "91% · China's share of refined magnet rare earths",
+    "developing": true
+  },
+  "frontpage": [
+    {
+      "id": "deep-tech-bb1f2c96dd",
+      "headline": "Drone attacks hit three oil tankers near Iraq's Basra, halting exports",
+      "where": "Iraq",
+      "hook": "Drones attacked three oil tankers near Basra port on Wednesday, and an Iraqi security official says Iraq could not export oil that day.",
+      "points": [
+        "At least two tankers were hit on Tuesday. Three more were hit on 15 and 16 December, and a Marshall Islands-flagged tanker on Sunday, which paused crude pumping.",
+        "The attacks followed Monday's killing in Iraq of Iran's Revolutionary Guard members. Tehran blamed the US; Iraqi Prime Minister Ali al-Zaidi called it a violation of international law.",
+        "A committee found the attacks did not originate inside Iraq. Al-Zaidi ordered officials to travel to Iran to investigate 'causes and motives'.",
+        "Oil is about 90% of Iraqi government revenue and most exports pass through Basra. Iraq, OPEC's second-largest producer, signed preliminary deals with Chevron and ExxonMobil last week."
+      ],
+      "key_stat": "~90% · oil's share of Iraq's government revenue"
+    },
+    {
+      "id": "science-mind-9db1b98861",
+      "headline": "Anthropic releases 222 AI-written cryptography papers, mostly theoretical",
+      "where": "US",
+      "hook": "Anthropic released 222 manuscripts on cryptography and theoretical computer science, many improving on the state of the art, all credited only to its AI model Claude.",
+      "points": [
+        "Around 60 concern public-key cryptography, the kind behind online banking and messaging. Many build it from new assumptions, which UCLA's Amit Sahai calls 'amazingly good news' for post-quantum cryptography.",
+        "Anthropic claims it cut the assumptions needed for indistinguishability obfuscation (hiding how code works) from four to one well-understood problem.",
+        "Practical effect is limited: one scheme needs keys of astronomically large size. Anthropic warns the manuscripts are unpolished.",
+        "OpenAI and Anthropic recently told the US government of model-found breakthroughs, likely on elliptic-curve encryption used by Bitcoin; none has confirmed cause for alarm."
+      ],
+      "key_stat": "222 · AI-written manuscripts",
+      "evidence_of": "AI is producing research results faster than experts can check them",
+      "force": "discovery"
+    },
+    {
+      "id": "global-economics-f2c928fbb8",
+      "headline": "US and China extend trade truce six months to July 10 as AI chip bill looms",
+      "where": "US / China",
+      "hook": "The US and China extended their Busan trade truce from 10 January to 10 July, as Trump decides whether to sign the AI chip export bill.",
+      "points": [
+        "Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced it on X; Trump said both sides would hold off on tariff hikes. It is the second extension since September.",
+        "The MATCH Act would curb advanced AI chip shipments to China and push allies to tighten chipmaking equipment controls. Trump warned it could 'likely cause a large-scale trade war'.",
+        "China's Commerce Ministry says the bill would fracture chip supply chains; Reuters reports Beijing is weighing broader rare earth curbs.",
+        "Commerce Secretary Howard Lutnick told the Senate that Bessent and Greer blocked blacklisting Chinese firms to protect talks."
+      ],
+      "key_stat": "Jan 10 → Jul 10 · truce extended"
+    },
+    {
+      "id": "agritech-9b16d96822",
+      "headline": "Russian strikes kill at least 20 in Ukraine hours before Christmas ceasefire",
+      "where": "Ukraine",
+      "hook": "Russian missile and drone attacks killed at least 20 across Ukraine, including six in Kyiv, hours before a 48-hour US-brokered Christmas truce began at 21:00 GMT.",
+      "points": [
+        "President Zelenskyy said Russia fired 36 ballistic missiles, 40 cruise and air-launched missiles, and over 240 drones. Few ballistic missiles were shot down because interceptors are short.",
+        "About 360,000 Kyiv families lost power. A drone hit a Canadian diplomatic residence and the Red Cross office in Kyiv; Canada summoned Russia's ambassador.",
+        "In Zaporizhzhia at least seven died, including a mother and two daughters.",
+        "Russia says it will observe the truce but respond 'on a large scale' to violations. Two more truces are planned: one over New Year and one on 5-7 January."
+      ],
+      "key_stat": "36 ballistic · 40 cruise · 240+ drones"
+    },
+    {
+      "id": "india-190b72d2c6",
+      "headline": "India condemns Pakistan's airstrikes on Afghanistan that killed at least 19",
+      "where": "India / Afghanistan",
+      "hook": "India's foreign ministry condemned Pakistan's 23 December airstrikes on Afghan territory, which reportedly killed at least 19 people including women and children.",
+      "points": [
+        "The ministry called it 'yet another attack in the persistent series of heinous acts of aggression by Pakistan' and a violation of international law.",
+        "It said the strikes reportedly hit residential areas, and reaffirmed support for Afghanistan's sovereignty and territorial integrity."
+      ],
+      "key_stat": "19+ · killed"
+    },
+    {
+      "id": "agritech-19b85d1f2c",
+      "headline": "Tamil Nadu declares 24 districts drought-hit, orders ₹1,000 crore for farmers",
+      "where": "Tamil Nadu",
+      "hook": "Tamil Nadu declared 24 of its 38 districts drought-affected after a northeast monsoon deficit, and Chief Minister C. Joseph Vijay ordered ₹1,000 crore as first-phase farmer relief.",
+      "points": [
+        "The declaration uses the central Drought Manual's tests: rainfall deficiency, satellite crop and water indices, and soil moisture.",
+        "Ministers inspected districts in December. Departments must submit funding proposals within 15 days for drinking water, fodder, water bodies, crop damage assessment and converting short-term loans to medium-term.",
+        "In August the state gave ₹299 crore from its disaster fund after the southwest monsoon failed.",
+        "Remaining districts will be assessed after the northeast monsoon season ends on 31 December."
+      ],
+      "key_stat": "24 of 38 districts · ₹1,000 cr",
+      "evidence_of": "Drought spreads beyond the north to Tamil Nadu",
+      "force": "climate"
+    },
+    {
+      "id": "world-78de70c30b",
+      "headline": "SpaceX says it slowed Starlink in Ukraine over unauthorised drone use",
+      "where": "Ukraine",
+      "hook": "SpaceX says it capped Starlink speeds in Ukraine at 80mph in October after finding extensive drone use that its US Air Force contract does not allow.",
+      "points": [
+        "The Air Force contracted about 3,500 Starshield Roaming connections for Ukraine, limited to land and sea use and excluding aircraft, SpaceX says.",
+        "SpaceX says much drone use ran through retail Starlink 'mini' terminals, not authorised military ones.",
+        "It later lifted the limit on contracted lines in Ukrainian-held territory but keeps it in Russian-held Ukraine.",
+        "Ukrainian officials said the limits disrupted drone missions; the 7th Rapid Reaction Corps cancelled some. The Air Force confirmed to SpaceX that the changes matched the contract."
+      ],
+      "key_stat": "80mph · speed cap"
+    },
+    {
+      "id": "climate-energy-7953d57597",
+      "headline": "India reports 231 GW of solar module capacity but no incentive payouts yet",
+      "where": "India",
+      "hook": "India has about 231 GW of solar module and 49 GW of cell manufacturing capacity, Parliament was told, but no production incentive funds had been paid by 30 November.",
+      "points": [
+        "Module capacity is almost five times cell capacity, so modules still depend on cell supply. The reply does not say how much capacity is producing.",
+        "Production-linked incentive letters cover 48,337 MW of module plants, which created about 20,600 direct jobs.",
+        "Wind makers can build about 24,000 MW a year with 70-80% domestic content. Battery assembly capacity is about 50 GWh and electrolyser capacity 3,375 MW a year.",
+        "A critical-minerals processing scheme of about ₹2,814 crore was approved on 4 November."
+      ],
+      "key_stat": "231 GW · module capacity"
+    }
+  ],
+  "sections": [
+    {
+      "slug": "ai",
+      "stories": [
+        {
+          "id": "ai-6c894be269",
+          "headline": "India's competition regulator to examine Meta's WhatsApp ban on rival AI agents",
+          "where": "India",
+          "hook": "The Competition Commission of India will examine whether Meta abuses its dominance by blocking rival AI agents on WhatsApp while running its own, Muse.",
+          "points": [
+            "A Jaipur-based non-profit, Together We Fight Society, filed on 19 December seeking an interim order lifting the ban during review. It earlier challenged Apple's App Store fees.",
+            "WhatsApp's business policy bars AI providers whose main function is AI, 'as determined by Meta in its sole discretion'. It hit ChatGPT, Perplexity, Haptik and PuchAI.",
+            "Meta launched Muse in India on 16 December, two days after rivals lost access. It works with nearly 20 brands including Zomato, Swiggy and MakeMyTrip and has UPI payments.",
+            "The UK's CMA ordered interim access on 9 December, and the EU forced Meta to allow rival agents. Brazil and Turkey are investigating, and India's IT minister will call Meta in."
+          ],
+          "key_stat": "500M+ · Indian phones with WhatsApp"
+        },
+        {
+          "id": "ai-86f6fc738b",
+          "headline": "Cancelled Nvidia orders create glut of secondhand AI chips",
+          "where": "US",
+          "hook": "New US export controls cancelled Nvidia chip orders from Chinese buyers, leaving a glut of secondhand GPUs and testing the value of debt backed by them.",
+          "points": [
+            "GPU Mart founder Jack Duhamel calls it a 'supply shock'; his exchange has moved hundreds of millions of dollars of chips in recent months.",
+            "Billions of dollars of bonds, including those of CoreWeave, are backed by GPUs, so their value depends on resale prices.",
+            "Boosters say used chips sell near new prices, but Impax's Tony Trzcinka says the market is only about $1 billion of trades a year, while some firms hold $25-50 billion of chips."
+          ],
+          "key_stat": "~$1bn · yearly GPU resale trades"
+        }
+      ],
+      "also": [
+        {
+          "id": "ai-afb5de3acf",
+          "line": "OpenAI CEO Sam Altman called on the US government to create a new federal agency to protect the public from AI harms while sharing its benefits."
+        }
+      ]
+    },
+    {
+      "slug": "deep-tech",
+      "stories": [
+        {
+          "id": "deep-tech-7753eba604",
+          "headline": "Parkinson's therapy designed with Alibaba AI cleared for US human trials",
+          "where": "China / US",
+          "hook": "The US FDA cleared first-in-human trials of ALC01, an experimental Parkinson's therapy co-developed by West Lake University and Alibaba's Damo Academy.",
+          "points": [
+            "Alibaba's Damo says the drug was developed using Qiyuan, a virtual stem cell AI model.",
+            "Virtual cells are AI models that simulate how a living cell responds to drugs.",
+            "FDA clearance for AI therapies originating in China is rare."
+          ],
+          "key_stat": "First-in-human · FDA cleared"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "world",
+      "stories": [
+        {
+          "id": "world-1d4b1ce8a0",
+          "headline": "US rare earth stocks surge on report of China's broader export curbs",
+          "where": "US / China",
+          "hook": "MP Materials rose 10.4% and Critical Metals 35.7% on Wednesday after Reuters reported China is weighing broader rare earth export curbs.",
+          "points": [
+            "USA Rare Earth gained 23% and NioCorp 4.9%. Tighter Chinese supply could speed US mining and processing.",
+            "Beijing has not decided, and any curbs would depend on the US chip bill becoming law, Reuters says.",
+            "Despite the rally, MP Materials is down 11% this year, USA Rare Earth over 40%, and Critical Metals and NioCorp about 50%."
+          ],
+          "key_stat": "+35.7% · Critical Metals"
+        }
+      ],
+      "also": [
+        {
+          "id": "world-dca9fc8b1a",
+          "line": "Britain renewed calls to free Hong Kong tycoon Jimmy Lai, 79, a UK citizen serving 20 years, after reports of his hospitalisation; Hong Kong declined comment."
+        }
+      ]
+    },
+    {
+      "slug": "india",
+      "stories": [
+        {
+          "id": "india-c8e2cd03b3",
+          "headline": "India's AI-hardware exports double to $8.8 billion, but imports are six times larger",
+          "where": "India",
+          "hook": "India's exports of AI-enabling goods doubled to $8.8 billion in April-September, while imports rose 77.1% to $51.3 billion.",
+          "points": [
+            "The analysis covers 55 items on a WTO list. Computer parts led exports; processors and memories led imports.",
+            "Officials credit US demand for AI computing and companies sourcing beyond China.",
+            "AI goods rose to 3.4% of exports from 1.8%, and to 11.7% of imports from 7.7%. The US share of exports fell to 21.2% from 28.1%.",
+            "Machine parts exports jumped to $2.34 billion from $139.8 million."
+          ],
+          "key_stat": "$8.8B exports vs $51.3B imports"
+        },
+        {
+          "id": "world-1cd44f4be2",
+          "headline": "Indian paediatrician's campaign forces curbs on 'ORS' labels for sugary drinks",
+          "where": "India",
+          "hook": "After an eight-year campaign by Dr Sivaranjani Santosh, India's food regulator barred 'ORS' in names of drinks not meeting WHO standards.",
+          "points": [
+            "She found ORSL, a fruit drink, had almost 10 times the sugar of WHO-recommended ORS, which can worsen diarrhoea. At one point nearly 90% of parents she saw used such drinks.",
+            "A 14 October order withdrew permissions to use 'ORS' in brand names; a clarification the next day barred it in trademarks.",
+            "Kenvue, ORSL's maker, says it meets all standards and recommends only WHO-approved ORS.",
+            "She also fundraised for a rare-disease drug that costs about ₹250,000 a year compounded in the Netherlands, versus ₹13 lakh for the first month imported."
+          ],
+          "key_stat": "~10x · sugar vs WHO ORS"
+        }
+      ],
+      "also": [
+        {
+          "id": "beyond-your-beat-b6aa700563",
+          "line": "Reuters reports families are in prolonged distress as flooded tunnels hinder rescue after a deadly mine blast in India (source unreachable — headline only)."
+        },
+        {
+          "id": "beyond-your-beat-3d494cd784",
+          "line": "Dense fog cut visibility to 75 metres at Delhi airport on Wednesday, delaying flights and leaving passengers stranded inside aircraft for hours."
+        }
+      ]
+    },
+    {
+      "slug": "global-economics",
+      "stories": [],
+      "also": [
+        {
+          "id": "global-economics-ea462e162b",
+          "line": "Clint Eastwood, actor and Oscar-winning director of Unforgiven and Million Dollar Baby, died Tuesday at 96 on his California ranch, his family said."
+        }
+      ]
+    },
+    {
+      "slug": "science-mind",
+      "stories": [
+        {
+          "id": "science-mind-9cb8f6bb74",
+          "headline": "AI can detect signs of high blood pressure from a smartwatch",
+          "where": "Global",
+          "hook": "A Nature study reports AI can opportunistically detect signs of hypertension from signals on a consumer smartwatch (summary from limited source text).",
+          "points": [
+            "The paper is titled 'Opportunistically detecting signs of hypertension on a consumer smartwatch'.",
+            "The available text gives no results or numbers."
+          ],
+          "key_stat": "Nature · hypertension"
+        },
+        {
+          "id": "science-mind-575ac7f9c1",
+          "headline": "MIT finds the adult brain's cortex can learn from one experience",
+          "where": "US",
+          "hook": "MIT researchers found plateau potentials in mouse visual cortex neurons strengthen synapses in one shot, and blocking them stopped learning.",
+          "points": [
+            "The leading theory, spike timing-dependent plasticity, needs about 100 repetitions and precise timing not seen in awake animals.",
+            "Plateau signals lasting up to 1.5 seconds were seen only in the hippocampus before; here they were frequent in cortex layer 5.",
+            "Plateaus rose when mice learned a new reward link. Blocking them with optogenetics stopped new learning.",
+            "The team says it may inform cognitive disorders and more brain-like artificial networks."
+          ],
+          "key_stat": "Plateaus up to 1.5 s"
+        },
+        {
+          "id": "science-mind-4435d5e7e5",
+          "headline": "Nature reports transcontinental robotic telesurgery trial",
+          "where": "Global",
+          "hook": "A Nature paper reports an FDA-approved trial of robotic telesurgery across continents (summary from limited source text).",
+          "points": [
+            "The paper is titled 'Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial'.",
+            "The available text gives no results or numbers."
+          ],
+          "key_stat": "Nature · telesurgery"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "climate-energy",
+      "stories": [
+        {
+          "id": "climate-energy-248ccce750",
+          "headline": "Bernstein warns India's rooftop solar may slow after March 2027 subsidy ends",
+          "where": "India",
+          "hook": "Bernstein expects rooftop solar installations to hold or accelerate before PM Surya Ghar ends in March 2027, then risk slowing on tighter subsidy and billing.",
+          "points": [
+            "Subsidies and net metering give a payback of about two to three years in most states. Monthly additions more than doubled to 3.5 GW in November from 1.6 GW in October.",
+            "Bernstein expects a shift to net billing, where surplus power sold and grid power bought are priced differently. Daytime exchange prices are about ₹2 a unit and evening prices up to ₹10.",
+            "An extension may require battery storage, raising costs and payback periods.",
+            "Slower adoption would hurt domestic solar cell makers, since the scheme drives their demand. Mint could not verify the report."
+          ],
+          "key_stat": "3.5 GW · November additions"
+        },
+        {
+          "id": "climate-energy-57054b802b",
+          "headline": "IEEFA says India's standalone battery tenders risk a tariff race to the bottom",
+          "where": "India",
+          "hook": "Energy-Storage.News reports IEEFA warns India's standalone battery storage tenders risk a race to the bottom on tariffs (summary from limited source text).",
+          "points": [
+            "The article text could not be read; only the headline is available."
+          ],
+          "key_stat": "IEEFA · tariff warning"
+        }
+      ],
+      "also": [
+        {
+          "id": "climate-energy-d98aa20baa",
+          "line": "NaBFID raised a $1 billion Citi-led loan, backed by World Bank's MIGA, for about 2.4 GW of solar and 2.0 GWh of battery storage in India."
+        },
+        {
+          "id": "climate-energy-52bb242ec6",
+          "line": "India drew about $123 billion in renewable investment from 2021 to mid-2026, over 70% in solar, while 33.15 GW of awarded capacity awaits power sale agreements."
+        }
+      ]
+    },
+    {
+      "slug": "health-tech",
+      "stories": [
+        {
+          "id": "health-tech-10bfd2c0bf",
+          "headline": "US FDA proposes first major overhaul of clinical trial rules since 1987",
+          "where": "US",
+          "hook": "The US FDA proposed a rule revising sponsor and investigator duties for drug trials, updating regulations not significantly revised since 1987 (summary from limited source text).",
+          "points": [
+            "It would mandate risk-based quality management, drop Form 1572 and widen sponsor oversight of service providers.",
+            "A pilot pairs sponsors with institutions to speed first-in-human trials, under Operation TrialBlazer."
+          ],
+          "key_stat": "1987 · last major revision"
+        }
+      ],
+      "also": [
+        {
+          "id": "health-tech-5ad2fcd43b",
+          "line": "Financial Express headlines a 74% dependency in India's drug supply (source unreachable — headline only)."
+        }
+      ]
+    },
+    {
+      "slug": "agritech",
+      "stories": [],
+      "also": [
+        {
+          "id": "agritech-589e988e4d",
+          "line": "Trump signed the first US farm bill since 2018 as growers struggle with high costs (source unreachable — headline only)."
+        }
+      ]
+    },
+    {
+      "slug": "indian-startups",
+      "stories": [
+        {
+          "id": "indian-startups-859375741c",
+          "headline": "India's startups raised the same money in 2026 across 38% fewer deals",
+          "where": "India",
+          "hook": "Startups raised $11.9 billion across 1,623 rounds in 2026, against $11.8 billion across 2,609 rounds in 2025, Tracxn data shows.",
+          "points": [
+            "Investors are more selective, weighing retention and business models, and writing bigger initial cheques.",
+            "Early-stage funding led at 47% of capital, $5.5 billion, up nearly 15%, overtaking late-stage for the first time in six years. Late-stage slipped about 3% to $5.3 billion.",
+            "Seed funding fell nearly 31% to $1.1 billion.",
+            "More firms are listing instead of raising large private rounds."
+          ],
+          "key_stat": "$11.9B · 1,623 rounds"
+        },
+        {
+          "id": "indian-startups-55b755b991",
+          "headline": "Groww passes 5 crore demat accounts, holding over 20% of India's market",
+          "where": "India",
+          "hook": "Groww became India's first investing platform with 5 crore demat accounts, 20.48% of the country's 24.6 crore.",
+          "points": [
+            "It has 1.38 crore active NSE clients, 29.54% of the 4.69 crore total; Angel One has 69.98 lakh and Zerodha 67.75 lakh.",
+            "In Q2 FY27 Groww overtook Zerodha in futures and options, with 27.8% of transacting derivatives traders.",
+            "Customer assets passed ₹4 lakh crore, adding the last ₹1 lakh crore in eight months."
+          ],
+          "key_stat": "5 crore · demat accounts"
+        }
+      ],
+      "also": [
+        {
+          "id": "global-economics-54894159f4",
+          "line": "Electric cab startup Shoffr has reportedly stopped rides in Bengaluru and Delhi since early December amid a funding crunch, with refunds stuck and no official statement."
+        }
+      ]
+    },
+    {
+      "slug": "india-deep-tech",
+      "stories": [
+        {
+          "id": "india-deep-tech-939cc5ad71",
+          "headline": "Ex-HAL executive says excluding HAL from India's AMCA stealth jet is 'folly'",
+          "where": "India",
+          "hook": "Syam Nath, a recently retired HAL executive, says sidelining the state-run maker from AMCA design is a 'folly of the highest order'.",
+          "points": [
+            "HAL was eliminated from the Rs 15,000-crore prototype contest; Tata Advanced Systems, an L&T-led group and a Bharat Forge-led consortium remain. The Defence Secretary called it a technical miss.",
+            "He argues private firms lack aircraft design skill and says without HAL no AMCA may appear even by 2045; private firms can handle fabrication.",
+            "He says India's 2018 exit from the Indo-Russian fifth-generation fighter deal cost it 126 jets by around 2030.",
+            "He cites a 'pathetic shortage of manpower' at HAL, ADA and DRDO labs."
+          ],
+          "key_stat": "Rs 15,000 cr · AMCA contest"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "work-careers",
+      "stories": [
+        {
+          "id": "work-careers-87b2ff8cd6",
+          "headline": "India adds 135 new global capability centres in 2026, up from 100",
+          "where": "India",
+          "hook": "India saw 385 new GCC set-ups and expansions in 2026, up 74% from 221, including 135 greenfield centres versus 100 in 2025.",
+          "points": [
+            "Bengaluru, Hyderabad and Pune took 79% of additions; Tier-II cities only 4%. Expansions made up 65% of the total, expected to create 210,000 jobs.",
+            "The US was home to 83 of the 135 new centres.",
+            "Over 50 centres were carved out or taken over by IT firms, another 50 weigh outsourcing routine work, and fewer than 10 closed."
+          ],
+          "key_stat": "385 · additions, +74%"
+        },
+        {
+          "id": "work-careers-2c1aa5f0c7",
+          "headline": "IBM ends US visa sponsorship for most consulting roles; staff must relocate or leave by 31 December",
+          "where": "US / India",
+          "hook": "IBM's US consulting staff on sponsored visas or green cards face a 31 December deadline to relocate abroad or leave, after it stopped most sponsorship.",
+          "points": [
+            "Those who decline get three months' severance. IBM Consulting employs over 150,000 people globally and has not said how many are affected.",
+            "Of 1,278 non-US consulting vacancies listed on 19 November, 1,125 were in India. One employee estimated an up to 80% pay cut, which IBM has not verified.",
+            "Indians held 69.9% of approved H-1B petitions in FY2025.",
+            "US Vice President JD Vance praised the move, urging priority for American workers."
+          ],
+          "key_stat": "1,125 of 1,278 · overseas roles in India"
+        }
+      ],
+      "also": []
+    },
+    {
+      "slug": "rajasthan",
+      "stories": [
+        {
+          "id": "rajasthan-bcbaa8b5b9",
+          "headline": "Survey: Rajasthan's BJP government is the least popular of three BJP-ruled states",
+          "where": "Rajasthan",
+          "hook": "A CVoter survey puts Rajasthan's government satisfaction at minus 19, against minus 10 in Chhattisgarh and plus 9 in Madhya Pradesh.",
+          "points": [
+            "51% are completely dissatisfied with Chief Minister Bhajan Lal Sharma, the only one of the three above half.",
+            "Congress's Sachin Pilot leads chief minister preference at 32%, eight points ahead of Sharma and 16 ahead of Ashok Gehlot.",
+            "The survey covered 8,342 respondents, 3,439 in Rajasthan. Prices, income and unemployment make up 59% of concerns; 39% in Rajasthan expect living standards to worsen and 34% improve.",
+            "Narendra Modi still leads Rahul Gandhi as preferred PM in all three states, by 15 points in Rajasthan."
+          ],
+          "key_stat": "-19 · Rajasthan satisfaction balance"
+        }
+      ],
+      "also": [
+        {
+          "id": "rajasthan-4a44866058",
+          "line": "Rajasthan will get AI surveillance on 32 highway stretches covering 2,447 km under a ₹638 crore project."
+        }
+      ]
+    },
+    {
+      "slug": "sport",
+      "stories": [],
+      "also": [
+        {
+          "id": "sport-d9fd041ff7",
+          "line": "Shreyas Iyer will captain India in the three-match ODI series against Zimbabwe, replacing the absent regular captain Shubman Gill."
+        }
+      ]
+    }
+  ],
+  "opportunities": []
+}
