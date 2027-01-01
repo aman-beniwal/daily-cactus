@@ -160,8 +160,9 @@ jobs:
           DC_DRAFTS_DIR: trial/drafts
           DC_SELECTED_DIR: trial/feeds/selected
           DC_OUT_DIR: trial_site/trial/editions
-          EXISTING_EDITIONS_DIR: /nonexistent
-        run: python scripts/assemble_edition.py
+          EXISTING_EDITIONS_DIR: existing_editions/trial/editions   # v13: older trial papers are left alone
+          DATE_INPUT: ${{ github.event.inputs.date }}
+        run: python scripts/assemble_edition.py --force "${DATE_INPUT:-$(TZ=Asia/Kolkata date +%F)}"
 
       - name: Trial — deploy trial/ (keep_files; nothing else on the site changes)
         if: env.HAS_TOKEN == 'true' && env.MODE != 'live'

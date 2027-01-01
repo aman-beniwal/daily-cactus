@@ -208,7 +208,7 @@
     return `---\nkind: news\nfrom: daily-cactus\nid: ${q(s.id || c.fb)}\nedition: ${c.date}\nsaved_at: ${ist().slice(0, 19)}+05:30\n` +
       line("headline", s.headline) + line("source", s.source) + line("url", s.url) +
       line("section", SECTION_NAMES[slugFromId(s) || c.slug] || c.slug) + line("where", s.where) +
-      line("running_story", s.storyline && s.storyline.name) + line("key_stat", s.key_stat) + `---\n${body}\n`;
+      line("running_story", s.storyline && s.storyline.name) + line("running_story_id", s.storyline && s.storyline.id) + line("key_stat", s.key_stat) + `---\n${body}\n`;
   }
   window.daily.save = function (btn) {
     const card = window.daily.cards?.[btn.closest(".story")?.id], lab = btn.querySelector(".ib-lab");
