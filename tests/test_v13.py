@@ -315,6 +315,11 @@ def test_bing_queries_are_short_and_keep_the_second_half():
     assert ff.bing_queries(url) == ["(a OR b OR c OR d) India", "(e OR f OR g) India"]
 
 
+def test_site_query_keeps_the_section():
+    assert ff.site_query("https://theprint.in/category/defence/feed/") == "site:theprint.in defence"
+    assert ff.site_query("https://www.fiercebiotech.com/rss/xml") == "site:fiercebiotech.com"
+
+
 def test_google_breaker_rescue_and_repair(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(ff.time, "sleep", lambda s: None)

@@ -247,6 +247,16 @@ def bing_queries(url: str) -> list:
     return [f"({' OR '.join(alts[i:i + 4])}){m.group(2)}" for i in range(0, len(alts), 4)]
 
 
+def site_query(url: str) -> str:
+    """'site:theprint.in defence' for https://theprint.in/category/defence/feed/: the outlet,
+    plus the section word so two feeds of one outlet don't return the same stories."""
+    u = urllib.parse.urlsplit(url)
+    host = re.sub(r"^(www|feeds|rss|feed)\.", "", u.netloc.lower())
+    words = [w for w in re.findall(r"[a-z]{4,}", re.sub(r"\.\w+$", "", u.path.lower()))
+             if w not in {"feed", "feeds", "feeder", "default", "category", "section", "index", "atom", "news", "articles"}]
+    return f"site:{host}" + (f" {words[-1]}" if words else "")
+
+
 def bing_entries(queries: list, url: str, cutoff, pause: float = 1.0) -> list:
     """Entries from Bing News RSS. Links are the publisher's own; undated items are dropped."""
     out, seen = [], set()
@@ -348,7 +358,7 @@ def second_routes(jobs: list, previous: dict) -> None:
     for j in (j for j in jobs if failed(j)):
         j["first_status"] = j.get("first_status") or j["status"]
         queries = bing_queries(j["url"]) if is_google(j["url"]) \
-            else ["site:" + urllib.parse.urlsplit(j["url"]).netloc.replace("www.", "").replace("feeds.", "")]
+            else [site_query(j["url"])]
         got = bing_entries(queries, j["url"], j["cutoff"])
         if got:
             j.update(entries=got, status="ok", route="bing")

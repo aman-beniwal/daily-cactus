@@ -22,20 +22,12 @@ LOOKBACK, BAD_DAYS, PAUSE_DAYS, FRESH = 10, 7, 30, 3
 BAD = ("refused", "timeout", "error", "bad_xml", "empty")
 
 
-def outlet(url: str) -> str:
-    host = urllib.parse.urlsplit(url).netloc.lower()
-    for p in ("www.", "feeds.", "rss.", "feed."):
-        host = host.removeprefix(p)
-    return host
-
-
 def routes(url: str) -> list:
-    site = outlet(url)
-    days = 7
+    site = ff.site_query(url)
     return [{"browser": True},
             {"use": "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-                {"q": f"site:{site} when:{days}d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})},
-            {"use": f"bing:site:{site}"}]
+                {"q": f"{site} when:7d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})},
+            {"use": f"bing:{site}"}]
 
 
 def works(job: dict, fix: dict, pause: float = 3.0) -> bool:

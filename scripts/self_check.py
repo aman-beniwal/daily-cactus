@@ -145,6 +145,9 @@ def main():
     if not (editions / f"{date}.json").exists() or any(r["date"] == date for r in rows):
         print(f"{date}: no paper, or already checked")
         return
+    if "storylines_mode" not in _json(ROOT / "selections" / f"{date}.json"):
+        print(f"{date}: made before v13, not judged by its rules")
+        return
     row, like = check(date, editions, quality=_json(editions.parent / "quality" / f"{date}.json"),
                       now_ist=now.strftime("%H:%M") if date == now.date().isoformat() else "")
     rows.append(row)
