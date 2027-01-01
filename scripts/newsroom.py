@@ -52,6 +52,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import editorial as ed
 import storylines as sl
+import tuning
 import storymatch as sm
 from storylines import same_pattern
 
@@ -96,9 +97,9 @@ MAX_OPPS = 0         # v12 (30 Nov 2026): Opportunities & Events left the paper 
 TECH_FAMILY = ed.TECH_FAMILY
 TECH_SHARE = 0.33
 # v13 (Jan 2027): stories ABOUT AI or chips, in any section, at most this share of cards.
-AI_TOPIC_SHARE = 0.25
+AI_TOPIC_SHARE = tuning.get("ai_share")          # 0.25
 MIN_FULL_CARDS = 24   # below this the paper is topped up from the editor's own `reserve`
-RAJ_BAR = 6.5         # local news rarely reaches 8: Scale is low by nature
+RAJ_BAR = tuning.get("rajasthan_bar")   # 6.5: local news rarely reaches 8: Scale is low by nature
 FLOORS = (({"india"}, 4), ({"world"}, 3), ({"science-mind"}, 1), ({"sport", "other-interests"}, 1), ({"rajasthan"}, 1))
 
 
@@ -300,12 +301,14 @@ def recent_front(date: str, days: int = 3) -> list:
     return out
 
 
-def editor_input(digest: dict, memory: dict | None = None) -> str:
+def editor_input(digest: dict, memory: dict | None = None, reader: str = "") -> str:
     """memory (v13): the story memory; None = STORYLINES off, the old two blocks."""
     parts = [f"DATE: {digest.get('date')}"]
     block = sl.memory_block(memory) if memory else ""
     if block:
         parts.append(block)
+    if reader:
+        parts.append(reader)             # v13, private: never printed or saved
     leads = [] if block else recent_leads()
     if leads:
         parts.append("LEADS OF THE LAST 7 DAYS (do not repeat without a new fact):\n" + "\n".join(leads))
@@ -425,7 +428,8 @@ def validate_selection(sel: dict, digest: dict, memory: dict | None = None, mode
         cards = [{"id": i, "place": pl, "lines": {tags[i]["id"]} if (tags.get(i) or {}).get("id") else set(),
                   "score": scores.get(i) or []}
                  for pl, ids in (("lead", [lead]), ("front", front), ("section", in_secs)) for i in ids]
-        held = sl.hold_back(cards, sl.shown_map(memory), len((memory or {}).get("papers") or []))
+        held = sl.hold_back(cards, sl.shown_map(memory), len((memory or {}).get("papers") or []),
+                            rest=(2, tuning.get("rest_papers")), rest_novelty=tuning.get("rest_novelty"))
         if len(held) > sl.MAX_HELD:
             print(f"  WARNING: {len(held)} cards on running stories; holding only the {sl.MAX_HELD} weakest")
             held = {i: held[i] for i in sorted(held, key=comp)[:sl.MAX_HELD]}
@@ -495,7 +499,7 @@ def validate_selection(sel: dict, digest: dict, memory: dict | None = None, mode
     longform = [i for i in (sel.get("longform") or []) if ok(i)][:2]
     out = sm.unique_selection({"date": digest.get("date"), "lead": lead, "frontpage": front, "sections": sections,
             "opportunities": opps, "longform": longform,
-            "seen": {i: s["seen"] for sec in digest.get("sections", []) for s in sec.get("stories", [])
+            "seen": {s["id"]: s["seen"] for sec in digest.get("sections", []) for s in sec.get("stories", [])
                      if s.get("seen")},
             "opp_when": {i: whens[i] for i in opps if i in whens},
             "lead_reason": sel.get("lead_reason", ""), "lead_contenders": sel.get("lead_contenders", []),
@@ -504,7 +508,7 @@ def validate_selection(sel: dict, digest: dict, memory: dict | None = None, mode
             "_scores": {i: comp(i) for i in known}, "_section_of": known, "_about_ai": sorted(about_ai),
             "_cands": {s["id"]: {k: s.get(k) for k in ("title", "teaser", "summary")}
                        for sec in digest.get("sections", []) for s in sec.get("stories", [])},
-            "_busy": [k for k in ((memory or {}).get("stories") or {}) if sl.is_resting(memory, k)]}, digest)
+            "_busy": [k for k in ((memory or {}).get("stories") or {}) if sl.is_resting(memory, k, (2, tuning.get("rest_papers")))]}, digest)
     # Rajasthan floor: the best-scored local story, if the editor picked none
     if "rajasthan" not in {known[i] for i in placed_cards(out)}:
         local = [i for i in known if known[i] == "rajasthan" and comp(i) >= RAJ_BAR and i not in seen_ids
@@ -955,7 +959,7 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
 
 _AI_RX = ed.AI_TOPIC_RX   # v13: shared with the topic cap and the monthly check
 MAX_PATTERNS, MAX_AI_PATTERNS, MAX_UPDATES, MAX_TAKEAWAYS = 3, 1, 2, 3   # v12.1: takeaways back, 0-3, only important ones
-THREAD_COOLDOWN_DAYS = 3   # v13 (was 2): a thread shown as an item rests this many days before it can return
+THREAD_COOLDOWN_DAYS = tuning.get("undercurrents_rest")   # v13 (was 2): a thread shown as an item rests this many days before it can return
 
 
 def _headline_key(h: str) -> str:
@@ -1340,9 +1344,14 @@ def main():
             mode = "off"
     print(f"  story memory: {mode}" + (f", {len(memory['cards'])} cards, {len(memory['stories'])} running stories" if memory else ""))
 
+    # v13 reading signals from the private mailbox. Say nothing about them: this log is public.
+    import reader_signals
+    reader = reader_signals.hint(os.environ.get("INBOX_DIR") or ROOT / ".inbox",
+                                 os.environ.get("EDITIONS_DIR") or ROOT / "existing_editions" / "editions", date)
+
     # 1 — page-one meeting
     try:
-        raw = call_with_retry("editor", (PROMPTS / "editor.md").read_text(), editor_input(digest, memory),
+        raw = call_with_retry("editor", (PROMPTS / "editor.md").read_text(), editor_input(digest, memory, reader),
                               a.editor_model, a.editor_effort, date=date)
     except Exception as ex:                                      # noqa: BLE001
         no_paper(date, "editor", ex)

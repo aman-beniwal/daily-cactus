@@ -48,11 +48,17 @@ jobs:
           MONTH: ${{ github.event.inputs.month }}
         run: python3 scripts/monthly_check.py $MONTH
 
+      - name: Adjust at most one setting, inside fixed limits (v13, scripts/tuning.py)
+        env:
+          MONTH: ${{ steps.check.outputs.month }}
+        run: python3 scripts/tuning.py "$MONTH"
+
       - name: Commit the report
         run: |
           git config user.name  "Daily Cactus Bot"
           git config user.email "bot@dailycactus.local"
           git add reports/monthly
+          for f in feeds/tuning.json docs/TUNING_LOG.md; do [ -f "$f" ] && git add "$f"; done
           git diff --staged --quiet || git commit -m "Monthly self-check ${{ steps.check.outputs.month }}"
           git push
 

@@ -163,3 +163,69 @@ jobs:
           git add editions/index.json
           git diff --staged --quiet || git commit -m "Update editions manifest"
           git push
+
+  check:
+    # v13: the paper checks itself (scripts/self_check.py, code only). One line a day in
+    # feeds/checks.jsonl; the "Paper health" issue opens when a check keeps failing.
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: existing_editions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check today's paper
+        run: python scripts/self_check.py
+      - name: Paper health issue
+        if: hashFiles('paper_health_state.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/rolling_issue.py paper_health_state.json
+      - name: Keep the numbers
+        if: hashFiles('paper_health_state.json') != ''
+        run: |
+          git config user.name  "Daily Cactus Bot"
+          git config user.email "bot@dailycactus.local"
+          git add feeds/checks.jsonl
+          git diff --staged --quiet && exit 0
+          git commit -m "Self-check $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+
+  mailbox:
+    # v13: the reader's monthly note (days read, late, missed), written inside the private
+    # mailbox. Skipped until the secrets exist. Prints nothing about the reader.
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      HAS_INBOX: ${{ secrets.INBOX_TOKEN != '' && secrets.INBOX_REPO != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_INBOX == 'true'
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        if: env.HAS_INBOX == 'true'
+        with:
+          ref: gh-pages
+          path: existing_editions
+          sparse-checkout: editions
+      - name: Monthly note
+        if: env.HAS_INBOX == 'true'
+        continue-on-error: true
+        env:
+          INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
+          INBOX_REPO: ${{ secrets.INBOX_REPO }}
+        run: |
+          auth="http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$INBOX_TOKEN" | base64 -w0)"
+          git -c credential.helper= -c "$auth" clone -q --depth 1 "https://github.com/$INBOX_REPO.git" .inbox 2>/dev/null || { echo "mailbox not available"; exit 0; }
+          python scripts/reader_signals.py
+          cd .inbox
+          git config user.name "Daily Cactus Bot"; git config user.email "bot@dailycactus.local"
+          git add notes 2>/dev/null || exit 0
+          git diff --staged --quiet || { git commit -q -m "Monthly note" && git -c credential.helper= -c "$auth" push -q 2>/dev/null; } || true

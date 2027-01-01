@@ -1,4 +1,4 @@
-# The Daily Cactus 🌵 — operational guide (v12, Nov 2026)
+# The Daily Cactus 🌵 — operational guide (v13, Jan 2027)
 
 A self-updating personal morning newspaper for one reader (Aman, Jaipur).
 GitHub Actions fetch and rank the news; two plain Claude calls on the owner's
@@ -7,7 +7,7 @@ to GitHub Pages. No laptop, no agent loop.
 
 > Humans: start with `HANDBOOK.md` (setup, operations, security, status).
 > Editorial evidence: `EDITORIAL_STANDARDS.md`. Undercurrents rules: `docs/UNDERCURRENTS.md`.
-> Plans: `docs/V9_PLAN.md`, `docs/V10_PLAN.md`, `docs/V11_THREADS_PLAN.md`, `docs/V12_PLAN.md`.
+> Plans: `docs/V9_PLAN.md`, `docs/V10_PLAN.md`, `docs/V11_THREADS_PLAN.md`, `docs/V12_PLAN.md`, `docs/V13_PLAN.md`.
 > History (routine era, v1-v7): `docs/archive/` — not how the system runs now.
 > The GitHub repo is the source of truth. The Mac folder is a git clone of it:
 > `git pull` before working, push from it when done. Never copy files in by hand.
@@ -54,7 +54,7 @@ publish.yml -> assemble_edition.py (guardrails, duplicate guard, grounding check
 
 ## Settings (repo variables)
 `NEWSROOM_MODE` (live|trial) · `EDITOR_MODEL` / `WRITER_MODEL` · `EDITOR_EFFORT` /
-`WRITER_EFFORT` · `TOKEN_SET_ON`. Defaults live in `scripts/newsroom.py`.
+`WRITER_EFFORT` · `TOKEN_SET_ON` · `STORYLINES` (auto|off|shadow|on). Defaults live in `scripts/newsroom.py`.
 
 ## Feedback loop
 Page 👍/👎 -> "send to GitHub" -> a "feedback batch" issue -> weekly `taste.yml`
@@ -82,3 +82,8 @@ stories, none repeated within 3 papers (`drop_repeat_takeaways`). Sundays get "T
 "The Month") from one optional extra call (`add_recap`, `prompts/recap.md`); it must never block the
 paper. Monthly scorecard: `scripts/monthly_check.py` via `monthly.yml` on the 1st (no model calls);
 deep review by hand per `docs/MONTHLY_REVIEW.md`. HANDBOOK section 15.
+**v13 (1 Jan 2027, `docs/V13_PLAN.md`, HANDBOOK section 17):** story memory (`storylines.py`, variable `STORYLINES`):
+one card a day per running story, the rest as "Still running" lines; only same-link cards are ever deleted; AI/chips by
+topic at most 25% of cards (code); empty places filled only from the editor's `reserve`. Sources repair themselves
+(`fetch_feeds.py`, rescue job, `source_doctor.py`); "Source health" and "Paper health" issues open and close themselves.
+Reader data (saves, votes, days read, reading time) lives in a PRIVATE mailbox repo: never print, commit or name it here.

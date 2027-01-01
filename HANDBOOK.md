@@ -386,3 +386,30 @@ in Claude Duet. Fixed the same day: the weekly-limit message is now recognised,
 the token-spike alarm ignores 0-token failed runs and Duet runs, and the watchdog
 no longer checks tomorrow's paper after midnight.
 
+
+## 17. v13: fewer repeats, sources that repair themselves, a paper that learns (1 Jan 2027)
+
+Plan and evidence: `docs/V13_PLAN.md`. Tests: `tests/test_v13.py`; page: `tests/browser/inbox.test.js` (by hand).
+
+- **Repeats.** Only a card with the *same link* is deleted now; look-alikes are kept and logged. The editor gets
+  **story memory** (`scripts/storylines.py`): every card of the last 14 papers, grouped into running stories, and
+  tags each pick `new` / `next` / `same`. Code allows one card a day per running story, rests a story after cards in
+  2 of 3 papers, and prints the rest as "Still running" lines. Switch: repo variable `STORYLINES` = `auto` (default:
+  only logs until two papers are tagged well, then turns itself on) | `off` | `shadow` | `on`.
+- **Mix.** Stories about AI or chips, in any section: a quarter of cards at most. Gaps are filled from the editor's own
+  `reserve`, thin sections first. The editor sees the whole Rajasthan list. Undercurrents: 3 items, 1 on AI, 3-day rest.
+- **Facts.** A thin lead gets a second outlet's report. Studies over 120 days old say so (Crossref date).
+- **Sources.** Retry, then Bing, then yesterday's unprinted headlines. If Google refuses a machine or 15% of feeds fail,
+  the `rescue` job refetches them on a fresh one. Log: `feeds/source_health.jsonl`. Saturdays: `source-doctor.yml`
+  looks for lasting routes (`feeds/source_overrides.json`). Test it: run "Fetch RSS Feeds" with `test_refusal`.
+- **Alarms.** Two issues that open, edit and close themselves: "Source health" and "Paper health"
+  (`scripts/self_check.py`, numbers in `feeds/checks.jsonl`). One email per problem.
+- **Private mailbox** (`site/inbox.js`): Save button, days read and missed, votes, reading time. Connect a device at
+  `?connect` with a private repo's name and a token that reaches only that repo. Without it everything stays on the device.
+  For the pipeline: secrets `INBOX_TOKEN` and `INBOX_REPO`. **Never print, commit or name anything from it: this repo is public.**
+- **Learning.** `scripts/reader_signals.py` gives the editor a private tie-breaker hint after 14 opened papers
+  (votes count from 3). `scripts/tuning.py` may change one of four settings a month inside fixed limits and undoes it
+  if it did not help (`docs/TUNING_LOG.md`). The AI share never moves by itself.
+- **Different from the plan:** look-alike alarms use the same-link rule only; suggestions of new outlets and the plan's
+  per-feed `alt:` address were not built (the doctor's routes cover the second).
+- **Undo:** `STORYLINES=off`; empty `source_overrides.json`; delete `feeds/tuning.json`; delete the mailbox token.

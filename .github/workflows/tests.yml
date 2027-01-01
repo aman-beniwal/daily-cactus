@@ -15,7 +15,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,3 +24,8 @@ jobs:
       - run: pip install --prefer-binary feedparser pyyaml trafilatura readability-lxml certifi pytest
       - run: python -m pytest -q tests
       - run: python tests/test_pipeline.py
+      - name: Checks that need the open internet (branches only, prints, never fails)
+        if: github.ref != 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python tests/runner_probe.py

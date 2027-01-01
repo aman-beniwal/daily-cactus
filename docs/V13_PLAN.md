@@ -1,6 +1,6 @@
 # V13 plan: fewer repeats, sources that repair themselves, a paper that learns
 
-1 January 2027. **Plan only: nothing in here is built yet.**
+1 January 2027. **Built the same day** (all phases except 6.4, which is off by decision). How it runs now: HANDBOOK section 17. Differences from this plan are listed there.
 Sections 1-3 and 7 are for Aman. The rest is for the agent that builds it.
 
 ## 1. What changes for the reader
@@ -123,11 +123,11 @@ Build Phase 0 of docs/V13_PLAN.md and nothing else. Read CLAUDE.md and sections 
 
 ### Phase 0: safety, footer, votes (small)
 
-- [ ] **0.1** `publish.yml`: remove `'claude/**'` and `'gemini/**'` from `on.push.branches`. The newsroom already publishes by dispatching on `main`, so nothing depends on them.
-- [ ] **0.2** `tests.yml`: run on pushes to `main` and `claude/**`, install `pytest`, run `python -m pytest -q tests`. Today CI runs one file of five.
-- [ ] **0.3** `publish.yml`, step "Assemble edition(s)": add `DC_QUALITY_DIR: site/quality` to its `env`. Until now the daily quality file was written and then lost with the machine; this keeps it on `gh-pages`.
-- [ ] **0.4** `fetch.yml`: delete the "Fetch opportunities" step. Nothing has used its output since v12. Keep the script and the JSON file.
-- [ ] **0.5** Footer.
+- [x] **0.1** `publish.yml`: remove `'claude/**'` and `'gemini/**'` from `on.push.branches`. The newsroom already publishes by dispatching on `main`, so nothing depends on them.
+- [x] **0.2** `tests.yml`: run on pushes to `main` and `claude/**`, install `pytest`, run `python -m pytest -q tests`. Today CI runs one file of five.
+- [x] **0.3** `publish.yml`, step "Assemble edition(s)": add `DC_QUALITY_DIR: site/quality` to its `env`. Until now the daily quality file was written and then lost with the machine; this keeps it on `gh-pages`.
+- [x] **0.4** `fetch.yml`: delete the "Fetch opportunities" step. Nothing has used its output since v12. Keep the script and the JSON file.
+- [x] **0.5** Footer.
   - `build_digest.build_colophon`: `"{ok} sources read"`; when `ok / total < 0.9`, `"{ok} of {total} sources read, the rest could not be reached"`.
   - `site/app.js`, `#colophon`: drop "assembled by hand every morning", add "picked and written by AI, checked by code". Old papers store the old wording, so translate it on the way out and join only the non-empty parts:
 
@@ -137,30 +137,30 @@ Build Phase 0 of docs/V13_PLAN.md and nothing else. Read CLAUDE.md and sections 
       return m ? `${m[2]} sources read` : (c || "");
     }
     ```
-- [ ] **0.6** Votes that arrive. Issues [#66](https://github.com/aman-beniwal/daily-cactus/issues/66) and [#67](https://github.com/aman-beniwal/daily-cactus/issues/67) hold no votes: 37 votes make a link of about 9,700 characters, the limit in the code is 6,000, so the page sent only "Paste the copied votes here".
+- [x] **0.6** Votes that arrive. Issues [#66](https://github.com/aman-beniwal/daily-cactus/issues/66) and [#67](https://github.com/aman-beniwal/daily-cactus/issues/67) hold no votes: 37 votes make a link of about 9,700 characters, the limit in the code is 6,000, so the page sent only "Paste the copied votes here".
   - `exportVotes`: send `{"v":2,"up":[ids],"down":[ids]}`. 37 votes become about 1,500 characters and 150 still fit; above 150 send the newest 150. Wait for the clipboard write before leaving the page on phones.
   - `taste.yml`: accept the new shape and the old array, and only from issues whose `user.login` is the repo owner.
   - `fold_taste.py`: take headlines from the printed paper, never from the issue text. A vote id is `<date>/<section>/<tag>`, where the tag is `lead`, `fpN` (front page, counted from 1) or a number (the section's story, counted from 0). All 17 past votes resolve this way. Check out the `gh-pages` editions in `taste.yml` the way `monthly.yml` does.
   - Count one vote per story id, newest wins. The new shape carries no time, so the ledger's present match on id plus time would count old votes twice. Sort the "recently liked" examples by paper date.
   - An owner's batch with no votes in it gets a comment saying the votes are still on the device and to press send again, then is closed. Today it sits open with no sign that anything is wrong.
-- [ ] **0.7** Remove advice from the old routine era ("re-paste ROUTINE_PROMPT_B.md") in `assemble_edition.py` and `publish.yml`; say "the writer returned cards without hook/points, see the newsroom log".
-- [ ] **0.8** Tests in `tests/test_v13.py`: footer text (normal and thin day), 37 and 150 vote batches under 6,000 characters, a batch from someone else ignored, the same vote sent twice counted once, a vote resolved to the right printed headline.
+- [x] **0.7** Remove advice from the old routine era ("re-paste ROUTINE_PROMPT_B.md") in `assemble_edition.py` and `publish.yml`; say "the writer returned cards without hook/points, see the newsroom log".
+- [x] **0.8** Tests in `tests/test_v13.py`: footer text (normal and thin day), 37 and 150 vote batches under 6,000 characters, a batch from someone else ignored, the same vote sent twice counted once, a vote resolved to the right printed headline.
 
 **Checks:** a push that touches `site/` on the branch starts no "Publish Daily Cactus" run · CI shows every test file · footer right on old and new papers · the morning after merging, `quality/<date>.json` is on `gh-pages`.
-**Then tell Aman:** press "send to GitHub" once more on the device that holds the 37 votes (and do not press "clear" before that).
+**Note:** the 37 votes of December were cleared from the device before this was built, so they are lost.
 **Undo:** revert the merge.
 
 ### Phase 1: stop deleting real news (small)
 
 *Why:* the last step deletes any card that resembles one from the past week. On 11 December the reader had "Gukesh cuts the lead to 6-5" and never got the card saying he lost the title.
 
-- [ ] **1.1** `storymatch.filter_repeats`: delete a card only when its **link** was already printed in the last 7 days. Anything else stays, and goes in a `lookalikes` list for the quality file. `RecentMemory.check` already finds same-link matches first: add `'same_url': True` to that result and test for it.
-- [ ] **1.2** One-liners without a card beside them. In `assemble_one`, `if not stories: continue` throws away the section's one-liners. Keep the section when it has either, and after the duplicate and repeat checks drop sections left with neither. `site/app.js` already leaves sections without cards out of the menu and the page: print their lines together after the last section in one "In brief" block, each line starting with its section name in bold. Do not give the block the class `sec-head`; the menu counts those.
-- [ ] **1.3** No more blind swaps. Two places fill a gap with the best-scored leftover of the same section. In December that swapped 33 cards, and 9 of the swaps printed one story twice in the same paper.
+- [x] **1.1** `storymatch.filter_repeats`: delete a card only when its **link** was already printed in the last 7 days. Anything else stays, and goes in a `lookalikes` list for the quality file. `RecentMemory.check` already finds same-link matches first: add `'same_url': True` to that result and test for it.
+- [x] **1.2** One-liners without a card beside them. In `assemble_one`, `if not stories: continue` throws away the section's one-liners. Keep the section when it has either, and after the duplicate and repeat checks drop sections left with neither. `site/app.js` already leaves sections without cards out of the menu and the page: print their lines together after the last section in one "In brief" block, each line starting with its section name in bold. Do not give the block the class `sec-head`; the menu counts those.
+- [x] **1.3** No more blind swaps. Two places fill a gap with the best-scored leftover of the same section. In December that swapped 33 cards, and 9 of the swaps printed one story twice in the same paper.
   - `storymatch.unique_selection` (`take`): drop the duplicate and add nothing. Two tests assert the old behaviour, `test_backfill_and_fallback_remove_reworded_story` and `test_fallback_front_backfill_uses_best_section_score`: update them.
   - `newsroom.replace_unreadable_cards` (`backfill`): draw only from `sel.get("reserve", [])`, which stays empty until Phase 2. Keep its text fetch, readability and same-story checks. Put the replacement in its **own** section, not in the gap it fills.
   - No replacement: the unreadable story becomes a one-liner in its own section. Front-page stories too: today one that cannot be read or swapped disappears without a trace.
-- [ ] **1.4** Tests: look-alike kept, same link dropped, lead never removed for a look-alike, one-liner-only section survives assembly, no swap without a reserve, an unreadable front-page story becomes a one-liner.
+- [x] **1.4** Tests: look-alike kept, same link dropped, lead never removed for a look-alike, one-liner-only section survives assembly, no swap without a reserve, an unreadable front-page story becomes a one-liner.
 
 **Check by replay** (about 4 seconds, no model calls; needs `feeds/refs/2026-12-17.json`, so before mid-January):
 
@@ -194,16 +194,16 @@ grep -c "storymatch repeat" /tmp/v13/log.txt
 
 Together: running-story cards fall from 7.0 to 3.7 a paper, 27% to 14% of all cards.
 
-- [ ] **2.1 `scripts/storylines.py`** (new, no network, no model).
+- [x] **2.1 `scripts/storylines.py`** (new, no network, no model).
   - `memory(date, editions_dir, drafts_dir, selections_dir, seed, days=14)`: every printed full card of the last 14 papers, each joined to its tag in `selections/<date>.json`, else in the seed. Use the draft only for a day that is not on `gh-pages` yet, as `assemble_edition.published_memory` does.
   - `memory_block(mem)`: text for the editor. Running stories first, newest first: `id | name | covers | not | cards in 14 days | last printed`, then its headlines with dates. Then the one-off cards, one line each, `LEAD` marked. A running story with no card in 14 days drops out by itself.
   - `hold_back(...)`: copy it from `docs/v13/backtest.py` and keep the two in step.
   - New names: mint a short id; attach to an existing story when `same_pattern` says the names match, and treat two matching new names in one paper as one story. Move `same_pattern` and `_pat_key` here and import them back into `newsroom.py`, so the two files do not import each other. Refuse names that are only a beat ("AI", "India", "Economy").
   - Fuse: if the rules want to hold more than 8 cards, hold the 8 lowest-scored and log a warning.
-- [ ] **2.2 Seed.** `docs/v13/storylines_seed.json` has December's eight running stories, sorted by hand (210 card ids). Just before going live, copy it to `feeds/storylines_seed.json` and sort the last 14 printed papers into it yourself, adding new running stories you find. Same format.
-- [ ] **2.3 Editor input.** In `editor_input`, replace the two blocks "LEADS OF THE LAST 7 DAYS" and "FRONT PAGES OF THE LAST 3 DAYS" with the memory block.
-- [ ] **2.4 Show look-alikes instead of dropping them.** `build_digest.shortlist_section` drops any candidate that resembles a printed card, and takes 4 points off follow-ups, which buries them: in the December replay 37 were labelled and none reached the editor. Big stories usually get through in another outlet's version. Smaller ones do not: SEBI's decision on small IPOs (24 December) and Canada's new spy service (11 December, matched to a trade-deal card) never reached the editor. New behaviour: same link or same title is still dropped. Look-alikes and follow-ups skip the normal quota and the penalty, and are added after the section's regular candidates with `seen` set: at most 4 a section, best score first, teaser cut to 150 characters. About 18 lines a day. Raise `TOKEN_BUDGET_CHARS` to 130,000 (trap 13; no model reads `digest.json` any more), and skip these entries in `enrich_sections`, which has a fixed time budget.
-- [ ] **2.5 `prompts/editor.md`.** In the intro, replace the sentence about leads and front pages with "Above the candidates: STORY MEMORY, every card printed in the last 14 papers, grouped into running stories." Replace the bullet "No storyline on autopilot" and the "last 3 front pages" wording under Novelty so they point to STORY MEMORY. In the last line, add: "Among `SEEN` candidates score only those you would consider; always score what you pick." Insert before `## Output`:
+- [x] **2.2 Seed.** `docs/v13/storylines_seed.json` has December's eight running stories, sorted by hand (210 card ids). Just before going live, copy it to `feeds/storylines_seed.json` and sort the last 14 printed papers into it yourself, adding new running stories you find. Same format.
+- [x] **2.3 Editor input.** In `editor_input`, replace the two blocks "LEADS OF THE LAST 7 DAYS" and "FRONT PAGES OF THE LAST 3 DAYS" with the memory block.
+- [x] **2.4 Show look-alikes instead of dropping them.** `build_digest.shortlist_section` drops any candidate that resembles a printed card, and takes 4 points off follow-ups, which buries them: in the December replay 37 were labelled and none reached the editor. Big stories usually get through in another outlet's version. Smaller ones do not: SEBI's decision on small IPOs (24 December) and Canada's new spy service (11 December, matched to a trade-deal card) never reached the editor. New behaviour: same link or same title is still dropped. Look-alikes and follow-ups skip the normal quota and the penalty, and are added after the section's regular candidates with `seen` set: at most 4 a section, best score first, teaser cut to 150 characters. About 18 lines a day. Raise `TOKEN_BUDGET_CHARS` to 130,000 (trap 13; no model reads `digest.json` any more), and skip these entries in `enrich_sections`, which has a fixed time budget.
+- [x] **2.5 `prompts/editor.md`.** In the intro, replace the sentence about leads and front pages with "Above the candidates: STORY MEMORY, every card printed in the last 14 papers, grouped into running stories." Replace the bullet "No storyline on autopilot" and the "last 3 front pages" wording under Novelty so they point to STORY MEMORY. In the last line, add: "Among `SEEN` candidates score only those you would consider; always score what you pick." Insert before `## Output`:
 
   ```text
   ## Step 3 - tag every card you picked, and every reserve
@@ -219,14 +219,14 @@ Together: running-story cards fall from 7.0 to 3.7 a paper, 27% to 14% of all ca
   ```
 
   Add `"story": {"<id>": [...]}` and `"reserve": ["<id>", ...]` to the output example.
-- [ ] **2.6 `validate_selection`.** After the sections are built and before the breadth cap: drop `same` picks and `SEEN` picks without a `next` tag (if that is the lead, take the next contender that is clean); run `hold_back`; move held ids to `sel["running"]`. After the caps, refill to `MIN_FULL_CARDS` from `reserve`: composite 8+, not the same story as a placed card (`sm.same_story`), each into its own section. Take used ids out of `reserve`; `replace_unreadable_cards` draws from what is left and then refills once more the same way, with readable stories only. Save `story`, `reserve`, `running` and a short `held_log` in `selections/<date>.json`. Save each tag with its final story id and name, not the raw "NEW: ...": tomorrow's memory reads this file. **A missing or odd tag only logs a warning**; it must never stop the paper. `code_ranked_selection` has no tags and must still work.
-- [ ] **2.7 "Still running" strip.** `fetch_selected.collect_ids`: treat `running` ids like one-liners (snippet only). `writer_input`: a block `RUNNING (one line only)`. `prompts/writer.md`: "Return these in `running`: [{"id", "line"}]. At most 22 words: only what is new today, who did it, and its number. No background." `validate_draft`: accept those ids only in `running` and as Undercurrents evidence, never as cards; attach the story's name; keep one line per running story (best score first, 5 at most); drop a line that today's Undercurrents already uses as evidence. `assemble_edition`: add `running: [{story, line, source, url}]`, link and source from refs. `site/app.js`: one strip after the front page, styled like `.alsotop`.
-- [ ] **2.8 "Update" chip and story name.** For a printed card tagged `next`, set `badge` to "Update" if it has none. Give every tagged card `storyline: {id, name}`, set in `validate_draft` and passed through `build_story`: the Save button (5.6) needs it.
-- [ ] **2.9 Switch.** `STORYLINES`, a repo variable (Settings, Secrets and variables, Actions, Variables) passed in by `newsroom.yml`. Default `shadow`.
+- [x] **2.6 `validate_selection`.** After the sections are built and before the breadth cap: drop `same` picks and `SEEN` picks without a `next` tag (if that is the lead, take the next contender that is clean); run `hold_back`; move held ids to `sel["running"]`. After the caps, refill to `MIN_FULL_CARDS` from `reserve`: composite 8+, not the same story as a placed card (`sm.same_story`), each into its own section. Take used ids out of `reserve`; `replace_unreadable_cards` draws from what is left and then refills once more the same way, with readable stories only. Save `story`, `reserve`, `running` and a short `held_log` in `selections/<date>.json`. Save each tag with its final story id and name, not the raw "NEW: ...": tomorrow's memory reads this file. **A missing or odd tag only logs a warning**; it must never stop the paper. `code_ranked_selection` has no tags and must still work.
+- [x] **2.7 "Still running" strip.** `fetch_selected.collect_ids`: treat `running` ids like one-liners (snippet only). `writer_input`: a block `RUNNING (one line only)`. `prompts/writer.md`: "Return these in `running`: [{"id", "line"}]. At most 22 words: only what is new today, who did it, and its number. No background." `validate_draft`: accept those ids only in `running` and as Undercurrents evidence, never as cards; attach the story's name; keep one line per running story (best score first, 5 at most); drop a line that today's Undercurrents already uses as evidence. `assemble_edition`: add `running: [{story, line, source, url}]`, link and source from refs. `site/app.js`: one strip after the front page, styled like `.alsotop`.
+- [x] **2.8 "Update" chip and story name.** For a printed card tagged `next`, set `badge` to "Update" if it has none. Give every tagged card `storyline: {id, name}`, set in `validate_draft` and passed through `build_story`: the Save button (5.6) needs it.
+- [x] **2.9 Switch.** `STORYLINES`, a repo variable (Settings, Secrets and variables, Actions, Variables) passed in by `newsroom.yml`. Default `shadow`.
   - `off`: the editor gets the two old blocks and no `SEEN` candidates; tags are ignored.
   - `shadow`: the editor gets the memory and tags its picks; code logs what it would hold and writes `shadow_held`, but leaves the picks alone. One exception: a `SEEN` pick without a `next` tag is always dropped, because before this phase such stories never got that far.
   - `on`: all rules apply.
-- [ ] **2.10 Tests:** each rule in the table; lead exempt; fuse; missing tags; refill puts stories in their own section; `off` gives the old input; same-link still dropped; look-alikes reach the editor; the backtest numbers below (skip when `origin/gh-pages` is missing).
+- [x] **2.10 Tests:** each rule in the table; lead exempt; fuse; missing tags; refill puts stories in their own section; `off` gives the old input; same-link still dropped; look-alikes reach the editor; the backtest numbers below (skip when `origin/gh-pages` is missing).
 
 **Backtest must print:** 789 cards, 210 on a running story, 99 held (59 and 40), 111 left, 7 at most in one paper.
 **Go live:** merge with `shadow`. After two papers check the logs: tags on 90% or more of picks, held-back list reads sensibly, nothing important held. Then set `STORYLINES` to `on`. This replaces the three-day replay suggested in the audit: same usage, and it tests the real thing.
@@ -234,11 +234,11 @@ Together: running-story cards fall from 7.0 to 3.7 a paper, 27% to 14% of all ca
 
 ### Phase 3: better mix, safer facts (medium)
 
-- [ ] **3.1 One meaning of "AI story".** `_AI_RX` (`newsroom.py`) and `AI_RX` (`monthly_check.py`) miss company names. Put one `AI_TOPIC_RX` in `editorial.py`, use it in both, and add `OpenAI|Anthropic|ChatGPT|Claude|Gemini|DeepSeek|TSMC|ASML|chipmak|hyperscal|agentic`. That finds 238 of December's 789 cards by headline; today's finds 211.
-- [ ] **3.2 No AI bonus outside the tech sections.** The first two `INTEREST_TIERS` (AI 1.6; chips, space and deep tech 1.5) lift AI stories in World, India and Economy. In `shortlist_all` store `e['_slug']`; in `score`, skip those two tiers unless the section is in `TECH_FAMILY` (now in `newsroom.py`; move it to `editorial.py` and import it in both). Replay of six December days: AI falls from 27% to 17% of the shortlist, and the tech sections do not change.
-- [ ] **3.3 AI limit by topic.** After the Phase 2 rules, cap cards matching `AI_TOPIC_RX` at `AI_TOPIC_SHARE = 0.25`. Cut the lowest-scored section cards first, then front page, never the lead. The old cap by section stays. Add to the prompt's Breadth bullet: "Stories about AI or chips, in any section, take at most a quarter." December would have lost 1.9 cards a day, 6 at most.
-- [ ] **3.4 Refill where the paper is thin.** When drawing from the reserve, first take stories from sections under their floor: India 4, World 3, Science 1, Sport or Culture 1, Rajasthan 1. Never refill with an AI story while the paper is at its AI limit.
-- [ ] **3.5 Rajasthan: show the editor the whole local list.** About 45 headlines arrive each day and the editor sees 6, often job adverts. (Raising local stories' scores was tried on December: it swapped the adverts for petty crime.)
+- [x] **3.1 One meaning of "AI story".** `_AI_RX` (`newsroom.py`) and `AI_RX` (`monthly_check.py`) miss company names. Put one `AI_TOPIC_RX` in `editorial.py`, use it in both, and add `OpenAI|Anthropic|ChatGPT|Claude|Gemini|DeepSeek|TSMC|ASML|chipmak|hyperscal|agentic`. That finds 238 of December's 789 cards by headline; today's finds 211.
+- [x] **3.2 No AI bonus outside the tech sections.** The first two `INTEREST_TIERS` (AI 1.6; chips, space and deep tech 1.5) lift AI stories in World, India and Economy. In `shortlist_all` store `e['_slug']`; in `score`, skip those two tiers unless the section is in `TECH_FAMILY` (now in `newsroom.py`; move it to `editorial.py` and import it in both). Replay of six December days: AI falls from 27% to 17% of the shortlist, and the tech sections do not change.
+- [x] **3.3 AI limit by topic.** After the Phase 2 rules, cap cards matching `AI_TOPIC_RX` at `AI_TOPIC_SHARE = 0.25`. Cut the lowest-scored section cards first, then front page, never the lead. The old cap by section stays. Add to the prompt's Breadth bullet: "Stories about AI or chips, in any section, take at most a quarter." December would have lost 1.9 cards a day, 6 at most.
+- [x] **3.4 Refill where the paper is thin.** When drawing from the reserve, first take stories from sections under their floor: India 4, World 3, Science 1, Sport or Culture 1, Rajasthan 1. Never refill with an AI story while the paper is at its AI limit.
+- [x] **3.5 Rajasthan: show the editor the whole local list.** About 45 headlines arrive each day and the editor sees 6, often job adverts. (Raising local stories' scores was tried on December: it swapped the adverts for petty crime.)
   - In `sources.yaml` add `shortlist: 45` and `per_source: 45` to this section, copy both through `fetch_feeds.main` (trap 14), and use them in `shortlist_section` in place of `keep` and `MAX_PER_SOURCE`.
   - Drop the junk first. This filter left 25 to 42 headlines a day in December:
 
@@ -249,11 +249,11 @@ Together: running-story cards fall from 7.0 to 3.7 a paper, 27% to 14% of all ca
   - Headline and source only: no teaser, and skip these entries in `enrich_sections`.
   - In `prompts/editor.md`: "Rajasthan: the list is long on purpose. Score only what you would consider. Pick 1 or 2 that a Jaipur resident would want to know: government decisions, courts, water, transport, health, education, big projects. Never petty crime or local sports results. Bar 6.5 here."
   - In code: if none was picked and the best-scored one has 6.5 or more, add it.
-- [ ] **3.6 Undercurrents.** At most 3 items, at most 1 on AI or chips (was 2), a shown trend rests 3 days (was 2), and no takeaway on a lead or front-page card. Mark resting threads `RESTING: do not show` in `threads_input`, so the writer offers something else. December had 68 items, 54% on AI; these limits alone would have left 51 (1.7 a paper), so a one-item day is fine. Update `docs/UNDERCURRENTS.md`.
-- [ ] **3.7 A lead needs real text.** Eight of 31 leads had under 1,500 characters or only a snippet. For the lead only: below that, add the best other outlet's report through the existing `_via_sibling` and `_via_bing` routes, as an extra `stories` entry listed in the lead's `dupes`, so the writer and the fact check both see it. Swap the lead only if it is still unreadable.
-- [ ] **3.8 Old studies.** Seven of 27 dated science cards were from 2025 or earlier. For picks in Science and Health: find a DOI in the page, ask Crossref (`https://api.crossref.org/works/<doi>`, free, no key; send no email address) for the publication date, and pass it to the writer. Older than 120 days: the hook must say so ("a study from July 2025"). No date found: change nothing. *Not testable from the cloud session; try it on a runner first.*
-- [ ] **3.9 Recap links.** `assemble_one` links each weekly story to the last id the model listed. In December 2 of 22 links were wrong: "Israel's Eisenkot ousts Netanyahu" (13 December) opened a story about a damaged tower in Saudi Arabia, and "Hormuz oil shock" (20 December) a science page. Walk the listed ids from last to first and take the first whose source headline shares two significant words (`editorial.sig_tokens`) with the recap's title and line. None: no link. Tested on all 22: both fixed, no link lost.
-- [ ] **3.10 Tests** for each rule.
+- [x] **3.6 Undercurrents.** At most 3 items, at most 1 on AI or chips (was 2), a shown trend rests 3 days (was 2), and no takeaway on a lead or front-page card. Mark resting threads `RESTING: do not show` in `threads_input`, so the writer offers something else. December had 68 items, 54% on AI; these limits alone would have left 51 (1.7 a paper), so a one-item day is fine. Update `docs/UNDERCURRENTS.md`.
+- [x] **3.7 A lead needs real text.** Eight of 31 leads had under 1,500 characters or only a snippet. For the lead only: below that, add the best other outlet's report through the existing `_via_sibling` and `_via_bing` routes, as an extra `stories` entry listed in the lead's `dupes`, so the writer and the fact check both see it. Swap the lead only if it is still unreadable.
+- [x] **3.8 Old studies.** Seven of 27 dated science cards were from 2025 or earlier. For picks in Science and Health: find a DOI in the page, ask Crossref (`https://api.crossref.org/works/<doi>`, free, no key; send no email address) for the publication date, and pass it to the writer. Older than 120 days: the hook must say so ("a study from July 2025"). No date found: change nothing. *Not testable from the cloud session; try it on a runner first.*
+- [x] **3.9 Recap links.** `assemble_one` links each weekly story to the last id the model listed. In December 2 of 22 links were wrong: "Israel's Eisenkot ousts Netanyahu" (13 December) opened a story about a damaged tower in Saudi Arabia, and "Hormuz oil shock" (20 December) a science page. Walk the listed ids from last to first and take the first whose source headline shares two significant words (`editorial.sig_tokens`) with the recap's title and line. None: no link. Tested on all 22: both fixed, no link lost.
+- [x] **3.10 Tests** for each rule.
 
 **Checks:** replay six December days through the shortlist and compare the AI share with the numbers above · three live papers: AI 25% or less, India 4 or more, a Rajasthan card on two of three.
 **Undo:** each limit is one constant.
@@ -272,10 +272,10 @@ flowchart TD
   D --> E[Log it. Tell Aman only if coverage really suffers]
 ```
 
-- [ ] **4.1 Know why.** `_fetch_feed` hides the HTTP status and asks a second time through feedparser. Return a status: `ok`, `empty`, `refused` (403, 429, 503, or Google's "Sorry" page, which today shows as `not well-formed 2:252`), `timeout`, `http_<code>`, `bad_xml`. No second request after 429 or 503.
-- [ ] **4.2 Try again once,** after all other feeds. Stop calling Google after 3 refusals in a row with no success; mark the rest `refused`.
-- [ ] **4.3 Second route.** For a Google search: the same words on Bing (`https://www.bing.com/news/search?q=...&format=rss`, drop `when:Nd`), parsed like `fetch_selected._bing_items`, keeping items inside the section's time window. Bing gives the publisher's real link, so nothing needs decoding. Other feeds may carry an `alt:` address in `sources.yaml`.
-- [ ] **4.4 Fresh machine.** `fetch_feeds.py` writes `rescue=true` to `$GITHUB_OUTPUT` when 5 or more Google searches or 15% of feeds failed. On a normal day the job runs exactly as now.
+- [x] **4.1 Know why.** `_fetch_feed` hides the HTTP status and asks a second time through feedparser. Return a status: `ok`, `empty`, `refused` (403, 429, 503, or Google's "Sorry" page, which today shows as `not well-formed 2:252`), `timeout`, `http_<code>`, `bad_xml`. No second request after 429 or 503.
+- [x] **4.2 Try again once,** after all other feeds. Stop calling Google after 3 refusals in a row with no success; mark the rest `refused`.
+- [x] **4.3 Second route.** For a Google search: the same words on Bing (`https://www.bing.com/news/search?q=...&format=rss`, drop `when:Nd`), parsed like `fetch_selected._bing_items`, keeping items inside the section's time window. Bing gives the publisher's real link, so nothing needs decoding. Other feeds may carry an `alt:` address in `sources.yaml`.
+- [x] **4.4 Fresh machine.** `fetch_feeds.py` writes `rescue=true` to `$GITHUB_OUTPUT` when 5 or more Google searches or 15% of feeds failed. On a normal day the job runs exactly as now.
 
   ```yaml
     fetch:
@@ -302,13 +302,13 @@ flowchart TD
   ```
 
   Put digest, markets and commit in one script that both jobs call, and keep the `DIGEST_EMPTY` and `DEDUP_BROKEN` markers the health step looks for. The repair line must not be able to fail the job (trap 5). Use the current version of both artifact actions.
-- [ ] **4.5 Yesterday's leftovers.** Last resort: that feed's entries from the previous commit's `feeds/latest.json` (`git show HEAD:feeds/latest.json`) still inside the window, marked `carried`. Anything already printed is dropped by its link.
-- [ ] **4.6 Memory and one alarm.** Append every non-`ok` result and the route used to `feeds/source_health.jsonl` (add it to `git add`). Keep **one** issue, "Source health": open it when, after repair, under 90% of feeds or under 70% of the usual headlines arrived, or when a feed has been dead for 7 days with no working route. Edit its text daily, close it after 3 healthy days. GitHub emails on opening, not on edits.
-- [ ] **4.7 Weekly source doctor** (`scripts/source_doctor.py`, a new Saturday workflow, code only). For a feed bad on 7 of the last 10 days, try in order: a normal browser user agent, its `alt`, a Google `site:` search, a Bing `site:` search. Keep the first that returns 3 or more fresh items from that outlet on two tries, and write it to `feeds/source_overrides.json`, which `fetch_feeds.py` reads. Test the original weekly and go back when it recovers. Pause a feed after 30 silent days. Suggest new outlets in the issue; never add one without a yes.
+- [x] **4.5 Yesterday's leftovers.** Last resort: that feed's entries from the previous commit's `feeds/latest.json` (`git show HEAD:feeds/latest.json`) still inside the window, marked `carried`. Anything already printed is dropped by its link.
+- [x] **4.6 Memory and one alarm.** Append every non-`ok` result and the route used to `feeds/source_health.jsonl` (add it to `git add`). Keep **one** issue, "Source health": open it when, after repair, under 90% of feeds or under 70% of the usual headlines arrived, or when a feed has been dead for 7 days with no working route. Edit its text daily, close it after 3 healthy days. GitHub emails on opening, not on edits.
+- [x] **4.7 Weekly source doctor** (`scripts/source_doctor.py`, a new Saturday workflow, code only). For a feed bad on 7 of the last 10 days, try in order: a normal browser user agent, its `alt`, a Google `site:` search, a Bing `site:` search. Keep the first that returns 3 or more fresh items from that outlet on two tries, and write it to `feeds/source_overrides.json`, which `fetch_feeds.py` reads. Test the original weekly and go back when it recovers. Pause a feed after 30 silent days. Suggest new outlets in the issue; never add one without a yes.
   - Failing often in December: Fierce Biotech and Indian Express Explained (24 of 30 days each), ThePrint India (13), ThePrint Defence (10).
   - Silent though "ok": MIT Sloan (30), Livefist (26), Jack Clark (25), SpaceNews and TechCrunch Venture (13), Carbon Brief and Rest of World (11).
-- [ ] **4.8** The footer uses the numbers after repair. The user agent in `fetch_feeds.py` links to a wrong address; remove the link and recheck the feeds.
-- [ ] **4.9 Tests** with saved responses: a Google refusal page, a timeout, a good Bing page, repair merging into `latest.json`, leftovers inside and outside the window.
+- [x] **4.8** The footer uses the numbers after repair. The user agent in `fetch_feeds.py` links to a wrong address; remove the link and recheck the feeds.
+- [x] **4.9 Tests** with saved responses: a Google refusal page, a timeout, a good Bing page, repair merging into `latest.json`, leftovers inside and outside the window.
 
 **Try on a runner first** (trap 6): all 25 searches in Bing form. Split the long ones if they return fewer than 3 fresh items.
 **Checks:** force a refusal with a test flag and confirm the rescue job makes a full shortlist and the newsroom starts · on a normal day the run is the same steps and length as before · a rescue adds a few minutes; the paper must still be out by 07:00.
@@ -330,7 +330,7 @@ What goes in the mailbox. Files are only ever added, so two devices cannot overw
 | `reading/2027-01/2027-01-05__<device>__<n>.json` | running totals for that visit; highest `n` counts |
 | `notes/2027-01.md` | readable monthly note: read, late, missed, and cards read before (written by code) |
 
-- [ ] **5.1 `site/inbox.js`** (new; loaded after `app.js`; idle for `?trial` and `?fixture`). A queue in `localStorage`, sent one file at a time; unsent files wait for the next visit. Let `renderEdition` end with `document.dispatchEvent(new CustomEvent("dc:edition", { detail: ed }))`. `init` waits for `DOMContentLoaded`, so a listener in this file is always in time.
+- [x] **5.1 `site/inbox.js`** (new; loaded after `app.js`; idle for `?trial` and `?fixture`). A queue in `localStorage`, sent one file at a time; unsent files wait for the next visit. Let `renderEdition` end with `document.dispatchEvent(new CustomEvent("dc:edition", { detail: ed }))`. `init` waits for `DOMContentLoaded`, so a listener in this file is always in time.
 
   ```js
   const b64 = (s) => { let b = ""; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
@@ -347,11 +347,11 @@ What goes in the mailbox. Files are only ever added, so two devices cannot overw
   ```
 
   Three refusals (403) in a row with no `Retry-After` header also mean "reconnect": the token lacks the permission. Read folder listings with `cache: "no-store"`. Send no other headers: GitHub's list of headers allowed from web pages does not include `X-GitHub-Api-Version`.
-- [ ] **5.2 Connect panel** at `?connect`: a real form, repo name as `username`, token as `current-password`, so the browser offers to remember them. Buttons: Test, Save, Disconnect. Nothing goes into the address or the code. Safari clears a site's storage after 7 days of use without a visit; the saved password makes reconnecting one tap. A Home Screen icon keeps separate storage, so connect it separately. Other pages published under the same `github.io` address share this storage, so publish nothing untrusted there.
-- [ ] **5.3 Days read.** A paper counts as opened after 10 visible seconds. Under the date picker, on connected devices only: "January so far: 18 read on the day · 2 later · 3 missed: 3, 11, 19", each a link. Unopened papers get "○" in the picker. A day without a paper is not a miss. One folder listing per month is enough to draw all of it.
-- [ ] **5.4 Catch-up.** If any of the last 7 papers is unopened, one box at the top: "You missed 2 papers", with each day's lead from `editions/index.json`.
-- [ ] **5.5 Votes** go to the mailbox at once; the first connection sends everything stored on the device. Hide the "send to GitHub" bar when connected. After a thumbs-down, offer two small choices for a few seconds: "Read this before" and "Not for me". The first is the only direct measure of repetition, so it counts against the story, not its section.
-- [ ] **5.6 Save button.** In `askAIHTML`, after Claude and before Copy; label "Save", then "Saved". Send after 5 seconds so a second tap can undo. Not connected: open the connect panel. Keep each card's data in a map by anchor id. A fifth button wraps to a second row on 360 and 390 px phones; this fixed it in a browser test:
+- [x] **5.2 Connect panel** at `?connect`: a real form, repo name as `username`, token as `current-password`, so the browser offers to remember them. Buttons: Test, Save, Disconnect. Nothing goes into the address or the code. Safari clears a site's storage after 7 days of use without a visit; the saved password makes reconnecting one tap. A Home Screen icon keeps separate storage, so connect it separately. Other pages published under the same `github.io` address share this storage, so publish nothing untrusted there.
+- [x] **5.3 Days read.** A paper counts as opened after 10 visible seconds. Under the date picker, on connected devices only: "January so far: 18 read on the day · 2 later · 3 missed: 3, 11, 19", each a link. Unopened papers get "○" in the picker. A day without a paper is not a miss. One folder listing per month is enough to draw all of it.
+- [x] **5.4 Catch-up.** If any of the last 7 papers is unopened, one box at the top: "You missed 2 papers", with each day's lead from `editions/index.json`.
+- [x] **5.5 Votes** go to the mailbox at once; the first connection sends everything stored on the device. Hide the "send to GitHub" bar when connected. After a thumbs-down, offer two small choices for a few seconds: "Read this before" and "Not for me". The first is the only direct measure of repetition, so it counts against the story, not its section.
+- [x] **5.6 Save button.** In `askAIHTML`, after Claude and before Copy; label "Save", then "Saved". Send after 5 seconds so a second tap can undo. Not connected: open the connect panel. Keep each card's data in a map by anchor id. A fifth button wraps to a second row on 360 and 390 px phones; this fixed it in a browser test:
 
   ```css
   @media(max-width:429px){.meta.iconbar{gap:2px}.iconbar .ib-left,.iconbar .thumbs{gap:0}
@@ -382,16 +382,16 @@ What goes in the mailbox. Files are only ever added, so two devices cannot overw
   ```
 
   Quote every value and strip `==` and `__`. The notes side has its own private brief; keep all of it out of this repo.
-- [ ] **5.7 Reading log.** Per card: visible seconds while at least 60% of it (or of the screen) shows and there was activity in the last minute; whether it was expanded on a phone; whether a source or AI link was tapped. Use the story's real `id`. Send after 30 seconds, 2 minutes, then every 5 minutes if something changed.
-- [ ] **5.8 Monthly note.** A small workflow after publishing checks out the mailbox with `INBOX_TOKEN` and writes `notes/<month>.md` there. It prints only "ok" and skips quietly when the secrets are missing. Add `.inbox/` to `.gitignore`.
-- [ ] **5.9 Tests** in a real browser with `api.github.com` faked: exact headers, queue survives a reload, 401 shows "reconnect", no requests at all when not connected, five buttons in one row at 360 px.
+- [x] **5.7 Reading log.** Per card: visible seconds while at least 60% of it (or of the screen) shows and there was activity in the last minute; whether it was expanded on a phone; whether a source or AI link was tapped. Use the story's real `id`. Send after 30 seconds, 2 minutes, then every 5 minutes if something changed.
+- [x] **5.8 Monthly note.** A small workflow after publishing checks out the mailbox with `INBOX_TOKEN` and writes `notes/<month>.md` there. It prints only "ok" and skips quietly when the secrets are missing. Add `.inbox/` to `.gitignore`.
+- [x] **5.9 Tests** in a real browser with `api.github.com` faked: exact headers, queue survives a reload, 401 shows "reconnect", no requests at all when not connected, five buttons in one row at 360 px.
 
 **Checks with Aman:** connect one device, open the paper, vote, save a card; three files appear in the private repo · search the repo and the site for `github_pat`: nothing.
 **Undo:** delete the token; the page goes back to how it was.
 
 ### Phase 6: self-check and learning (medium; 6.1 right after Phase 3, the rest after three weeks of data)
 
-- [ ] **6.1 `scripts/self_check.py`** after every paper, code only. One line a day in `feeds/checks.jsonl`:
+- [x] **6.1 `scripts/self_check.py`** after every paper, code only. One line a day in `feeds/checks.jsonl`:
 
   | Check | Red when |
   |---|---|
@@ -409,8 +409,8 @@ What goes in the mailbox. Files are only ever added, so two devices cannot overw
   | Editor's tags | on under 90% of cards |
 
   One rolling "Paper health" issue: opened when a check is red on 2 of 3 papers, closed after 3 green ones. Use the same numbers in `monthly_check.py`, whose repeat count uses the pipeline's own matcher and so reported none.
-- [ ] **6.2 Reading hints for the editor.** Needs 14 opened papers and 200 card views. Score each card: save 3, like 2, dislike -2, source or AI link 1.5, expanded 1, reading time up to 1.5 (seconds against length at 4 words a second). Compare with cards in the same position, because the lead always gets read, and pull small samples towards zero. The editor gets one line: "READER SIGNALS: leans towards science, world. Ease off agritech. Tie-breaker only." At most one card more or fewer per section, floors stay, and two cards a day come from rarely read sections. Code prints nothing, and the prompt forbids mentioning it, because `selections/` is public. From here the vote lines in `TASTE.md` move to this private hint.
-- [ ] **6.3 Small automatic adjustments.** `tuning.json`, read by the pipeline, one change a month by fixed rules, logged in `docs/TUNING_LOG.md`, undone if the target does not improve or a floor gets worse:
+- [x] **6.2 Reading hints for the editor.** Needs 14 opened papers and 200 card views. Score each card: save 3, like 2, dislike -2, source or AI link 1.5, expanded 1, reading time up to 1.5 (seconds against length at 4 words a second). Compare with cards in the same position, because the lead always gets read, and pull small samples towards zero. The editor gets one line: "READER SIGNALS: leans towards science, world. Ease off agritech. Tie-breaker only." At most one card more or fewer per section, floors stay, and two cards a day come from rarely read sections. Code prints nothing, and the prompt forbids mentioning it, because `selections/` is public. From here the vote lines in `TASTE.md` move to this private hint.
+- [x] **6.3 Small automatic adjustments.** `tuning.json`, read by the pipeline, one change a month by fixed rules, logged in `docs/TUNING_LOG.md`, undone if the target does not improve or a floor gets worse:
 
   | Setting | Start | Limits | Moves when |
   |---|---|---|---|
@@ -420,7 +420,7 @@ What goes in the mailbox. Files are only ever added, so two devices cannot overw
   | Rajasthan bar | 6.5 | 6-8 | under 20 of 30 papers: down |
   | Undercurrents rest, days | 3 | 2-6 | AI over half of items: up |
 
-- [ ] **6.4 Monthly proposal (decision 4).** A scheduled Claude session on the 2nd reads the scorecard and three papers, and drafts at most three changes on a branch. It never merges.
+- [~] **6.4 Monthly proposal (decision 4).** A scheduled Claude session on the 2nd reads the scorecard and three papers, and drafts at most three changes on a branch. It never merges.
 
 **Undo:** delete `tuning.json`; drop the hint line.
 
@@ -449,7 +449,7 @@ Checked: every plan, backlog and handoff in this repo, plus the full history of 
 | Opportunities as its own product | November | Drop unless wanted |
 | Stop saving the full daily headline file | October | Keep it. Step 4.5 needs yesterday's copy, and December could be audited only because the files were saved. The repo is 70 MB |
 | Delete `trial/` | November | Not before 20 January 2027: thread history reads it |
-| December's monthly scorecard | automatic | Had not run by 10:00 UTC on 1 January; last month it was 18 hours late. The deep review is done: the 30 December audit |
+| December's monthly scorecard | automatic | Ran on 1 January (`reports/monthly/2026-12.md`). The deep review is done: the 30 December audit |
 
 ## 8. How we will know it worked
 

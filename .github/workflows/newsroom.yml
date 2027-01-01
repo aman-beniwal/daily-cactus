@@ -47,6 +47,7 @@ jobs:
     timeout-minutes: 330
     env:
       MODE: ${{ github.event.inputs.mode || vars.NEWSROOM_MODE || 'trial' }}
+      HAS_INBOX: ${{ secrets.INBOX_TOKEN != '' && secrets.INBOX_REPO != '' }}
     steps:
       # v12.2: HAS_TOKEN is set here via GITHUB_ENV (not job env) so the
       # "already made?" guard below can switch it off for the later steps.
@@ -84,6 +85,18 @@ jobs:
             echo "### Skipped: today's paper ($T) already exists" >> "$GITHUB_STEP_SUMMARY"
             echo "HAS_TOKEN=false" >> "$GITHUB_ENV"
           fi
+
+      # v13: the reader's private mailbox (likes, saves, reading time) as a hint for the
+      # editor. Skipped until the two secrets exist. Nothing about it is ever printed.
+      - name: Private mailbox
+        if: env.HAS_TOKEN == 'true' && env.HAS_INBOX == 'true'
+        continue-on-error: true
+        env:
+          INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
+          INBOX_REPO: ${{ secrets.INBOX_REPO }}
+        run: |
+          git -c credential.helper= -c "http.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$INBOX_TOKEN" | base64 -w0)" \
+            clone -q --depth 1 "https://github.com/$INBOX_REPO.git" .inbox 2>/dev/null || echo "mailbox not available"
 
       - uses: actions/setup-python@v5
         if: env.HAS_TOKEN == 'true'

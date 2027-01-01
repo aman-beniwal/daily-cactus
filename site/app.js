@@ -133,6 +133,7 @@ window.daily.thumb = function (btn) {
     fetch(`${FEEDBACK_FORM.url}?${p.toString()}`, { mode: "no-cors" }).catch(() => {});
   }
   renderVoteBar();
+  if (window.daily.onVote) window.daily.onVote(btn, vote);     // v13 mailbox (inbox.js)
 };
 
 // One prefilled issue carrying the whole batch. v13: ids only (the headline is looked
@@ -171,6 +172,7 @@ window.daily.clearVotes = function () {
 function renderVoteBar() {
   const el = document.getElementById("votebar");
   if (!el) return;
+  if (window.daily.inboxOn && window.daily.inboxOn()) { el.innerHTML = ""; return; }   // v13: sent by itself
   const n = readVotes().length;
   // v9: votes only teach the paper once sent; nudge when they pile up.
   // Re-sending is harmless (the weekly fold dedupes by story + time).
@@ -249,11 +251,12 @@ window.daily.askCopy = function (btn) {
   }
 };
 
-// v10.1 icon bar: Source · ChatGPT · Claude · Copy, thumbs on the right.
+// v10.1 icon bar: Source · ChatGPT · Claude · Save (v13) · Copy, thumbs on the right.
 const IC = {
   src: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   gpt: '<path d="M4 5h16v11H9l-5 4z"/>',
   cld: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/>',
+  sav: '<path d="M6 4h12v16l-6-4.5L6 20z"/>',
   cpy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -267,7 +270,8 @@ function askAIHTML(s) {
     ? `<a class="ib" href="https://chatgpt.com/?q=${q}&hints=search" target="_blank" rel="noopener" title="Ask ChatGPT about this story">${icon("gpt")}<span class="ib-lab">ChatGPT</span></a>` +
       `<a class="ib" href="${claudeHref}" target="_blank" rel="noopener" title="Ask Claude about this story">${icon("cld")}<span class="ib-lab">Claude</span></a>`
     : "";
-  return links + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
+  const save = `<button type="button" class="ib ib-save" onclick="daily.save && daily.save(this)" title="Save this story to my notes">${icon("sav")}<span class="ib-lab">Save</span></button>`;
+  return links + save + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
 }
 function iconBarHTML(s, id, date) {
   const src = s.url
@@ -689,6 +693,9 @@ function collapseToggles(collapseId) {
 
 // Renders one story <article>. `opts`: {lead, slug, sectionName, id, showTab}
 function storyCardHTML(s, opts) {
+  // v13: card data by anchor id, for the Save button and the mailbox (inbox.js)
+  window.daily.cards[opts.anchorId] = { s, date: opts.date, slug: opts.slug, fb: opts.id,
+    place: opts.lead ? "lead" : String(opts.anchorId).includes("/front/") ? "front" : "section" };
   const image = usableImage(s.image, opts.seenImages);
   const tabVar = colorVar(opts.slug);
   const tag = opts.lead ? "article" : "article";
@@ -850,6 +857,7 @@ function stillRunningHTML(rows) {
 // ---------- main render ----------
 function renderEdition(ed) {
   const date = ed.date || "";
+  window.daily.cards = {};
   const seenImages = new Set();
   // Reorder sections to the fixed running order (nav + body both follow this,
   // since both iterate ed.sections). Stable for any unlisted/future slug.
@@ -1016,6 +1024,7 @@ function renderEdition(ed) {
     <img class="colo-logo" src="assets/logo-cactus.png" alt="" aria-hidden="true">`;
 
   packAll();
+  document.dispatchEvent(new CustomEvent("dc:edition", { detail: ed }));
 }
 
 // ---------- fixed-column rows ----------
@@ -1140,6 +1149,7 @@ async function init() {
   const eds = (manifest.editions || []).slice().sort((a, b) =>
     a.date < b.date ? 1 : -1); // newest first
 
+  window.daily.editions = eds;
   if (eds.length) {
     const sel = $("#datepick");
     sel.innerHTML = eds.map((e) =>
