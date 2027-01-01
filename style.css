@@ -623,3 +623,11 @@ html{scroll-behavior:smooth}
 #inbox-panel input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font-size:16px;border:1.2px solid var(--faded);border-radius:4px}
 #inbox-panel .ib-msg{min-height:1.3em;font-size:14px}
 #inbox-panel .ib-row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* v13.1 Podcast button, under the edition picker */
+.podbar{text-align:center;font-family:var(--stamp);font-size:12px;margin:6px 0 2px;color:var(--ink)}
+.pod-go,.pod-how button{display:inline-block;font:inherit;padding:6px 12px;border:1.2px solid var(--faded);border-radius:4px;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.pod-go:hover,.pod-how button:hover{background:var(--hl)}
+.pod-how{max-width:420px;margin:8px auto;padding:10px 14px;border:1.2px solid var(--rule);border-radius:4px;background:var(--card);text-align:left;font-family:var(--body);font-size:14px}
+.pod-how ol{margin:6px 0;padding-left:20px}
+.pod-url{overflow-wrap:anywhere;font-size:12px;color:var(--faded);margin:6px 0;user-select:all}
