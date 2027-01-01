@@ -899,3 +899,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    try:                      # v13.1: plain pages for the Podcast button; never blocks the paper
+        import listen_pages
+        listen_pages.build([os.environ.get("EXISTING_EDITIONS_DIR"), OUT_DIR], OUT_DIR.parent / "listen")
+    except Exception as ex:
+        print(f"WARN: listen pages skipped: {ex}")

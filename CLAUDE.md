@@ -87,3 +87,6 @@ one card a day per running story, the rest as "Still running" lines; only same-l
 topic at most 25% of cards (code); empty places filled only from the editor's `reserve`. Sources repair themselves
 (`fetch_feeds.py`, rescue job, `source_doctor.py`); "Source health" and "Paper health" issues open and close themselves.
 Reader data (saves, votes, days read, reading time) lives in a PRIVATE mailbox repo: never print, commit or name it here.
+**v13.1 Podcast button:** `scripts/listen_pages.py` (run by `assemble_edition.py` at publish, no model call) makes a plain
+`listen/<date>.html` per paper; the button copies that link and opens NotebookLM (now Gemini Notebook). NotebookLM cannot
+read the normal page, because that one is drawn by JavaScript. The pages are rebuilt on every publish; they are not editions.

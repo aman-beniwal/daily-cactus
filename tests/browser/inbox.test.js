@@ -142,6 +142,20 @@ const tests = {
     const x = JSON.parse(r[0].text); assert(Object.values(x.cards).some((c) => c.s >= 10), JSON.stringify(x));
     return p;
   },
+  async "podcast: copies the day's plain link, hidden when that page is missing"(b, port) {
+    const p = await open(b, port, { w: 360 });
+    await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await p.go(); await p.waitForSelector(".pod-go");
+    assert.equal(await p.getAttribute(".pod-go", "href"), "https://notebooklm.google.com/");
+    await p.evaluate(() => document.querySelector(".pod-go").removeAttribute("href")); await p.click(".pod-go");
+    assert.equal(await p.evaluate(() => navigator.clipboard.readText()), `http://127.0.0.1:${port}/listen/${NEW}.html`);
+    assert(await p.isVisible(".pod-how"));
+    assert(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
+    if (OUT) await p.screenshot({ path: path.join(OUT, "podcast.png") });
+    await p.go(`?date=${dates[3]}`); await p.waitForTimeout(300);
+    assert(!(await p.isVisible("#podbar")));
+    return p;
+  },
   async "buttons in one row, no sideways scroll, all editions render"(b, port) {
     let last;
     for (const w of [360, 390, 1280]) await Promise.all(["2026-06-18", "2026-06-24", "2026-12-30", NEW].filter((d) => dates.includes(d)).map(async (d) => {
@@ -162,6 +176,7 @@ const tests = {
 const srv = http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split("?")[0]); if (u === "/") u = "/index.html";
   if (u === "/editions/index.json") { r.setHeader("content-type", "application/json"); return r.end(manifest); }
+  if (u === `/listen/${NEW}.html`) return r.end("ok");
   const f = u.startsWith("/editions/") ? path.join(ED, path.basename(u)) : path.join(SITE, u);
   fs.readFile(f, (e, b) => { if (e) { r.statusCode = 404; return r.end(); } r.setHeader("content-type", types[path.extname(f)] || "application/octet-stream"); r.end(b); });
 }).listen(0, async () => {

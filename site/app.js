@@ -1095,6 +1095,35 @@ function sectionSlugForFrontpage(ed, story) {
 
 // pinDate: true when the reader picked this date (or arrived on a ?date= link),
 // false on the implicit "give me the newest one" load.
+// v13.1 Podcast button: copies the link of the day's plain page (listen/<date>.html, made by
+// scripts/listen_pages.py) and opens NotebookLM. Shown only when that page exists.
+const POD_TIP = "Spend most of the time on the main stories: what happened, why it matters and how they connect. " +
+  "Then a quick round of the most interesting other items. Explain jargon simply, keep the numbers exact, and use only facts from the page.";
+function podCopy(btn, text) {
+  const was = btn.textContent, say = (t) => { btn.textContent = t; setTimeout(() => { btn.textContent = was; }, 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say("Copied"), () => say("Copy it by hand"));
+  else say("Copy it by hand");
+}
+async function podcastBar(date) {
+  const bar = $("#podbar");
+  if (!bar) return;
+  bar.hidden = true; bar.dataset.date = date;
+  const url = new URL(`listen/${date}.html`, location.href.split(/[?#]/)[0]).href;
+  try { if (!(await fetch(url, { method: "HEAD" })).ok) return; } catch (e) { return; }
+  if (bar.dataset.date !== date) return;               // the reader already moved to another day
+  bar.innerHTML = `<a class="pod-go" href="https://notebooklm.google.com/" target="_blank" rel="noopener">Podcast</a>` +
+    `<div class="pod-how" hidden><b>Link copied. In NotebookLM:</b><ol><li>New notebook, then <b>Websites</b>, and paste the link.</li>` +
+    `<li>Open <b>Audio Overview</b>, choose <b>Deep Dive</b>, and generate.</li></ol>` +
+    `<p class="pod-url">${esc(url)}</p>` +
+    `<button type="button" data-c="url">Copy link again</button> <button type="button" data-c="tip">Copy tip for the hosts</button></div>`;
+  bar.querySelector(".pod-go").addEventListener("click", () => {
+    bar.querySelector(".pod-how").hidden = false;
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => { bar.querySelector(".pod-how b").textContent = "Copy the link below. In NotebookLM:"; });
+  });
+  bar.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => podCopy(b, b.dataset.c === "url" ? url : POD_TIP)));
+  bar.hidden = false;
+}
+
 async function loadEdition(date, pinDate) {
   $("#paper").innerHTML = `<p class="status">Loading ${esc(date)}&hellip;</p>`;
   try {
@@ -1103,6 +1132,7 @@ async function loadEdition(date, pinDate) {
     if (!r.ok) throw new Error(r.status);
     const ed = await r.json();
     renderEdition(ed);
+    if (!EDITION_BASE && date !== "__fixture__") podcastBar(date);
     const sel = $("#datepick");
     if (sel && date !== "__fixture__") sel.value = date;
     // Only stamp ?date= when the reader actually CHOSE a date. Stamping it on

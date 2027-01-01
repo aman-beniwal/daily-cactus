@@ -437,3 +437,19 @@ def test_reader_signals_private_quiet_and_bounded(tmp_path, capsys):
 def test_recap_link_must_be_about_the_story():
     src = (ROOT / "scripts" / "assemble_edition.py").read_text()
     assert "sig_tokens_ed" in src
+
+
+def test_listen_pages_plain_text_every_format_and_never_fatal(tmp_path):
+    import json
+    import listen_pages as lp
+    c = lambda n, **k: {"headline": f"H{n} ==big== <b>", "url": f"u{n}", "hook": f"hook {n}", "points": [f"point {n}"], **k}
+    ed = {"date": "2027-01-02", "lead": c(0, developing=True), "frontpage": [c(i) for i in range(1, 10)],
+          "sections": [{"name": "India", "stories": [c(3), c(20)]}], "patterns": [{"name": "P", "line": "L", "why": "W"}]}
+    out = lp.page(ed)
+    assert "==" not in out and "<b>" not in out and "&lt;b&gt;" in out and "<script" not in out
+    assert out.count("hook 3<") == 1 and out.index("hook 7<") < out.index("Quick round") < out.index("hook 8<") < out.index("hook 20<")
+    old = {"date": "2026-06-18", "lead": {"headline": "Old", "url": "x", "summary": "S.", "takeaway": "T", "why": "Y"}}
+    assert all(x in lp.page(old) for x in ("S.", "<p>T</p>", "<p>Y</p>"))
+    (tmp_path / "2027-01-02.json").write_text(json.dumps(ed)); (tmp_path / "2027-01-03.json").write_text("{bad")
+    (tmp_path / "index.json").write_text("{}")
+    assert lp.build([None, tmp_path], tmp_path / "listen") == 1
