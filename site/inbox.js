@@ -50,7 +50,11 @@
   function enqueue(path, text, replaces) {      // `replaces`: unsent files this one makes pointless
     const q = get(K.q, []).filter((x) => x.path !== path && !(replaces && x.path.startsWith(replaces)));
     q.push({ path, text });
-    set(K.q, q.slice(-400));
+    while (q.length > 400) {                     // full: reading logs go first, never saves or votes
+      const i = q.findIndex((x) => x.path.startsWith("reading/"));
+      q.splice(i < 0 ? 0 : i, 1);
+    }
+    set(K.q, q);
     flush();
   }
 
@@ -222,7 +226,7 @@
     if (!cfg()) panel("Kept on this device. Connect your private mailbox once, and this and every later save goes to your notes.");
   };
 
-  // ---------- reading log (connected devices only) ----------
+  // ---------- reading log (kept on the device until a mailbox is connected) ----------
   let visit = null, lastAct = Date.now();
   ["scroll", "pointerdown", "keydown", "mousemove", "touchstart"].forEach((n) =>
     addEventListener(n, () => { lastAct = Date.now(); }, { passive: true }));
@@ -230,7 +234,7 @@
     if (!ed || OFF || document.visibilityState !== "visible") return;
     visit.sec += 1;
     if (visit.sec === OPEN_SECONDS) markOpen(ed.date);
-    if (!cfg() || Date.now() - lastAct > 60000) return;
+    if (Date.now() - lastAct > 60000) return;
     const H = innerHeight, on = [];
     for (const [id, c] of Object.entries(window.daily.cards || {})) {
       const el = document.getElementById(id);
@@ -247,7 +251,7 @@
     if (visit.sec === 30 || visit.sec === 120 || (visit.sec > 120 && visit.sec % 300 === 0)) sendReading();
   }
   function sendReading() {
-    if (!visit || !visit.dirty || !cfg()) return;
+    if (!visit || !visit.dirty || visit.sec < OPEN_SECONDS) return;
     const base = `reading/${ed.date.slice(0, 7)}/${ed.date}__${device}-${visit.id}__`;
     visit.dirty = false;
     enqueue(`${base}${String(++visit.n).padStart(2, "0")}.json`,
@@ -255,7 +259,7 @@
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a[href^='http'],a[href^='claude:']"), c = a && window.daily.cards?.[a.closest(".story")?.id];
-    if (!c || !visit || !cfg()) return;
+    if (!c || !visit) return;
     (visit.cards[c.s.id || c.fb] ||= { s: 0, p: c.place }).l = 1;
     visit.dirty = true;
   }, true);
@@ -280,6 +284,7 @@
     refresh();
   });
   if (!OFF) {
+    navigator.storage?.persist?.().catch(() => {});     // ask the browser not to clear votes and saves
     setInterval(tick, 1000);
     addEventListener("DOMContentLoaded", () => { sendVotes(); flush(); if (params.has("connect")) panel(); });
   }

@@ -90,7 +90,7 @@ jobs:
             const empty = JSON.parse('${{ steps.collect.outputs.empty }}');
             for (const issue_number of empty) {
               await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number,
-                body: 'This message arrived without any votes in it. They stay on your device until you clear them: open the paper and press "send to GitHub" again.' });
+                body: 'This message arrived without any votes in it. They are still on your device: open the paper and press "send to GitHub" again.' });
             }
             for (const number of [...numbers, ...empty]) {
               await github.rest.issues.update({

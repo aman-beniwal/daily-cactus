@@ -405,7 +405,7 @@ Plan and evidence: `docs/V13_PLAN.md`. Tests: `tests/test_v13.py`; page: `tests/
 - **Alarms.** Two issues that open, edit and close themselves: "Source health" and "Paper health"
   (`scripts/self_check.py`, numbers in `feeds/checks.jsonl`). One email per problem.
 - **Private mailbox** (`site/inbox.js`): Save button, days read and missed, votes, reading time. Connect a device at
-  `?connect` with a private repo's name and a token that reaches only that repo. Without it everything stays on the device.
+  `?connect` with a private repo's name and a token that reaches only that repo. Without it everything, reading time included, waits on the device. Votes are never deleted from a device; "done" only hides them.
   For the pipeline: secrets `INBOX_TOKEN` and `INBOX_REPO`. **Never print, commit or name anything from it: this repo is public.**
 - **Learning.** `scripts/reader_signals.py` gives the editor a private tie-breaker hint after 14 opened papers
   (votes count from 3). `scripts/tuning.py` may change one of four settings a month inside fixed limits and undoes it

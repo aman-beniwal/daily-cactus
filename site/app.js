@@ -106,7 +106,7 @@ function writeVote(v) {
   try {
     const all = readVotes().filter((x) => x.id !== v.id);
     all.push(v);
-    localStorage.setItem(VOTE_KEY, JSON.stringify(all.slice(-500)));
+    localStorage.setItem(VOTE_KEY, JSON.stringify(all.slice(-3000)));
   } catch (e) { /* private mode / quota — the vote is simply not kept */ }
 }
 
@@ -164,8 +164,11 @@ window.daily.exportVotes = async function () {
   window.location.href = url;
 };
 
+// v13: "done" only hides votes from the bar. They are never deleted: 37 votes were lost in
+// Dec 2026 because the message to GitHub arrived empty and the only copy was then cleared.
+// The next "send" includes the newest 150 again, and a connected mailbox gets them all.
 window.daily.clearVotes = function () {
-  try { localStorage.removeItem(VOTE_KEY); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(VOTE_KEY, JSON.stringify(readVotes().map((v) => ({ ...v, hidden: 1 })))); } catch (e) { /* ignore */ }
   renderVoteBar();
 };
 
@@ -173,7 +176,7 @@ function renderVoteBar() {
   const el = document.getElementById("votebar");
   if (!el) return;
   if (window.daily.inboxOn && window.daily.inboxOn()) { el.innerHTML = ""; return; }   // v13: sent by itself
-  const n = readVotes().length;
+  const n = readVotes().filter((v) => !v.hidden).length;
   // v9: votes only teach the paper once sent; nudge when they pile up.
   // Re-sending is harmless (the weekly fold dedupes by story + time).
   el.classList.toggle("nudge", n >= 5);
@@ -181,7 +184,7 @@ function renderVoteBar() {
     ? `${n} vote${n === 1 ? "" : "s"} saved on this device` +
       (n >= 5 ? " (the paper only learns from votes you send) " : " ") +
       `<button type="button" onclick="daily.exportVotes()">send to GitHub</button>` +
-      `<button type="button" onclick="daily.clearVotes()">clear</button>`
+      `<button type="button" onclick="daily.clearVotes()">done</button>`
     : "";
 }
 

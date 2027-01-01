@@ -94,6 +94,21 @@ const tests = {
     assert.equal(await p.textContent("#votebar"), "");
     return p;
   },
+  async "votes are never deleted: done only hides, a later mailbox gets them all"(b, port) {
+    const p = await open(b, port); await p.go();
+    await click(p, '.thumbs button[data-vote="up"]', 0); await click(p, '.thumbs button[data-vote="up"]', 1);
+    assert.match(await p.textContent("#votebar"), /2 votes/);
+    await p.evaluate(() => daily.clearVotes());
+    assert.equal(await p.textContent("#votebar"), "");
+    const ids = await p.evaluate(() => voteBatch(readVotes()).up.length); assert.equal(ids, 2);
+    await p.evaluate(() => { document.querySelector(".story").scrollIntoView(); window.dispatchEvent(new Event("scroll")); });
+    await p.clock.runFor(31000);                          // reading time is kept locally too
+    assert.equal(p.calls.length, 0);
+    await p.connect(); await p.clock.runFor(2000); await p.waitForTimeout(200);
+    assert.equal(p.puts("votes").flatMap((f) => JSON.parse(f.text).votes).length, 2);
+    assert(p.puts("reading").length >= 1);
+    return p;
+  },
   async "token refused: reconnect notice, nothing lost, survives reload"(b, port) {
     const p = await open(b, port); await p.connect(); await p.clock.runFor(2000);
     p.api.status = 401; await p.clock.runFor(10000); await p.waitForTimeout(200);
