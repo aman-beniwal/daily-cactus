@@ -162,7 +162,8 @@ _HEADLINE_STOPWORDS = {
     "new", "major",
 }
 
-TOKEN_BUDGET_CHARS = 25_000 * 4   # ~25k tokens, rough chars/4 heuristic (B1)
+TOKEN_BUDGET_CHARS = 130_000   # v13: was 100k. No model reads digest.json; a tight cap only shortened teasers
+MAX_LOOKALIKES = 4             # v13: per section, shown to the editor as SEEN instead of dropped
 
 # Small, hand-set source-quality weights (B2). Modest — a nudge, not a filter.
 # Matched case-insensitively against the entry's `source` string.
@@ -505,7 +506,8 @@ def score(entry, now, max_age_hours=None):
         s += 10.0 * max(0.0, 1.0 - age_h / RECENCY_HORIZON_H)
     else:
         s += 1.5
-    s += ed.interest_score(entry.get("title", "") + " " + entry.get("summary", ""))
+    s += ed.interest_score(entry.get("title", "") + " " + entry.get("summary", ""),
+                           tech=entry.get("_slug", "ai") in ed.TECH_FAMILY)
     s += source_weight(entry.get("source", ""))
     s += ed.pr_penalty(entry.get("_pr") or [])
     s += ed.format_penalty(entry.get("_fmt") or [])
@@ -645,13 +647,15 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
     PR, format and section-fit problems are scored AND shown to the selector."""
     raw = section.get("entries", []) or []
     max_stories = section.get("max_stories") or 4
-    keep = min(max_stories * BUFFER_MULT, SECTION_HARD_CAP)
+    keep = section.get("shortlist") or min(max_stories * BUFFER_MULT, SECTION_HARD_CAP)
+    source_cap = section.get("per_source") or MAX_PER_SOURCE
+    brief = bool(section.get("shortlist"))      # v13: a long headline-only list (Rajasthan)
     max_age_hours = section.get("window_hours") or DEFAULT_MAX_AGE_HOURS
     slug = section.get("slug") or "x"
     is_opportunities = (slug == "opportunities")
     today = now.date()
 
-    seen_urls, seen_keys, pool = set(), set(), []
+    seen_urls, seen_keys, pool, lookalikes = set(), set(), [], []
     cross_day_dropped = 0
     for e in raw:
         url = e.get("link") or e.get("url")
@@ -661,14 +665,17 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
         if url in seen_urls or (k and k in seen_keys):
             continue
         repeat = memory.check(e.get("title", ""), (e.get("summary") or "")[:300], url) if memory is not None else None
-        if repeat and repeat['followup']:
-            e['followup'] = True
-            # v12: tell the editor what already ran (the `seen` label was never
-            # set, so follow-ups reached the editor looking brand new).
-            e['_seen'] = f"{repeat['date']}: {repeat['headline'].replace('==', '')[:90]}"
-        if (repeat and not repeat['followup']) or (not repeat and (url in used_urls or (k and k in used_keys))):
+        # v13: only the same link or title is dropped. A look-alike goes to the editor
+        # labelled SEEN (resemblance alone hid real news, about 2 stories a day).
+        if (repeat and repeat.get('same_url')) or url in used_urls or (k and k in used_keys):
             cross_day_dropped += 1
             continue
+        if brief and ed.local_junk(e):
+            continue
+        if repeat:
+            if repeat['followup']:
+                e['followup'] = True
+            e['_seen'] = f"{repeat['date']}: {repeat['headline'].replace('==', '')[:90]}"
         if ed.is_sponsored(e):                             # v7: paid copy is never news
             continue
         if ed.JUNK_TEXT_RX.search(e.get("summary") or ""):
@@ -687,7 +694,7 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
         e["_fit"] = ed.section_fit(slug, e)
         e["_yield"] = yield_prior.bonus(e.get("source", "")) if yield_prior else 0.0
 
-        pool.append(e)
+        (lookalikes if e.get('_seen') and not is_opportunities else pool).append(e)
 
     if is_opportunities:
         def opp_score(e):
@@ -713,7 +720,7 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
 
     def try_add(e, enforce_source_cap):
         src = (e.get("source") or "").strip().lower()
-        if enforce_source_cap and src and per_source.get(src, 0) >= MAX_PER_SOURCE:
+        if enforce_source_cap and src and per_source.get(src, 0) >= source_cap:
             return False
         sig = event_signature(e.get("title", ""))            # P2(e) flooding cap
         if sig and event_counts.get(sig, 0) >= EVENT_CAP_PER_SECTION:
@@ -735,6 +742,9 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
             if e not in chosen and not e.get("_seen"):
                 try_add(e, False)
 
+    late = sorted(((score(e, now, max_age_hours), e) for e in lookalikes), key=lambda x: x[0], reverse=True)
+    chosen += [e for s, e in late if s > float("-inf")][:MAX_LOOKALIKES]
+
     dropped = len(raw) - len(chosen)
 
     from collections import Counter
@@ -751,6 +761,9 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
         url = e.get("link") or e.get("url")
         if url and "news.google.com/rss/articles" in url and not os.environ.get("DC_OFFLINE"):
             url = resolve_gnews_url(url)
+            if url in used_urls:                 # v13: known rerun once the real link is out
+                cross_day_dropped += 1
+                continue
         sid = e.get("id") or make_id(slug, url)
         summary = (e.get("summary") or "")[:SUMMARY_CHARS]
         source = e.get("source") or section.get("name", "")
@@ -770,6 +783,8 @@ def shortlist_section(section, now, used_urls, used_keys, ref_year, memory=None,
             entry["kind"] = e["kind"]
         if e.get("_seen"):
             entry["seen"] = e["_seen"]
+        if brief:
+            entry["brief"] = True
         flags = (e.get("_pr") or []) + (e.get("_fmt") or [])
         if e.get("_fit", 0) < 0:
             flags.append(f"no clear fit with '{section.get('name', slug)}'")
@@ -841,8 +856,9 @@ def merge_opportunities_feed(sections_raw):
 def build_colophon(stats: dict) -> str:
     total = stats.get("feeds_total", 0)
     ok = stats.get("feeds_ok", 0)
-    failed = stats.get("feeds_failed", 0)
-    return f"{total} sources scanned · {ok} ok · {failed} failed"
+    if total and ok / total < 0.9:
+        return f"{ok} of {total} sources read, the rest could not be reached"
+    return f"{ok} sources read"
 
 
 def trim_digest_to_budget(digest_sections):
@@ -901,6 +917,7 @@ def shortlist_all(sections_raw, now, ref_year, used_urls, used_keys, memory, yie
         for e in sec.get('entries', []):
             url = e.get('link') or e.get('url') or ''
             e['id'] = make_id(sec.get('slug', 'x'), url)
+            e['_slug'] = sec.get('slug', 'x')
             refs_today[e['id']] = {'url': url, 'title': e.get('title', ''),
                                    'source': e.get('source', ''), 'image': e.get('image_url'),
                                    'published': e.get('published'), 'summary': e.get('summary', '')}
@@ -1053,7 +1070,9 @@ def main() -> None:
     for sec in digest_sections:
         lean_stories = []
         for s in sec.get("stories", []):
-            teaser = (s.get("extract") or s.get("summary") or "")[:LEAN_TEASER]
+            teaser = (s.get("extract") or s.get("summary") or "")[:150 if s.get("seen") else LEAN_TEASER]
+            if s.get("brief"):
+                teaser = ""
             lean = {"id": s.get("id"), "title": s.get("title"),
                     "source": s.get("source"), "teaser": teaser}
             if s.get("buzz"):
@@ -1083,7 +1102,7 @@ def main() -> None:
     # prior (the numerator is feeds/selected/<date>.json, written by select.yml).
     from collections import Counter as _C
     src_counts = _C(st.get("source", "") for sec in digest_sections
-                    for st in sec.get("stories", []))
+                    for st in sec.get("stories", []) if not st.get("brief") and not st.get("seen"))
     with open(SHORTLIST_LOG, "a", encoding="utf-8") as f:
         for src, n in src_counts.items():
             f.write(json.dumps({"date": paper_date(now), "source": src, "n": n},

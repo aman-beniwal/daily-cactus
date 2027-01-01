@@ -595,3 +595,8 @@ html{scroll-behavior:smooth}
 .recap-card .rc-q{border-bottom:1px solid var(--rule);padding:6px 0;font-size:15px}
 .recap-card .rc-q summary{cursor:pointer}
 .recap-card .rc-q p{margin:6px 0 2px 18px;font-weight:600}
+
+/* ---------- v13 (Jan 2027): "Still running" strip ---------- */
+.alsotop.running ul{margin:6px 0 0;padding-left:18px}
+.alsotop.running li{margin-bottom:5px;line-height:1.4}
+.alsotop.running strong{font-weight:600}

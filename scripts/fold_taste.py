@@ -32,6 +32,7 @@ Keeps TASTE.md's line budget: only sections with a CLEAR lean (>=70% one way,
 without bound.
 """
 import json
+import os
 import re
 import sys
 import pathlib
@@ -49,6 +50,7 @@ MAX_EXAMPLES = 5   # v12: headlines per liked/disliked line
 WINDOW_DAYS = 90
 LEDGER = ROOT / "feeds" / "votes.jsonl"
 SELECTIONS = ROOT / "selections"
+EDITIONS = pathlib.Path(os.environ.get("EDITIONS_DIR") or ROOT / "existing_editions" / "editions")
 
 
 NON_TOPIC = {"front", "opportunities", "unknown", ""}
@@ -88,37 +90,65 @@ def resolve_front(story_id: str) -> str:
     return f"{date}/{re.sub(r'-[0-9a-f]{10}$', '', pick)}/{tag}"
 
 
+ID_RX = re.compile(r"^\d{4}-\d{2}-\d{2}/[a-z-]+/(?:lead|fp\d{1,2}|\d{1,3})$")
+
+
+def printed_headline(story_id: str) -> str:
+    """The headline as PRINTED (never text from the issue). Front page counts from 1
+    (`fp1`), section stories from 0. '' when the paper or card can't be found."""
+    try:
+        date, slug, tag = story_id.split("/")
+        ed = json.loads((EDITIONS / f"{date}.json").read_text())
+        if tag == "lead":
+            card = ed["lead"]
+        elif tag.startswith("fp"):
+            card = ed["frontpage"][int(tag[2:]) - 1]
+        else:
+            card = next(s for s in ed["sections"] if s["slug"] == slug)["stories"][int(tag)]
+        return re.sub(r"={2,}|_{2,}", "", card["headline"]).strip()[:80]
+    except Exception:                                   # noqa: BLE001
+        return ""
+
+
 def normalise(e: dict) -> dict:
-    """Accept the old per-issue shape {story_id, vote} and the batch shape
-    {id, vote, date, at}."""
-    sid = e.get("story_id") or e.get("id") or ""
-    out = {"story_id": resolve_front(sid), "vote": e.get("vote"),
-           "date": e.get("date") or sid[:10], "at": e.get("at", "")}
-    if str(e.get("h") or "").strip():          # v12: votes carry a short headline
-        out["h"] = str(e["h"]).strip()[:80]
+    """Accept {story_id, vote} and {id, vote, date, at}; any headline sent is ignored."""
+    sid = str(e.get("story_id") or e.get("id") or "")
+    return {"story_id": resolve_front(sid) if ID_RX.match(sid) else "", "vote": e.get("vote"),
+            "date": sid[:10], "at": str(e.get("at") or "")[:16]}
+
+
+def expand(payload) -> list:
+    """Events from a batch: the v13 shape {"v":2,"up":[ids],"down":[ids]} or the old array."""
+    if isinstance(payload, dict):
+        return [{"id": i, "vote": k} for k in ("up", "down") for i in payload.get(k) or []]
+    out = []
+    for x in payload if isinstance(payload, list) else []:
+        out += expand(x) if isinstance(x, dict) and x.get("v") == 2 else [x] if isinstance(x, dict) else []
     return out
 
 
 def update_ledger(events: list) -> list:
-    """Append new votes to the ledger; return the votes inside the window."""
+    """Append new votes; return the votes inside the window, ONE per story, newest wins
+    (batches are re-sent whole, so a repeat of a known vote is ignored)."""
     import datetime
-    seen, rows = set(), []
+    latest = {}
     if LEDGER.exists():
         for line in LEDGER.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
-                rows.append(r)
-                seen.add((r["story_id"], r.get("at", ""), r["vote"]))
-    new = [e for e in map(normalise, events)
-           if e["vote"] in ("up", "down") and (e["story_id"], e["at"], e["vote"]) not in seen]
+                latest[r["story_id"]] = r
+    new = []
+    for e in map(normalise, events):
+        if e["story_id"] and e["vote"] in ("up", "down") and (latest.get(e["story_id"]) or {}).get("vote") != e["vote"]:
+            latest[e["story_id"]] = e
+            new.append(e)
     if new:
         LEDGER.parent.mkdir(parents=True, exist_ok=True)
         with open(LEDGER, "a", encoding="utf-8") as f:
             for e in new:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        rows += new
     cutoff = (datetime.date.today() - datetime.timedelta(days=WINDOW_DAYS)).isoformat()
-    return [r for r in rows if (r.get("date") or "") >= cutoff]
+    return [{**r, "h": printed_headline(r["story_id"])} for r in latest.values() if (r.get("date") or "") >= cutoff]
 
 
 def summarize(events):
@@ -147,7 +177,7 @@ def summarize(events):
     lines = lines[:MAX_LINES]
     # v12: concrete examples teach the editor topics, not just sections (newest first)
     recent = sorted((e for e in events if e.get("h") and e.get("vote") in ("up", "down")),
-                    key=lambda e: e.get("at", ""), reverse=True)
+                    key=lambda e: e.get("date", ""), reverse=True)
     for vote, word in (("up", "liked"), ("down", "disliked")):
         hs = list(dict.fromkeys(e["h"] for e in recent if e["vote"] == vote))[:MAX_EXAMPLES]
         if hs:
@@ -169,7 +199,7 @@ def apply(taste_text: str, lines: list) -> str:
 
 def main():
     raw = sys.stdin.read()
-    events = json.loads(raw) if raw.strip() else []
+    events = expand(json.loads(raw)) if raw.strip() else []
     window = update_ledger(events)
     lines = summarize(window)
     text = TASTE.read_text() if TASTE.exists() else "# TASTE\n\n## More of\n"

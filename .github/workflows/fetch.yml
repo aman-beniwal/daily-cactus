@@ -30,6 +30,10 @@ on:
         description: 'Fetch even if today''s paper already exists (true/false)'
         required: false
         default: 'false'
+      test_refusal:
+        description: 'Test: pretend Google refuses this machine, to exercise the rescue job (true/false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -74,6 +78,9 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      rescue: ${{ steps.fetch.outputs.rescue }}
+      broken: ${{ steps.digest.outputs.broken }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -84,82 +91,86 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        # trafilatura/readability-lxml/certifi: B1 full-text enrichment step
-        # (invoked from build_digest.py). requests/lxml come in as transitive
-        # deps of trafilatura.
+        # trafilatura/readability-lxml/certifi: full-text enrichment (build_digest.py).
         run: pip install --prefer-binary feedparser pyyaml trafilatura readability-lxml certifi
 
       - name: Fetch feeds
+        # v13: retries, then Bing, then yesterday's leftovers. If Google refuses this
+        # machine or many feeds fail, it sets rescue=true and the next job takes over.
         id: fetch
+        env:
+          DC_FORCE_REFUSAL: ${{ github.event.inputs.test_refusal == 'true' && '1' || '' }}
         run: python scripts/fetch_feeds.py
 
-      - name: Fetch opportunities (Unstop, 10times, Luma, Devpost)
-        # P7: real event/opportunity sources -> feeds/opportunities.json,
-        # merged into the 'opportunities' section by build_digest.py below.
-        # These are mostly undocumented endpoints that WILL break eventually —
-        # each source fails independently and this step never blocks the rest
-        # of the pipeline (build_digest degrades gracefully if the file is
-        # missing/empty; see merge_opportunities_feed).
-        run: python scripts/fetch_opportunities.py || echo "fetch_opportunities failed, continuing"
+      - name: Hand over to a fresh machine
+        if: steps.fetch.outputs.rescue == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: latest-feeds
+          path: feeds/latest.json
+          retention-days: 3
 
-      - name: Build lean digest (dedup, rank, shortlist, enrich)
-        # Turns the raw ~500-story latest.json into feeds/digest.json (the
-        # small, url/image-free file the routine reads) + per-date
-        # feeds/refs/<date>.json + feeds/refs.json (legacy rolling union).
-        # This is the main token-saving step: all dedup/ranking/trimming/
-        # enrichment happens here on free runners, not in the token-billed
-        # routine. Order: dedup -> rank -> shortlist -> enrich (see A4/A5/B1/B2
-        # in scripts/build_digest.py).
+      - name: Build digest, markets, commit
+        if: steps.fetch.outputs.rescue != 'true'
         id: digest
-        run: python scripts/build_digest.py | tee digest_output.log
+        run: bash scripts/digest_and_commit.sh
 
-      - name: Markets snapshot
-        # B5 — zero-token; assemble_edition.py injects this verbatim later.
-        # Never blocks the pipeline: a market-fetch failure just means no
-        # markets bar today (edition.markets is optional).
-        run: python scripts/fetch_markets.py || echo "markets fetch failed, continuing"
+      - name: Source health issue (opens only when coverage suffers, closes itself)
+        if: steps.fetch.outputs.rescue != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/rolling_issue.py source_health_state.json
 
-      - name: Commit feeds
-        run: |
-          git config user.name  "Daily Cactus Bot"
-          git config user.email "bot@dailycactus.local"
-          git add feeds/latest.json feeds/digest.json feeds/digest_lean.json feeds/refs.json feeds/refs/ feeds/markets.json feeds/feed_stats.jsonl feeds/opportunities.json feeds/shortlist_log.jsonl
-          # Only commit if something actually changed
-          git diff --staged --quiet || git commit -m "Fetch feeds $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+  # v13: on 1 Jan 2027 Google refused all 25 searches on one machine while another
+  # machine, minutes later, had no trouble. So: a new machine refetches what failed.
+  rescue:
+    needs: fetch
+    if: needs.fetch.outputs.rescue == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      broken: ${{ steps.digest.outputs.broken }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Health check — flag a broken or empty digest
-        # A6: never let a thin/broken paper fail silently. Fires on a build_digest
-        # non-zero exit (only reached if it hit the outer except-and-reraise) OR
-        # the "DIGEST_EMPTY" marker it prints when zero candidates survived.
-        if: always()
-        run: |
-          if [ "${{ steps.digest.outcome }}" = "failure" ] || grep -q "DIGEST_EMPTY" digest_output.log; then
-            echo "DIGEST_BROKEN=1" >> "$GITHUB_ENV"
-          fi
-          if grep -q "DEDUP_BROKEN" digest_output.log; then
-            echo "DIGEST_BROKEN=1" >> "$GITHUB_ENV"
-            echo "DEDUP_BROKEN=1" >> "$GITHUB_ENV"
-          fi
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
+      - name: Install dependencies
+        # trafilatura/readability-lxml/certifi: full-text enrichment (build_digest.py).
+        run: pip install --prefer-binary feedparser pyyaml trafilatura readability-lxml certifi
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: latest-feeds
+          path: feeds
+
+      - name: Refetch what failed
+        run: python scripts/fetch_feeds.py --repair || echo "repair failed, using what we have"
+
+      - name: Build digest, markets, commit
+        id: digest
+        run: bash scripts/digest_and_commit.sh
+
+      - name: Source health issue (opens only when coverage suffers, closes itself)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/rolling_issue.py source_health_state.json
+
+  health:
+    # A6: never let a broken or empty digest fail silently.
+    needs: [gate, fetch, rescue]
+    if: always() && (needs.fetch.result == 'failure' || needs.rescue.result == 'failure' || needs.fetch.outputs.broken == '1' || needs.rescue.outputs.broken == '1')
+    runs-on: ubuntu-latest
+    steps:
       - name: Open a health issue
-        if: always() && (steps.fetch.outcome == 'failure' || env.DIGEST_BROKEN == '1')
         uses: actions/github-script@v7
         with:
           script: |
-            const title = `Daily Cactus fetch health: ${new Date().toISOString().slice(0,10)}`;
-            const body = [
-              `fetch step outcome: ${{ toJSON(steps.fetch.outcome) }}`,
-              `digest step outcome: ${{ toJSON(steps.digest.outcome) }}`,
-              `digest empty/broken flag: ${process.env.DIGEST_BROKEN || '0'}`,
-              `repeat filter broken (no past editions loaded): ${process.env.DEDUP_BROKEN || '0'}`,
-              '',
-              'See the Actions run log for details. The paper may be thin or missing today.',
-            ].join('\n');
             await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title,
-              body,
-              labels: ['health'],
+              owner: context.repo.owner, repo: context.repo.repo, labels: ['health'],
+              title: `Daily Cactus fetch health: ${new Date().toISOString().slice(0,10)}`,
+              body: 'fetch: ${{ needs.fetch.result }} (broken digest: ${{ needs.fetch.outputs.broken || 0 }})\nrescue: ${{ needs.rescue.result }} (broken digest: ${{ needs.rescue.outputs.broken || 0 }})\n\nSee the Actions run log. The paper may be thin or missing today.',
             });

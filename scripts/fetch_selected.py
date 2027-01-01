@@ -184,6 +184,8 @@ def collect_ids(sel: dict) -> tuple:
             add(i)
         for i in (sec.get("also") or []):
             add(i, is_also=True)
+    for i in (sel.get("running") or []):        # v13: "Still running" lines
+        add(i, is_also=True)
     for i in (sel.get("opportunities") or []):
         add(i)
     for i in (sel.get("longform") or []):
@@ -431,6 +433,38 @@ def fetch_one(sid: str, refs: dict, fallbacks: dict, start: float, lite: bool = 
     }
 
 
+DOI_RX = _re.compile(r"\b10\.\d{4,9}/[^\s\"'<>()\[\],;]+")
+OLD_STUDY_DAYS = 120
+
+
+def crossref_date(doi: str) -> str:
+    """'YYYY-MM' or 'YYYY-MM-DD' from Crossref (free, no key, no contact details sent), or ''."""
+    try:
+        req = _ur.Request(f"https://api.crossref.org/works/{_up.quote(doi)}", headers={"User-Agent": "news-reader/1.0"})
+        with _ur.urlopen(req, timeout=10, context=_SSL_CTX) as r:
+            msg = json.loads(r.read())["message"]
+        parts = [min(p) for k in ("published-online", "published-print", "published")
+                 if (p := (msg.get(k) or {}).get("date-parts")) and p[0] and p[0][0]]
+        return "-".join(f"{n:02d}" for n in min(parts)) if parts else ""
+    except Exception:                                          # noqa: BLE001
+        return ""
+
+
+def old_study_date(text: str, paper_date: str) -> str:
+    """v13: the study's own publication date when it is over OLD_STUDY_DAYS old, else ''.
+    Only when the article names exactly one DOI, so a cited older paper can't mislead."""
+    dois = {d.rstrip(".").lower() for d in DOI_RX.findall(text or "")}
+    if len(dois) != 1:
+        return ""
+    found = crossref_date(dois.pop())
+    try:
+        y, m, d = (found.split("-") + ["28", "28"])[:3] if found.count("-") else (found, "12", "28")
+        age = (datetime.date.fromisoformat(paper_date) - datetime.date(int(y), int(m), min(int(d), 28))).days
+    except ValueError:
+        return ""
+    return found if age > OLD_STUDY_DAYS else ""
+
+
 def write_placeholder(date_str: str, reason: str) -> None:
     SELECTED_DIR.mkdir(parents=True, exist_ok=True)
     out = SELECTED_DIR / f"{date_str}.json"
@@ -474,6 +508,10 @@ def main() -> None:
         else:
             got_none += 1
         entry["dupes"] = dupe_map.get(sid, [])
+        if sid.startswith(("science-mind-", "health-tech-")) and entry["text_source"] == "full":
+            old = old_study_date(entry["fulltext"], date)
+            if old:
+                entry["study_date"] = old
         if sid in sel.get("followups", []) or (refs.get(sid) or {}).get("followup"):
             entry["followup"] = True
         stories[sid] = entry

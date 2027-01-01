@@ -103,12 +103,11 @@ def test_v101_facts_only_cards_derived_tags_caps_and_dedupe():
     lf = out["sections"][-1]["stories"][0]
     assert lf["signal"] == ["why read"]                                             # longform keeps its why-read
     assert [c["id"] for c in out["sections"][0]["stories"]] == ["S2"]               # S1 duplicate of F1 dropped
-    assert [p["name"] for p in out["patterns"]] == ["AI chips are a security fight", "AI trade loses support",
-                                                    "Weak monsoon hits crops"]       # 3rd AI pattern capped
-    assert out["patterns"][1]["update"] is True and out["patterns"][2]["watch"] == "rabi data"
+    assert [p["name"] for p in out["patterns"]] == ["AI chips are a security fight", "Weak monsoon hits crops"]   # v13: 1 AI item
+    assert out["patterns"][1]["watch"] == "rabi data"
     assert out["frontpage"][1]["evidence_of"] == "AI chips are a security fight"     # derived from evidence
     assert out["sections"][0]["stories"][0]["evidence_of"] == "Weak monsoon hits crops"
-    assert out["takeaways"] == [{"id": "L", "line": "Enforcement is the test."}]   # v12.1: back, 0-3
+    assert not out.get("takeaways")                                                 # v13: none on the lead or front page
 
 
 def test_v101_memory_says_what_was_already_told(tmp_path):
@@ -190,4 +189,5 @@ def test_v12_breadth_cap_and_thread_rest():
              "patterns": [{"name": "US closes chip export loopholes", "thread": "t-chips", "line": "l", "evidence": ["L"]}]}
     out = nr.validate_draft(draft, sel2, ledger)
     assert out["patterns"] == [] and out["threads_touched"] == [{"thread": "t-chips", "evidence": ["L"]}]
-    assert not nr.resting({"shown": ["2026-11-28"]}, "2026-12-01")
+    assert nr.resting({"shown": ["2026-11-28"]}, "2026-12-01")        # v13: 3 days
+    assert not nr.resting({"shown": ["2026-11-27"]}, "2026-12-01")

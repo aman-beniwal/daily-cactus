@@ -17,7 +17,7 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
 
 ## Undercurrents (`patterns`): six rules
 1. **One item = one specific change** ("AI data centres are hitting power limits"). Never a topic ("AI news"), one company, or a catch-all ("India is building resilience"). Every sentence of the item is about that change: no "Separately, ..." add-ons.
-2. **How many:** 2-5 items, best first. At most 2 about AI. At most 2 that continue a thread. Thin day: fewer. Never invent one.
+2. **How many:** 1-3 items, best first. At most 1 about AI, chips, data centres or tech markets. At most 2 that continue a thread. A thread marked **RESTING** was shown in the last 3 days: never show it, pick another change. Thin day: fewer. Never invent one.
 3. **Evidence:** `evidence` = ids of today's stories that DIRECTLY show the change (same country or topic is not enough). A new trend needs at least 2; a thread item needs at least 1.
 4. **Threads:** THREADS (in the input) lists trends the reader already knows, each with a stable id.
    - Same trend as a thread, even with a new angle or sharper name? Put its id in `thread`. Never rename to look new.
@@ -30,14 +30,15 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
 ### Undercurrents: plain words and context (v12)
 - The reader meets Undercurrents BEFORE the cards. Each item must make sense on its own: name the countries, companies and people involved ("the US Commerce Department", "Israel's parliament"), never "the rule", "the deal", "the bank" without saying which.
 - No unexplained jargon: gloss a term the first time ("Entity List (US trade blacklist)", "Section 301 (a US trade law that allows tariffs)"), or use plain words instead.
-- Variety: at most 2 items about AI, chips, data centres or tech markets together. Prefer trends from different fields (India's society and politics, climate, health, science, economy, world) when today's stories support them.
+- Variety: prefer trends from different fields (India's society and politics, climate, health, science, economy, world) when today's stories support them.
 
 ## Also at the top
 - **money** ("Where the money went"): every ALSO item that is one company's funding round goes HERE instead of its section's `also`: `id`, `company`, `amount` (as written, with currency), `hq` (where the company is based, "Bengaluru, India" or "San Francisco, US", ONLY if the text says it; else omit), `sector` (2-4 words), `line` (at most 20 words: what the company does and who invested). Code adds the links. Use rounds as pattern evidence only when they show a real shift.
-- **takeaways** ("Other takeaways"): **0 to 3**, and zero is a normal day. Only for a big story that fits no Undercurrent and whose consequence would change how the reader thinks about India, the world or his work. Never to fill space, never a restatement of the card, never a story already in a pattern's evidence, never on a FOLLOW-UP story. Each has:
+- **takeaways** ("Other takeaways"): **0 to 3**, and zero is a normal day. Only for a big story that fits no Undercurrent and whose consequence would change how the reader thinks about India, the world or his work. Never to fill space, never a restatement of the card, never a story already in a pattern's evidence, never on a FOLLOW-UP story, never on the lead or a front-page story (the reader reads those anyway). Each has:
   - `id` of the story;
   - `context` (at most 25 words): what happened, where and to whom, so it makes sense BEFORE the card is read ("US regulators shut Indiana's United Fidelity Bank, the largest US bank failure in two years, costing the deposit insurance fund $1.83 billion.");
   - `line` (at most 30 words): the second-order consequence in plain words, reasoned from fundamentals (who gains, who pays, what has to happen next). Name the country and actors; no jargon without a gloss.
+- **running** ("Still running"): for each input block marked RUNNING, one object {"id", "line"}. At most 22 words: only what is new today, who did it, and its number. No background. Never write a RUNNING story as a card.
 - There is no opportunities list any more. Don't write one.
 
 ## What to write for each story
@@ -45,6 +46,7 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
 - **where** — 1-3 words: where the story happens. A country ("Israel", "US"), an Indian state or city when the story is local ("Rajasthan", "Jaipur"), "India" for national stories, "Global" when it spans many countries. Required on every card.
 - **Context for continuing stories** — if the story is a step in a longer saga, one point (usually the second) gives the background in a sentence from the text: who the people are and what happened before ("Eisenkot, a former army chief, leads the largest opposition party after the election").
 - **FOLLOW-UP** cards (marked in the input): the reader already saw this story. The hook says what is NEW since then; don't retell the old facts beyond one line of context.
+- **STUDY PUBLISHED** (marked on some science blocks): the study is months old. The hook must say so ("a study from July 2025").
 - **hook** — ONE sentence, at most 30 words: the single most important fact, leading with its number. Never a restatement of the headline, never scene-setting.
 - **points** — 3-5 bullets, each at most 30 words, one fact or idea each, starting with the substance (not "The company said…").
 - **Completeness (Pareto) — the reader must NEVER need to open the article.** Before writing, list to yourself the 80% that matters in the piece: who, what exactly, how much, why/how it happened, what it is compared with, what happens next and who is affected. Every item on that list must appear in hook + points; drop colour, quotes and background that add nothing. Soft size guide: 90-130 words for hook + points on a full-text story (lead/front may run to ~150); fewer for a thin story. Crisp beats long: no sentence may exist only to sound complete.
@@ -70,6 +72,7 @@ He reads the news (cards: what happened), then **Undercurrents** at the top (the
  "patterns": [{"name": "...", "force": "capital", "line": "...", "why": "...", "watch": "...", "connects": "...", "thread": "<thread id, or omit if new>", "evidence": ["<id>", "<id>"]}],
  "threads_touched": [{"thread": "<thread id>", "evidence": ["<id>"]}],
  "takeaways": [{"id": "...", "context": "...", "line": "..."}],
+ "running": [{"id": "...", "line": "..."}],
  "money": [{"id": "...", "company": "...", "amount": "...", "hq": "...", "sector": "...", "line": "..."}],
  "lead": {"id": "...", "headline": "...", "where": "...", "hook": "...", "points": ["..."], "key_stat": "...", "developing": false},
  "frontpage": [{"id": "...", "headline": "...", "where": "...", "hook": "...", "points": [...], "key_stat": "..."}],

@@ -103,6 +103,7 @@ jobs:
           RAW_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           EDITIONS_DIR: existing_editions/editions
           DATE_INPUT: ${{ github.event.inputs.date }}
+          STORYLINES: ${{ vars.STORYLINES }}     # v13 story memory: auto (default) | off | shadow | on
           EDITOR_MODEL: ${{ vars.EDITOR_MODEL }}
           WRITER_MODEL: ${{ vars.WRITER_MODEL }}
           EDITOR_EFFORT: ${{ vars.EDITOR_EFFORT }}

@@ -37,8 +37,8 @@ def test_validate_recap_cleans_and_caps():
 
 def test_assemble_passes_recap_with_story_urls(tmp_path, monkeypatch):
     import assemble_edition as ae
-    refs = {"world-1": {"url": "https://example.test/one", "title": "One", "source": "Outlet"},
-            "world-2": {"url": "https://example.test/two", "title": "Two", "source": "Outlet"}}
+    refs = {"world-1": {"url": "https://example.test/one", "title": "Israel coalition talks", "source": "Outlet"},
+            "world-2": {"url": "https://example.test/two", "title": "Coalition talks resume in Israel", "source": "Outlet"}}
     card = {"id": "world-1", "headline": "Israel coalition talks", "hook": "Talks resumed.",
             "points": ["Talks resumed in Jerusalem."]}
     draft = {"date": "2026-12-06", "lead": card, "frontpage": [], "sections": [],

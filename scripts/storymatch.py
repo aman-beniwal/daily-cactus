@@ -340,29 +340,19 @@ def cluster_candidates(sections, rank=None):
 
 
 def unique_selection(sel, digest):
-    """Reject repeated story picks, backfill that section by editor score."""
+    """Reject repeated story picks. v13: a duplicate is dropped, never swapped for a
+    leftover (those swaps printed one story twice 9 times in Dec 2026)."""
     result = copy.deepcopy(sel)
     candidates = {s['id']: s for sec in digest.get('sections', [])
                   for s in sec.get('stories', [])}
-    section_of = {s['id']: sec['slug'] for sec in digest.get('sections', [])
-                  for s in sec.get('stories', [])}
-    scores = sel.get('_scores') or {}
     fps = {i: candidate_fp(s) for i, s in candidates.items()}
     placed = []
     def unique(i):
         return i in fps and all(i != j and same_story(fps[i], fps[j]) < MATCH for j in placed)
-    def take(i, backfill=True):
+    def take(i):
         if unique(i):
             placed.append(i)
             return i
-        if backfill and i in section_of:
-            pool = sorted((j for j in candidates if section_of[j] == section_of[i]
-                           and not candidates[j].get('flags') and not candidates[j].get('seen')),
-                          key=lambda j: -scores.get(j, 0))
-            for j in pool:
-                if unique(j):
-                    placed.append(j)
-                    return j
         return None
     if result.get('lead'):
         result['lead'] = take(result['lead'])
@@ -371,8 +361,8 @@ def unique_selection(sel, digest):
         sec['stories'] = [j for i in sec.get('stories', []) if (j := take(i))]
     # Rails never reserve a position ahead of a full card.
     for sec in result.get('sections', []):
-        sec['also'] = [j for i in sec.get('also', []) if (j := take(i, False))]
-    result['longform'] = [j for i in result.get('longform', []) if (j := take(i, False))]
+        sec['also'] = [j for i in sec.get('also', []) if (j := take(i))]
+    result['longform'] = [j for i in result.get('longform', []) if (j := take(i))]
     result['dupes'] = {i: candidates[i]['dupes'] for i in candidates if candidates[i].get('dupes')}
     result['followups'] = [i for i in candidates if candidates[i].get('followup')]
     return result
@@ -384,17 +374,21 @@ def source_text(sid, stories, dupes=None):
     return '\n'.join((stories.get(i) or {}).get('fulltext') or '' for i in dict.fromkeys(ids))
 
 
-def filter_repeats(edition, memory):
-    """Final body-aware repeat check, also catches terse/missing RSS teasers."""
+def filter_repeats(edition, memory, lookalikes=None):
+    """Final repeat check. v13: only the SAME LINK is deleted. Look-alikes are kept and
+    logged in `lookalikes` (in Dec 2026 resemblance deleted 14 real stories, caught 5 repeats)."""
     result = copy.deepcopy(edition)
     dropped = []
     def keep(card):
         match = memory.check(card.get('headline', ''), card_text(card), card.get('url'))
-        if match and not match['followup']:
+        if match and match.get('same_url'):
             dropped.append({'kept': match['date'] + ': ' + match['headline'],
                             'dropped': card.get('id') or card.get('headline')})
             return False
-        if match:
+        if match and lookalikes is not None:
+            lookalikes.append({'card': card.get('headline'), 'id': card.get('id'),
+                               'like': match['date'] + ': ' + match['headline'], 'followup': match['followup']})
+        if match and match['followup']:
             card['followup'] = True
         return True
     if result.get('lead') and not keep(result['lead']):

@@ -31,13 +31,13 @@ Rule of thumb: **the writer writes words, code does numbers.** The writer never 
 
 ## 4. Rules for one item (the writer follows these, code enforces the caps)
 1. One specific change, never a topic, one company or a catch-all. No "Separately, ..." add-ons.
-2. 2-5 items a day. At most 2 about AI. At most 2 continuing a thread. Fewer on a thin day.
+2. 1-3 items a day (v13, was 2-5). At most 1 about AI or chips (was 2). At most 2 continuing a thread. Fewer on a thin day.
 3. Evidence: a new trend needs 2 or more of today's stories; a continuing thread needs 1.
 4. A continuing thread appears only with a real new development, and says only what is new.
 5. Stories that add to a thread without earning an item go in `threads_touched` (counted, not shown).
 
 Code drops: a new item with only 1 story, items over the AI or thread caps, anything past 5 items.
-v12: a thread SHOWN as an item in the last 2 days rests (`THREAD_COOLDOWN_DAYS`): its stories go to
+v12: a thread SHOWN as an item in the last 3 days (v13; was 2) rests (`THREAD_COOLDOWN_DAYS`): its stories go to
 `threads_touched` (still counted) instead of a new item. The AI cap also counts chips, data centres,
 GPUs and Nvidia. Items must name countries and actors and gloss jargon (they are read before the cards).
 A "new" item whose name matches a known thread is attached to that thread.
@@ -71,5 +71,6 @@ Each item shows its number, name, force chip and status chip, then the line, "Wh
 ## Change log
 - 9 Nov 2026: "What's changing" block (v10).
 - 20 Nov 2026: renamed "The Big Picture"; threads with stable ids (v11).
+- 1 Jan 2027 (v13): 3 items at most, 1 on AI, 3-day rest, resting threads marked in the writer's input, no takeaway on a lead or front-page card.
 - 30 Nov 2026 (v12): 2-day rest for a shown thread; wider AI cap; "Other takeaways" retired; plain-words rule.
 - 23 Nov 2026: renamed **Undercurrents**. Statuses simplified to New / Back again / Growing / Ongoing. "Nth time in N weeks" line for returning trends. Writer rules rewritten as six numbered rules.

@@ -18,15 +18,13 @@
 # manifest workflow can never fire. Running it as a post-deploy job here works
 # because this workflow is triggered by the claude/*/main push, where it exists.
 #
-# Routines push to claude/* branches by default; we also accept main.
+# v13: only main publishes. A push to a claude/* branch never touches the live site.
 
 name: Publish Daily Cactus
 
 on:
   push:
     branches:
-      - 'claude/**'    # Claude Code routine branch
-      - 'gemini/**'    # Antigravity / Gemini agent branch
       - 'main'
     paths:
       - 'drafts/**'
@@ -68,6 +66,7 @@ jobs:
         id: assemble
         env:
           EXISTING_EDITIONS_DIR: existing_editions/editions
+          DC_QUALITY_DIR: site/quality     # v13: kept on gh-pages (used to be lost with the runner)
           FORCE_DATE: ${{ github.event.inputs.force_date }}   # via env, validated (no shell injection)
         run: |
           if [ -n "$FORCE_DATE" ]; then
@@ -80,14 +79,14 @@ jobs:
       # v7: the stale-prompt warning used to print to this log and nowhere
       # else — it fired every day for a month unseen. Now it opens ONE issue
       # (GitHub emails the owner) and never duplicates an open one.
-      - name: Flag a stale writer prompt
+      - name: Flag cards written without hook/points
         if: hashFiles('publish_health.txt') != ''
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const body = fs.readFileSync('publish_health.txt', 'utf8');
-            const title = 'Daily Cactus: the WRITE routine is on an out-of-date prompt';
+            const title = 'Daily Cactus: the writer returned cards without hook/points';
             const open = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'health'});
             const existing = open.data.find(i => i.title === title);
@@ -97,7 +96,7 @@ jobs:
             } else {
               await github.rest.issues.create({owner: context.repo.owner,
                 repo: context.repo.repo, title, labels: ['health'],
-                body: body + '\nFix: open the WRITE routine on claude.ai and paste the whole of ROUTINE_PROMPT_B.md. Close this issue after the next edition publishes cleanly.'});
+                body: body + '\nSee the newsroom run log. Close this issue after the next edition publishes cleanly.'});
             }
 
       - name: Deploy site/ to gh-pages

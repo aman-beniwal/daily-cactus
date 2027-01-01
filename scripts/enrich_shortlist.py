@@ -244,6 +244,8 @@ def enrich_sections(digest_sections, refs_today):
     fetched = skipped = failed = dated = 0
     for section in digest_sections:
         for story in section.get("stories", []):
+            if story.get("seen") or story.get("brief"):
+                continue                       # v13: headline is enough; the time budget is fixed
             if time.time() - start > TOTAL_TIME_BUDGET:
                 skipped += 1
                 continue

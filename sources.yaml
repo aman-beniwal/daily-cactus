@@ -293,6 +293,8 @@ sections:
   - name: "Rajasthan & Jaipur"
     slug: rajasthan
     max_stories: 3        # v12 (30 Nov 2026): the reader lives in Jaipur; local news had no home
+    shortlist: 45         # v13: the editor sees the whole cleaned local list, headlines only
+    per_source: 45
     window_hours: 48
     angle: "NEW v12. What matters in Rajasthan and Jaipur: state government and policy, water and climate, infrastructure and transport, economy and jobs, culture, festivals and events coming up. Skip gold prices, weather boilerplate, petty crime and horoscopes."
     feeds:

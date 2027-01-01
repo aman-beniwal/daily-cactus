@@ -43,7 +43,7 @@ import pathlib
 import os
 
 import storymatch as sm
-from editorial import RecentMemory
+from editorial import RecentMemory, sig_tokens as sig_tokens_ed
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAFTS = pathlib.Path(os.environ.get("DC_DRAFTS_DIR", str(ROOT / "drafts")))
@@ -485,6 +485,9 @@ def build_story(item, refs, warnings, allow_read=True, text_source=None):
         "image": ref.get("image") or og_images.get(sid),      # v8.3: article's own preview image
         "developing": bool(item.get("developing", False)),
     }
+    st = item.get("storyline")
+    if isinstance(st, dict) and st.get("name"):        # v13: the running story this card belongs to
+        story["storyline"] = {"id": str(st.get("id") or ""), "name": str(st["name"])}
     if item.get("followup") or ref.get("followup"):
         story["followup"] = True
     # v6 bullet summary — additive. `hook` is the one-line numbers-first
@@ -696,7 +699,9 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
         stories = [s for s in (
             build_story(x, refs, warnings, False, ts) for x in sec.get("stories", []) or []
         ) if s]
-        if not stories:
+        # v13: a section with only one-liners is kept (59 of 262 were lost in Dec 2026)
+        rail = build_also_rail(sec.get("also"), refs, warnings)
+        if not stories and not rail:
             continue
         out_sec = {
             "name": names.get(slug, slug.replace("-", " ").title()),
@@ -710,7 +715,6 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
         # audited on 2026-07-29, despite the full text having been fetched for
         # each one. build_story()'s story-level `also` handling is kept for
         # older drafts that put the rail on a story instead.
-        rail = build_also_rail(sec.get("also"), refs, warnings)
         if rail:
             out_sec["also"] = rail
         sections.append(out_sec)
@@ -752,6 +756,13 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
     money = build_money(draft.get("money"), refs, warnings)
     if money:
         edition["money"] = money
+    # v13 "Still running": one line per long-running story whose step did not get a card
+    running = []
+    for r in draft.get("running") or []:
+        for row in build_also_rail([r], refs, warnings):
+            running.append({"story": str(r.get("story") or "").strip(), **row})
+    if running:
+        edition["running"] = running
     takeaways = []
     for tk in draft.get("takeaways") or []:
         r = refs.get((tk or {}).get("id")) if isinstance(tk, dict) else None
@@ -771,9 +782,12 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
         out_rc["stories"] = []
         for st in rc["stories"]:
             row = {k: st[k] for k in ("title", "where", "line", "so_what") if st.get(k)}
-            urls = [refs[i]["url"] for i in st.get("ids") or [] if (refs.get(i) or {}).get("url")]
-            if urls:
-                row["url"] = urls[-1]          # the latest card on the storyline
+            # v13: the latest listed card that is really about this (2 of 22 links were wrong in Dec 2026)
+            want = sig_tokens_ed(f"{st.get('title', '')} {st.get('line', '')}")
+            url = next((refs[i]["url"] for i in reversed(st.get("ids") or []) if (refs.get(i) or {}).get("url")
+                        and len(want & sig_tokens_ed(refs[i].get("title", ""))) >= 2), None)
+            if url:
+                row["url"] = url
             out_rc["stories"].append(row)
         edition["recap"] = out_rc
     # v11: Sunday review of threads (built by code in newsroom.py)
@@ -786,7 +800,11 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
     for pair in duplicate_drops:
         warnings.append(f"storymatch duplicate: kept {pair['kept']!r}, dropped {pair['dropped']!r}")
     memory = published_memory(date)
-    edition, repeat_drops = sm.filter_repeats(edition, memory)
+    lookalikes = []
+    edition, repeat_drops = sm.filter_repeats(edition, memory, lookalikes)
+    for pair in lookalikes:
+        warnings.append(f"look-alike kept: {pair['card']!r} resembles {pair['like']!r}")
+    edition["sections"] = [s for s in edition["sections"] if s.get("stories") or s.get("also")]
     for pair in repeat_drops:
         warnings.append(f"storymatch repeat: kept published {pair['kept']!r}, dropped {pair['dropped']!r}")
     if not memory:
@@ -803,7 +821,7 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
         if not source:
             warnings.append(f"grounding {sid!r}: source text unavailable")
     quality = {'date': date, 'quality': {**QUALITY, 'duplicate_drops': duplicate_drops,
-               'repeat_drops': repeat_drops, 'repeat_memory_cards': len(memory),
+               'repeat_drops': repeat_drops, 'lookalikes': lookalikes, 'repeat_memory_cards': len(memory),
                'grounding': grounding_rows, 'grounding_misses': sum(len(r['unsupported']) for r in grounding_rows)}}
     selected_dir = pathlib.Path(os.environ.get('DC_SELECTED_DIR', str(ROOT / 'feeds' / 'selected')))
     quality_dir = pathlib.Path(os.environ.get('DC_QUALITY_DIR', str(selected_dir.parent / 'quality')))
@@ -819,8 +837,8 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
     if DERIVED["count"]:
         print(f"    !! {DERIVED['count']} of {n_stories} stories arrived WITHOUT "
               f"hook/points — bullets were derived from the paragraph summary.")
-        print(f"    !! That means Routine B is running a STALE PROMPT. Re-paste "
-              f"ROUTINE_PROMPT_B.md into the WRITE routine to get model-written "
+        print(f"    !! The writer returned cards without hook/points. See the "
+              f"newsroom log; prompts/writer.md asks for model-written "
               f"bullets and highlights instead of derived ones.")
     print("    copy desk: " + ", ".join(f"{k}={v}" for k, v in QUALITY.items()))
     if DERIVED["count"] and n_stories and DERIVED["count"] >= max(3, n_stories // 4):
@@ -829,8 +847,7 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
         # file into a GitHub issue (-> email).
         (ROOT / "publish_health.txt").write_text(
             f"{date}: {DERIVED['count']} of {n_stories} cards arrived as paragraphs "
-            f"(no hook/points). The WRITE routine's pasted prompt is out of date — "
-            f"re-paste ROUTINE_PROMPT_B.md.\n")
+            f"(no hook/points). The writer ignored prompts/writer.md; see the newsroom log.\n")
     for w in warnings:
         print(f"    warn: {w}")
     if warnings_out is not None:

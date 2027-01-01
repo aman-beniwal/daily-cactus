@@ -41,9 +41,9 @@ def test_backfill_and_fallback_remove_reworded_story():
     c = candidate('india-c', 'Skyroot Vikram rocket reaches orbit')
     digest = {'sections': [{'slug': 'ai', 'stories': [a]}, {'slug': 'india-deep-tech', 'stories': [b, c]}]}
     sel = nr.validate_selection({'lead': 'ai-a', 'frontpage': ['india-b']}, digest)
-    assert sel['frontpage'] == ['india-c']
+    assert sel['frontpage'] == []            # v13: a duplicate is dropped, never swapped for a leftover
     fallback = nr.code_ranked_selection(digest)
-    assert fallback['frontpage'] == ['india-c']
+    assert fallback['frontpage'] == [] and 'india-c' in [i for s in fallback['sections'] for i in s['stories']]
 
 
 def test_followup_needs_new_focus_fact_not_background_number():
@@ -149,7 +149,7 @@ def test_fallback_front_backfill_uses_best_section_score():
     digest = {'sections': [{'slug': 'ai', 'stories': [a]}, {'slug': 'deep-tech', 'stories': [b, c, d]}]}
     sel = nr.validate_selection({'lead': 'ai-a', 'frontpage': ['deep-b'],
                                 'scores': {'deep-c': [1], 'deep-d': [5]}}, digest)
-    assert sel['frontpage'] == ['deep-d']
+    assert sel['frontpage'] == []            # v13: no backfill from unpicked leftovers
 
 
 def test_reworded_published_pairs_match_and_rounding_is_not_new():

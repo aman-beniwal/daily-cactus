@@ -135,27 +135,32 @@ window.daily.thumb = function (btn) {
   renderVoteBar();
 };
 
-// One prefilled issue carrying the whole batch, instead of one issue per vote.
-// v12 (30 Nov 2026): the button failed for the owner with ~20 votes. Now: no
-// `labels=` (the label never existed; taste.yml matches the title), the batch is
-// ALWAYS copied to the clipboard as a backup, and a batch too long for a link
-// opens an issue that asks for a paste. The page opens in the same tab on phones
-// (pop-up blockers), a new tab elsewhere.
-window.daily.exportVotes = function () {
+// One prefilled issue carrying the whole batch. v13: ids only (the headline is looked
+// up in the printed paper), so 150 votes fit in the link. 37 votes used to overflow it
+// and GitHub received an empty message. The batch is also copied as a backup.
+const VOTE_BATCH = 150;
+function voteBatch(votes) {
+  const v = votes.slice(-VOTE_BATCH);
+  const ids = (k) => v.filter((x) => x.vote === k).map((x) => x.id);
+  return { v: 2, up: ids("up"), down: ids("down") };
+}
+function voteIssueURL(votes) {
+  const title = `feedback batch — ${Math.min(votes.length, VOTE_BATCH)} votes`;
+  const body = "```json\n" + JSON.stringify(voteBatch(votes)) + "\n```";
+  return "https://github.com/aman-beniwal/daily-cactus/issues/new?title=" + encodeURIComponent(title) +
+    "&body=" + encodeURIComponent(body).replace(/%2F/g, "/").replace(/%2C/g, ",").replace(/%3A/g, ":");
+}
+window.daily.exportVotes = async function () {
   const votes = readVotes();
   if (!votes.length) return;
-  const json = "```json\n" + JSON.stringify(votes) + "\n```";
-  const title = encodeURIComponent(`feedback batch — ${votes.length} votes`);
-  const base = `https://github.com/aman-beniwal/daily-cactus/issues/new?title=${title}&body=`;
-  let url = base + encodeURIComponent(json);
-  const tooLong = url.length > 6000;
-  if (tooLong) url = base + encodeURIComponent("Paste the copied votes here (they are on your clipboard), then press Create.\n\n");
-  try { if (navigator.clipboard) navigator.clipboard.writeText(json).catch(() => {}); } catch (e) { /* ignore */ }
+  const url = voteIssueURL(votes);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText("```json\n" + JSON.stringify(voteBatch(votes)) + "\n```"); } catch (e) { /* ignore */ }
+  };
   const phone = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
-  if (phone) { window.location.href = url; return; }
-  const w = window.open(url, "_blank");
-  if (!w) window.location.href = url;        // pop-up blocked: go there in this tab
-  else if (tooLong) alert(`${votes.length} votes copied. Paste them into the GitHub page that just opened.`);
+  if (!phone && window.open(url, "_blank")) { copy(); return; }
+  await Promise.race([copy(), new Promise((r) => setTimeout(r, 800))]);   // finish copying before leaving
+  window.location.href = url;
 };
 
 window.daily.clearVotes = function () {
@@ -658,16 +663,14 @@ function moneyHTML(money) {
     `<tbody>${rows}</tbody></table></div></section>`;
 }
 
+function alsoItemHTML(a) {
+  const line = esc(a.line || "");
+  const src = a.source ? ` <span style="opacity:.7">&mdash; ${esc(cleanSource(a.source, a.url))}</span>` : "";
+  return (a.url ? `<a class="sk" href="${esc(a.url)}" target="_blank" rel="noopener">${line}</a>` : line) + src;
+}
 function alsoRailHTML(also) {
   if (!also || !also.length) return "";
-  const items = also.map((a) => {
-    const url = a.url ? esc(a.url) : "";
-    const line = esc(a.line || "");
-    const src = a.source ? ` <span style="opacity:.7">&mdash; ${esc(cleanSource(a.source, a.url))}</span>` : "";
-    return url
-      ? `<li><a class="sk" href="${url}" target="_blank" rel="noopener">${line}</a>${src}</li>`
-      : `<li>${line}${src}</li>`;
-  }).join("");
+  const items = also.map((a) => `<li>${alsoItemHTML(a)}</li>`).join("");
   return `<div class="also-rail"><h6>Also worth knowing</h6><ul>${items}</ul></div>`;
 }
 
@@ -823,6 +826,27 @@ const SECTION_ORDER = ["ai", "indian-startups", "deep-tech", "india-deep-tech",
   "climate-energy", "agritech", "health-tech", "global-economics", "india",
   "rajasthan", "world", "science-mind", "sport", "work-careers", "other-interests", "beyond-your-beat"];
 
+// v13: older papers store "104 sources scanned · 99 ok · 5 failed".
+function colophonText(c) {
+  const m = /^(\d+) sources scanned · (\d+) ok · \d+ failed$/.exec(c || "");
+  return m ? `${m[2]} sources read` : (c || "");
+}
+
+// v13: one-liners of sections that have no full card today, in one block.
+// (No .sec-head here: the menu anchors count those.)
+function inBriefHTML(sections) {
+  const rows = (sections || []).filter((s) => !(s.stories || []).length && (s.also || []).length)
+    .flatMap((s) => s.also.map((a) => `<li><b>${esc(s.name)}:</b> ${alsoItemHTML(a)}</li>`));
+  return rows.length ? `<div class="also-rail"><h6>In brief</h6><ul>${rows.join("")}</ul></div>` : "";
+}
+
+// v13: long-running stories whose step today did not earn a card, one line each.
+function stillRunningHTML(rows) {
+  if (!rows || !rows.length) return "";
+  return `<div class="alsotop running"><b>Still running</b><ul>${rows.map((r) =>
+    `<li>${r.story ? `<strong>${esc(r.story)}:</strong> ` : ""}${alsoItemHTML(r)}</li>`).join("")}</ul></div>`;
+}
+
 // ---------- main render ----------
 function renderEdition(ed) {
   const date = ed.date || "";
@@ -939,6 +963,7 @@ function renderEdition(ed) {
   }
   html += moneyHTML(ed.money);
 
+  html += stillRunningHTML(ed.running);
   (ed.sections || []).forEach((sec, si) => {
     if (!sec.stories || !sec.stories.length) return;
     html += sectionHeadHTML(sec.name, sec.slug, si);
@@ -960,6 +985,7 @@ function renderEdition(ed) {
     }
     html += alsoRailHTML(sec.also);
   });
+  html += inBriefHTML(ed.sections);
 
   if (ed.opportunities && ed.opportunities.length) {
     html += sectionHeadHTML("Opportunities & Events", "opportunities", (ed.sections || []).length);
@@ -986,7 +1012,7 @@ function renderEdition(ed) {
     if (heads[secIdx]) heads[secIdx].id = "sec-opportunities";
   }
 
-  $("#colophon").innerHTML = `${esc(ed.colophon || "")} &middot; assembled by hand every morning
+  $("#colophon").innerHTML = `${[esc(colophonText(ed.colophon)), "picked and written by AI, checked by code"].filter(Boolean).join(" &middot; ")}
     <img class="colo-logo" src="assets/logo-cactus.png" alt="" aria-hidden="true">`;
 
   packAll();

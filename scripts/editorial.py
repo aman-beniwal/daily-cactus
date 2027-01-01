@@ -150,9 +150,17 @@ INTEREST_TIERS = [
 ]
 
 
-def interest_score(text: str) -> float:
+# v13: one meaning of "a story about AI or chips", used by the cap, Undercurrents and the checks.
+AI_TOPIC_RX = re.compile(r"\bAI\b|artificial intelligence|\bLLMs?\b|chatbot|\bchips?\b|semiconductor|"
+                         r"data cent(?:re|er)s?|nvidia|\bGPUs?\b|compute\b|OpenAI|Anthropic|ChatGPT|Claude|"
+                         r"Gemini|DeepSeek|TSMC|ASML|chipmak|hyperscal|agentic", re.I)
+TECH_FAMILY = {"ai", "deep-tech", "india-deep-tech", "indian-startups"}
+
+
+def interest_score(text: str, tech: bool = True) -> float:
+    """tech=False (v13): no AI / deep-tech bonus, so those stories don't crowd World, India, Economy."""
     s = 0.0
-    for weight, rx in INTEREST_TIERS:
+    for weight, rx in INTEREST_TIERS if tech else INTEREST_TIERS[2:]:
         if rx.search(text or ""):
             s += weight
     return min(s, 5.0)
@@ -433,7 +441,7 @@ class RecentMemory:
             same_url = [(date, head) for date, head, old_url, _o, _s in self.fingerprints if old_url == url]
             if same_url:
                 date, head = max(same_url)
-                return {'date': date, 'headline': head, 'followup': False}
+                return {'date': date, 'headline': head, 'followup': False, 'same_url': True}
         matches = [(date, head, old) for date, head, old_url, old, source in self.fingerprints
                    if (url and url == old_url) or max(sm.same_story(fp, old),
                                                      sm.same_story(fp, source)) >= sm.MATCH]
@@ -774,3 +782,14 @@ def reroute_slug(entry) -> str | None:
     if MARKETS_RX.search(text) and INDIA_CUE.search(text):
         return "global-economics"
     return None
+
+
+# --------------------------------------------------------------------------
+# v13: junk in the local (Rajasthan) list: job ads, exam notices, social posts
+# --------------------------------------------------------------------------
+LOCAL_JUNK_TITLE = re.compile(r"\b(recruitment|vacanc(y|ies)|admit card|answer key|apply online|cut-?off|merit list|hiring|jobs? in|gold (rate|price)|horoscope|lottery|ordinary gazette|etstudio|pic\.twitter)\b|#\w+|^(watch|video|story)\s*\|", re.I)
+LOCAL_JUNK_SOURCE = re.compile(r"^(x|instagram|facebook|youtube|linkedin.*|internet archive|apna.*|bookmyshow|magicbricks|jagran josh|local government.*|reserve bank.*|rajasthan high c.*|sahi|whispers in the.*)$", re.I)
+
+
+def local_junk(e: dict) -> bool:
+    return bool(LOCAL_JUNK_TITLE.search(e.get("title") or "") or LOCAL_JUNK_SOURCE.search((e.get("source") or "").strip()))

@@ -25,12 +25,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import editorial as ed  # noqa: E402
 import storymatch as sm  # noqa: E402
 
 REPORTS = ROOT / "reports" / "monthly"
 TECH = {"ai", "deep-tech", "india-deep-tech", "indian-startups"}
-AI_RX = re.compile(r"\bAI\b|artificial intelligence|\bLLMs?\b|chatbot|\bchips?\b|semiconductor|"
-                   r"data cent(?:re|er)s?|nvidia|\bGPUs?\b|compute\b", re.I)
+AI_RX = ed.AI_TOPIC_RX
 
 # Targets (from CLAUDE.md / prompts / docs/V12_PLAN.md). Change here if the rules change.
 TARGETS = {

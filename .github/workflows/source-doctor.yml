@@ -1,0 +1,32 @@
+name: Source doctor
+
+# v13: every Saturday, look for another route to outlets whose feed keeps failing
+# (scripts/source_doctor.py). Code only, no model calls, never adds a new outlet.
+on:
+  schedule:
+    - cron: '43 9 * * 6'     # Saturday 15:13 IST, well away from the morning run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --prefer-binary feedparser pyyaml certifi
+      - run: python scripts/source_doctor.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the routes
+        run: |
+          git config user.name  "Daily Cactus Bot"
+          git config user.email "bot@dailycactus.local"
+          git add feeds/source_overrides.json
+          git diff --staged --quiet && exit 0
+          git commit -m "Source doctor: routes updated"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done

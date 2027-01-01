@@ -23,6 +23,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Checkout published editions (headlines come from the printed paper)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: existing_editions
+          sparse-checkout: editions
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -40,21 +48,27 @@ jobs:
             const all = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner, repo: context.repo.repo, state: 'open',
             });
-            const issues = all.filter(i => !i.pull_request &&
+            // v13: only the owner's votes count; this repo is public.
+            const issues = all.filter(i => !i.pull_request && i.user && i.user.login === context.repo.owner &&
               (/^feedback batch/i.test(i.title) || /^(👍|👎)/.test(i.title)));
             // Two shapes: the old one-vote issue ("👍 <story-id>") and the v6+
             // "feedback batch — N votes" issue with a JSON array in a ```json block.
-            const events = [];
+            const events = [], done = [], empty = [];
             for (const issue of issues) {
               const m = issue.title.match(/(👍|👎)\s*([a-z0-9\/-]+)/i);
-              if (m) { events.push({ story_id: m[2], vote: m[1] === '👍' ? 'up' : 'down' }); continue; }
+              if (m) { events.push({ story_id: m[2], vote: m[1] === '👍' ? 'up' : 'down' }); done.push(issue.number); continue; }
               const j = (issue.body || '').match(/```json\s*([\s\S]*?)```/);
-              if (!j) continue;
-              try { for (const v of JSON.parse(j[1])) events.push(v); } catch (e) { core.warning(`#${issue.number}: unreadable vote JSON`); }
+              try {
+                const p = JSON.parse(j[1]);          // v13 {v:2,up,down} or the old array; fold_taste.expand reads both
+                const list = Array.isArray(p) ? p : [p];
+                if (!list.length || (p.v === 2 && !(p.up || []).length && !(p.down || []).length)) throw 0;
+                events.push(...list); done.push(issue.number);
+              } catch (e) { empty.push(issue.number); }
             }
             require('fs').writeFileSync('feedback_events.json', JSON.stringify(events));
             core.setOutput('count', events.length);
-            core.setOutput('numbers', JSON.stringify(issues.map(i => i.number)));
+            core.setOutput('numbers', JSON.stringify(done));
+            core.setOutput('empty', JSON.stringify(empty));
             return events.length;
 
       - name: Fold into TASTE.md
@@ -69,12 +83,16 @@ jobs:
           git push
 
       - name: Close processed feedback issues
-        if: steps.collect.outputs.count != '0'
         uses: actions/github-script@v7
         with:
           script: |
             const numbers = JSON.parse('${{ steps.collect.outputs.numbers }}');
-            for (const number of numbers) {
+            const empty = JSON.parse('${{ steps.collect.outputs.empty }}');
+            for (const issue_number of empty) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number,
+                body: 'This message arrived without any votes in it. They stay on your device until you clear them: open the paper and press "send to GitHub" again.' });
+            }
+            for (const number of [...numbers, ...empty]) {
               await github.rest.issues.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,

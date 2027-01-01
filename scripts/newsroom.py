@@ -50,7 +50,10 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import editorial as ed
+import storylines as sl
 import storymatch as sm
+from storylines import same_pattern
 
 PROMPTS = ROOT / "prompts"
 DIGEST_LEAN = ROOT / "feeds" / "digest_lean.json"
@@ -90,8 +93,13 @@ MAX_OPPS = 0         # v12 (30 Nov 2026): Opportunities & Events left the paper 
                      # events that are NEWS (a tour, a festival, a summit) run as cards in their section.
 # v12 breadth: AI + startups + deep tech filled ~40% of cards (9-30 Nov 2026). Code caps
 # that family's full cards at TECH_SHARE of the paper; the editor is told the same.
-TECH_FAMILY = {"ai", "deep-tech", "india-deep-tech", "indian-startups"}
+TECH_FAMILY = ed.TECH_FAMILY
 TECH_SHARE = 0.33
+# v13 (Jan 2027): stories ABOUT AI or chips, in any section, at most this share of cards.
+AI_TOPIC_SHARE = 0.25
+MIN_FULL_CARDS = 24   # below this the paper is topped up from the editor's own `reserve`
+RAJ_BAR = 6.5         # local news rarely reaches 8: Scale is low by nature
+FLOORS = (({"india"}, 4), ({"world"}, 3), ({"science-mind"}, 1), ({"sport", "other-interests"}, 1), ({"rajasthan"}, 1))
 
 
 # ---------------------------------------------------------------- model call
@@ -292,12 +300,16 @@ def recent_front(date: str, days: int = 3) -> list:
     return out
 
 
-def editor_input(digest: dict) -> str:
+def editor_input(digest: dict, memory: dict | None = None) -> str:
+    """memory (v13): the story memory; None = STORYLINES off, the old two blocks."""
     parts = [f"DATE: {digest.get('date')}"]
-    leads = recent_leads()
+    block = sl.memory_block(memory) if memory else ""
+    if block:
+        parts.append(block)
+    leads = [] if block else recent_leads()
     if leads:
         parts.append("LEADS OF THE LAST 7 DAYS (do not repeat without a new fact):\n" + "\n".join(leads))
-    front = recent_front(digest.get("date"))
+    front = [] if block else recent_front(digest.get("date"))
     if front:
         parts.append("FRONT PAGES OF THE LAST 3 DAYS (storylines the reader already has; "
                      "a continuation needs a material new event):\n" + "\n".join(front))
@@ -307,6 +319,8 @@ def editor_input(digest: dict) -> str:
             continue
         parts.append(f"\n## {sec.get('name')} [slug: {sec.get('slug')}]")
         for s in sec.get("stories", []):
+            if s.get("seen") and not block:
+                continue                         # without the memory the editor cannot judge these
             bits = [s["id"], s.get("title", ""), s.get("source", "")]
             if s.get("buzz"):
                 bits.append(f"buzz {s['buzz']}")
@@ -347,7 +361,7 @@ def code_ranked_selection(digest: dict) -> dict:
             "lead_reason": "editor unavailable — ranking-script order"}, digest)
 
 
-def validate_selection(sel: dict, digest: dict) -> dict:
+def validate_selection(sel: dict, digest: dict, memory: dict | None = None, mode: str = "off") -> dict:
     """Enforce the rules in code, whatever the model returned: known ids only,
     one lead, front <= 8, no front/section repeats, <= 35 full cards, rails and
     opportunities capped. Trims the lowest-scored picks first."""
@@ -382,6 +396,52 @@ def validate_selection(sel: dict, digest: dict) -> dict:
         placed.update(also)
         if stories or also:
             sections.append({"slug": s.get("slug"), "stories": stories, "also": also})
+    # v13 running stories: tags, then the one-card-a-day rule
+    picks = [lead] + front + [i for s in sections for i in s["stories"]]
+    reserve = [i for i in dict.fromkeys(sel.get("reserve") or []) if ok(i) and i not in placed]
+    tags, tag_warn = sl.resolve_tags(sel.get("story"), memory, picks + reserve) if mode != "off" else ({}, [])
+    tag_share = round(sum(i in tags for i in picks) / max(len(picks), 1), 2)
+    running, held_log, seen_ids = [], [], {s["id"] for sec in digest.get("sections", []) for s in sec.get("stories", []) if s.get("seen")}
+    if mode != "off":
+        for w in tag_warn[:12]:
+            print(f"  story tags: {w}")
+
+        def stale(i):
+            tg = (tags.get(i) or {}).get("tag")
+            return (i in seen_ids and tg != "next") or (mode == "on" and tg == "same")
+        if stale(lead):
+            new = next((i for i in sel.get("lead_contenders") or [] if ok(i) and i != lead and not stale(i)
+                        and i not in seen_ids), None)
+            if new:
+                held_log.append({"id": lead, "why": "already told; lead replaced"})
+                lead = new
+        gone = {i for i in front + [x for s in sections for x in s["stories"]] if stale(i)}
+        held_log += [{"id": i, "why": "already told"} for i in sorted(gone)]
+        front = [i for i in front if i not in gone and i != lead]
+        for s in sections:
+            s["stories"] = [i for i in s["stories"] if i not in gone and i != lead]
+            s["also"] = [i for i in s["also"] if i not in seen_ids and i != lead]
+        in_secs = sorted((i for s in sections for i in s["stories"]), key=comp, reverse=True)
+        cards = [{"id": i, "place": pl, "lines": {tags[i]["id"]} if (tags.get(i) or {}).get("id") else set(),
+                  "score": scores.get(i) or []}
+                 for pl, ids in (("lead", [lead]), ("front", front), ("section", in_secs)) for i in ids]
+        held = sl.hold_back(cards, sl.shown_map(memory), len((memory or {}).get("papers") or []))
+        if len(held) > sl.MAX_HELD:
+            print(f"  WARNING: {len(held)} cards on running stories; holding only the {sl.MAX_HELD} weakest")
+            held = {i: held[i] for i in sorted(held, key=comp)[:sl.MAX_HELD]}
+        held_log += [{"id": i, "why": why, "story": tags[i]["id"]} for i, why in held.items()]
+        if mode == "on" and held:
+            front = [i for i in front if i not in held]
+            for s in sections:
+                s["stories"] = [i for i in s["stories"] if i not in held]
+            for i in sorted(held, key=comp, reverse=True):       # one line per running story, best step first
+                if tags[i]["id"] not in {tags[j]["id"] for j in running} and len(running) < sl.MAX_RUNNING:
+                    running.append(i)
+        if held:
+            print(f"  running stories ({mode}): {len(held)} card(s) {'became lines' if mode == 'on' else 'would be held'}: "
+                  + ", ".join(f"{i} ({why})" for i, why in held.items()))
+    titles = {s["id"]: s.get("title", "") for sec in digest.get("sections", []) for s in sec.get("stories", [])}
+    about_ai = {i for i in known if ed.AI_TOPIC_RX.search(titles[i] or "")}
     # v12 breadth: cap the AI/startup/deep-tech family. Lead and front stay; the
     # family's weakest SECTION cards go first.
     full = [lead] + front + [i for s in sections for i in s["stories"]]
@@ -395,6 +455,17 @@ def validate_selection(sel: dict, digest: dict) -> dict:
             s["stories"] = [i for i in s["stories"] if i not in cut]
         if cut:
             print(f"  breadth cap: {len(cut)} tech-family card(s) dropped ({len(tech)} > {cap})")
+    # v13: the same by topic. Section cards go first, then front page, never the lead.
+    full = [lead] + front + [i for s in sections for i in s["stories"]]
+    cap = max(4, round(AI_TOPIC_SHARE * len(full)))
+    ai = [i for i in full if i in about_ai]
+    if len(ai) > cap:
+        order = sorted((i for i in ai if i not in front and i != lead), key=comp) + sorted((i for i in ai if i in front), key=comp)
+        cut = set(order[:len(ai) - cap])
+        front = [i for i in front if i not in cut]
+        for s in sections:
+            s["stories"] = [i for i in s["stories"] if i not in cut]
+        print(f"  AI topic cap: {len(cut)} card(s) dropped ({len(ai)} > {cap})")
     # reading budget: drop the lowest-scored section stories first.
     # v10: past SOFT_FULL_CARDS, a section card must score >= STRONG_COMP
     # (the editor went straight to 35 on the first trial, 9 Nov 2026).
@@ -422,13 +493,70 @@ def validate_selection(sel: dict, digest: dict) -> dict:
     opps = [i for i in dict.fromkeys(sel.get("opportunities") or [])
             if ok(i) and known[i] == "opportunities"][:MAX_OPPS]
     longform = [i for i in (sel.get("longform") or []) if ok(i)][:2]
-    return sm.unique_selection({"date": digest.get("date"), "lead": lead, "frontpage": front, "sections": sections,
+    out = sm.unique_selection({"date": digest.get("date"), "lead": lead, "frontpage": front, "sections": sections,
             "opportunities": opps, "longform": longform,
             "seen": {i: s["seen"] for sec in digest.get("sections", []) for s in sec.get("stories", [])
                      if s.get("seen")},
             "opp_when": {i: whens[i] for i in opps if i in whens},
             "lead_reason": sel.get("lead_reason", ""), "lead_contenders": sel.get("lead_contenders", []),
-            "_scores": {i: comp(i) for i in known}, "_section_of": known}, digest)
+            "story": {i: tags[i] for i in picks + reserve if i in tags}, "tag_share": tag_share,
+            "reserve": reserve, "running": running, "held_log": held_log, "storylines_mode": mode,
+            "_scores": {i: comp(i) for i in known}, "_section_of": known, "_about_ai": sorted(about_ai),
+            "_cands": {s["id"]: {k: s.get(k) for k in ("title", "teaser", "summary")}
+                       for sec in digest.get("sections", []) for s in sec.get("stories", [])},
+            "_busy": [k for k in ((memory or {}).get("stories") or {}) if sl.is_resting(memory, k)]}, digest)
+    # Rajasthan floor: the best-scored local story, if the editor picked none
+    if "rajasthan" not in {known[i] for i in placed_cards(out)}:
+        local = [i for i in known if known[i] == "rajasthan" and comp(i) >= RAJ_BAR and i not in seen_ids
+                 and (tags.get(i) or {}).get("tag") != "same" and i not in out["running"]]
+        for i in sorted(local, key=comp, reverse=True):
+            if add_card(out, i):
+                print(f"  rajasthan floor: added {i} ({comp(i)})")
+                break
+    refill(out, MIN_FULL_CARDS)
+    return out
+
+
+def placed_cards(sel: dict) -> list:
+    return [i for i in [sel.get("lead"), *sel["frontpage"], *(i for s in sel["sections"] for i in s["stories"])] if i]
+
+
+def add_card(sel: dict, sid: str, fetch=None) -> bool:
+    """Place one story as a card in its OWN section, unless the paper already tells it."""
+    cands, now = sel.get("_cands") or {}, placed_cards(sel)
+    fps = {i: sm.candidate_fp(cands[i]) for i in {sid, *now, *(sel.get("running") or [])} if i in cands}
+    if sid in now or sid not in fps or any(sm.same_story(fps[sid], fps[j]) >= sm.MATCH
+                                           for j in now + list(sel.get("running") or []) if j in fps):
+        return False
+    if fetch and not fetch(sid):
+        return False
+    for s in sel["sections"]:
+        s["also"] = [i for i in s["also"] if i != sid]
+    place_in_section(sel, sid)
+    return True
+
+
+def refill(sel: dict, target: int, fetch=None) -> None:
+    """v13: top the paper up from the editor's reserve, thin sections first. Never a story
+    on a running story that already has a card or is resting, never past the AI cap."""
+    scores, section_of, tags = sel.get("_scores") or {}, sel.get("_section_of") or {}, sel.get("story") or {}
+    left = list(sel.get("reserve") or [])
+    while left and len(placed_cards(sel)) < target:
+        now = placed_cards(sel)
+        count = lambda slugs: sum(section_of.get(i) in slugs for i in now)          # noqa: E731
+        thin = {s for slugs, n in FLOORS if count(slugs) < n for s in slugs}
+        left.sort(key=lambda i: section_of.get(i) not in thin)                       # stable: best first within each
+        sid = left.pop(0)
+        sel["reserve"] = [i for i in sel["reserve"] if i != sid]
+        bar = RAJ_BAR if section_of.get(sid) == "rajasthan" else 8
+        story, tag = (tags.get(sid) or {}).get("id"), (tags.get(sid) or {}).get("tag")
+        ai = sel.get("_about_ai") or set()
+        if scores.get(sid, 0) < bar or tag == "same" or sid in (sel.get("seen") or {}) \
+                or (story and (story in (sel.get("_busy") or ()) or story in {(tags.get(i) or {}).get("id") for i in now})) \
+                or (sid in ai and sum(i in ai for i in now) + 1 > max(4, round(AI_TOPIC_SHARE * (len(now) + 1)))):
+            continue
+        if add_card(sel, sid, fetch):
+            print(f"  refill from reserve: {sid}")
 
 
 def readable(st: dict) -> bool:
@@ -436,65 +564,80 @@ def readable(st: dict) -> bool:
         ((st or {}).get("text_source") == "digest-extract" and len((st or {}).get("fulltext") or "") >= 400)
 
 
+def place_in_section(sel: dict, sid: str, key: str = "stories", first: bool = False) -> None:
+    """Put a story in its OWN section (creating the entry if needed)."""
+    slug = (sel.get("_section_of") or {}).get(sid) or re.sub(r"-[0-9a-f]{10}$", "", sid)
+    sec = next((s for s in sel["sections"] if s["slug"] == slug), None)
+    if sec is None:
+        sec = {"slug": slug, "stories": [], "also": []}
+        sel["sections"].append(sec)
+    sec[key] = [sid] + sec[key] if first else sec[key] + [sid]
+
+
+def n_full(sel: dict) -> int:
+    return (1 if sel.get("lead") else 0) + len(sel["frontpage"]) + sum(len(s["stories"]) for s in sel["sections"])
+
+
 def replace_unreadable_cards(sel: dict, selected: dict, fs, max_fetches: int = 8) -> None:
-    """v8.3: a card with no readable text used to publish as a headline plus one
-    line (24 Sep: Modal Labs, LG/Samsung, a Fed story). Now each such card is
-    swapped for the best-scored unpicked story of the same section that CAN be
-    read; if none, it becomes a one-liner instead of an empty card."""
+    """A card with no readable text becomes a one-liner in its own section (front-page
+    stories too: they used to vanish). v13: the gap is filled only from the editor's
+    own `reserve`, never from unpicked leftovers, up to the number of cards lost and
+    at least MIN_FULL_CARDS."""
     stories = selected.setdefault("stories", {})
-    scores, section_of = sel.get("_scores", {}), sel.get("_section_of", {})
-    used = {sel["lead"], *sel["frontpage"], *sel["opportunities"]}
+    lost = [f for f in sel["frontpage"] if not readable(stories.get(f))]
+    sel["frontpage"] = [f for f in sel["frontpage"] if f not in lost]
     for s in sel["sections"]:
-        used.update(s["stories"]); used.update(s["also"])
-    refs = fs.load_refs_for_date(sel["date"])
-    fallbacks = fs.load_digest_fallback()
-    fetches, start = 0, time.time()
+        bad = [i for i in s["stories"] if not readable(stories.get(i))]
+        s["stories"] = [i for i in s["stories"] if i not in bad]
+        lost += bad
+    for sid in lost:
+        place_in_section(sel, sid, "also", first=True)
+        print(f"  {sid} unreadable, demoted to a one-liner")
+    if not sel.get("reserve") or not lost:
+        return
+    refs, fallbacks = fs.load_refs_for_date(sel["date"]), fs.load_digest_fallback()
+    start, budget = time.time(), [max_fetches]
 
-    def backfill(slug):
-        nonlocal fetches
-        pool = sorted((i for i, sec in section_of.items() if sec == slug and i not in used),
-                      key=lambda i: -scores.get(i, 0))
-        for cand in pool[:3]:
-            if fetches >= max_fetches or scores.get(cand, 0) < 8:
-                return None
-            fetches += 1
-            used.add(cand)
-            fp = sm.fingerprint(refs.get(cand, {}).get('title', ''), fallbacks.get(cand, ''))
-            if any(sm.same_story(fp, sm.fingerprint(refs.get(i, {}).get('title', ''),
-                                                   fallbacks.get(i, ''))) >= sm.MATCH
-                   for i in used if i != cand):
-                continue
-            st = fs.fetch_one(cand, refs, fallbacks, start)
-            st['dupes'] = (sel.get('dupes') or {}).get(cand, refs.get(cand, {}).get('dupes', []))
-            for sibling in st['dupes']:
-                if sibling not in stories:
-                    stories[sibling] = fs.fetch_one(sibling, refs, fallbacks, start)
-            stories[cand] = st
-            if readable(st):
-                return cand
-        return None
+    def fetch(cand):
+        if budget[0] <= 0:
+            return False
+        budget[0] -= 1
+        st = fs.fetch_one(cand, refs, fallbacks, start)
+        st["dupes"] = (sel.get("dupes") or {}).get(cand, refs.get(cand, {}).get("dupes", []))
+        for sibling in st["dupes"]:
+            if sibling not in stories:
+                stories[sibling] = fs.fetch_one(sibling, refs, fallbacks, start)
+        stories[cand] = st
+        return readable(st)
 
-    for i, fid in enumerate(list(sel["frontpage"])):
-        if not readable(stories.get(fid)):
-            new = backfill(section_of.get(fid))
-            if new:
-                sel["frontpage"][i] = new
-                print(f"  front: swapped unreadable {fid} -> {new}")
-    for s in sel["sections"]:
-        keep = []
-        for sid in s["stories"]:
-            if readable(stories.get(sid)):
-                keep.append(sid)
-                continue
-            new = backfill(s["slug"])
-            if new:
-                keep.append(new)
-                print(f"  {s['slug']}: swapped unreadable {sid} -> {new}")
-            else:
-                s["also"] = [sid] + s["also"]           # a line, not an empty card
-                print(f"  {s['slug']}: {sid} unreadable, demoted to a one-liner")
-        s["stories"] = keep
-    sel["frontpage"] = [f for f in sel["frontpage"] if readable(stories.get(f))] or sel["frontpage"]
+    refill(sel, n_full(sel) + len(lost), fetch)
+
+
+LEAD_MIN_CHARS = 1500
+
+
+def strengthen_lead(sel: dict, selected: dict, fs) -> None:
+    """v13: a lead with thin text gets another outlet's report of the same story added (as a
+    `dupes` entry, so the writer and the fact check both read it). Never raises."""
+    stories = selected.get("stories") or {}
+    st = stories.get(sel["lead"])
+    if not st or f"{sel['lead']}-alt" in stories or \
+            (st.get("text_source") == "full" and len(st.get("fulltext") or "") >= LEAD_MIN_CHARS):
+        return
+    try:
+        text, via = fs._via_sibling(st.get("headline", ""), st.get("url", ""))
+        if not text:
+            text, via, kind = fs._via_bing(st.get("headline", ""), st.get("url", ""))
+            text = text if kind == "full" else ""
+    except Exception as ex:                                      # noqa: BLE001
+        print(f"  lead top-up skipped ({ex})")
+        return
+    if text:
+        alt = f"{sel['lead']}-alt"
+        stories[alt] = {"headline": st.get("headline", ""), "source": via, "fulltext": text, "text_source": "full"}
+        st["dupes"] = [*st.get("dupes", []), alt]
+        st["text_source"] = "full"
+        print(f"  lead text was thin: added {via}'s report ({len(text)} chars)")
 
 
 def promote_readable_lead(sel: dict, selected: dict) -> None:
@@ -523,17 +666,6 @@ def promote_readable_lead(sel: dict, selected: dict) -> None:
 # ---------------------------------------------------------------- v10 patterns (L2/L3)
 FORCES = ("technology", "capital", "geopolitics", "regulation", "demographics", "climate", "discovery")
 PATTERN_DAYS = 14
-
-
-def _pat_key(name: str) -> frozenset:
-    return frozenset(w for w in re.findall(r"[a-z0-9]+", (name or "").lower()) if len(w) > 2)
-
-
-def same_pattern(a: str, b: str) -> bool:
-    ka, kb = _pat_key(a), _pat_key(b)
-    if not ka or not kb:
-        return False
-    return ka == kb or len(ka & kb) / len(ka | kb) >= 0.6
 
 
 def recent_patterns(drafts_dir, date: str, days: int = PATTERN_DAYS) -> list:
@@ -699,7 +831,8 @@ def threads_input(ledger: list, date: str) -> str:
         n, last = len(th["days"]), th["days"][-1]
         quiet = (today - datetime.date.fromisoformat(last)).days >= BACK_GAP_DAYS
         rows.append(f"- {th['id']} | {th['name']} | seen on {n} day{'s' if n > 1 else ''} since "
-                    f"{th['days'][0]}{' | QUIET since ' + last if quiet else ''} | "
+                    f"{th['days'][0]}{' | QUIET since ' + last if quiet else ''}"
+                    f"{' | RESTING: do not show today' if resting(th, date) else ''} | "
                     f"last said ({last}): {_clean_line(th.get('line', ''))}")
     return ("THREADS (trends the reader already knows; ids are stable):\n" + "\n".join(rows))
 
@@ -791,6 +924,11 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
         if sid in seen:
             extra += (f" | FOLLOW-UP of a story the reader already had ({seen[sid]}): "
                       "lead with what is NEW since then")
+        tg = (sel.get("story") or {}).get(sid) or {}
+        if tg.get("tag") == "next" and tg.get("what"):
+            extra += f" | step in a running story ({tg.get('name', '')}); new today: {tg['what']}"
+        if s.get("study_date"):
+            extra += f" | STUDY PUBLISHED {s['study_date']}: not new, say so in the hook"
         head = (f"\n=== {role}{' | section: ' + section if section else ''} | id: {sid}\n"
                 f"headline: {s.get('headline', '')}\nsource: {s.get('source', '')} | "
                 f"published: {s.get('published', '')} | text_source: {s.get('text_source', 'none')}{extra}")
@@ -804,6 +942,8 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
             parts.append(block("CARD", i, sec["slug"]))
         for i in sec["also"]:
             parts.append(block("ALSO (one line only)", i, sec["slug"]))
+    for i in sel.get("running") or []:
+        parts.append(block("RUNNING (one line only)", i))
     for i in sel["opportunities"]:
         when = (sel.get("opp_when") or {}).get(i)
         # the listing site's structured date is authoritative; page text often omits it
@@ -813,12 +953,9 @@ def writer_input(sel: dict, selected: dict, recent: list | None = None,
     return "\n".join(parts)
 
 
-# v12: chips, data centres and Nvidia count as AI too (the US chip-export thread ran
-# as an Undercurrent on 9 of 11 days, 20-30 Nov 2026, under "geopolitics").
-_AI_RX = re.compile(r"\bAI\b|artificial intelligence|\bLLMs?\b|chatbot|\bchips?\b|semiconductor|"
-                    r"data cent(?:re|er)s?|nvidia|\bGPUs?\b|compute\b", re.I)
-MAX_AI_PATTERNS, MAX_UPDATES, MAX_TAKEAWAYS = 2, 2, 3   # v12.1: takeaways back, 0-3, only important ones
-THREAD_COOLDOWN_DAYS = 2   # v12: a thread shown as an item rests this many days before it can return
+_AI_RX = ed.AI_TOPIC_RX   # v13: shared with the topic cap and the monthly check
+MAX_PATTERNS, MAX_AI_PATTERNS, MAX_UPDATES, MAX_TAKEAWAYS = 3, 1, 2, 3   # v12.1: takeaways back, 0-3, only important ones
+THREAD_COOLDOWN_DAYS = 3   # v13 (was 2): a thread shown as an item rests this many days before it can return
 
 
 def _headline_key(h: str) -> str:
@@ -993,6 +1130,7 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
     allowed = {sel["lead"], *sel["frontpage"], *sel["opportunities"], *sel["longform"]}
     for s in sel["sections"]:
         allowed.update(s["stories"]); allowed.update(s["also"])
+    running, tags = list(sel.get("running") or []), sel.get("story") or {}
     for card in sm.cards(draft):
         if card.get("id") in sel.get("followups", []):
             card["followup"] = True
@@ -1045,7 +1183,7 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
     for pt in draft.get("patterns") or []:
         if not isinstance(pt, dict) or not pt.get("name") or not pt.get("line"):
             continue
-        ev = [i for i in dict.fromkeys(pt.get("evidence") or []) if i in allowed]
+        ev = [i for i in dict.fromkeys(pt.get("evidence") or []) if i in allowed | set(running)]
         if not ev:
             continue
         tid = None
@@ -1084,7 +1222,7 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
         if tid:
             row["thread_id"] = tid
         pats.append(row)
-    draft["patterns"] = pats[:5]
+    draft["patterns"] = pats[:MAX_PATTERNS]
     # Tags are derived, never guessed: a card is tagged only when a pattern
     # lists it as evidence (first, i.e. strongest, pattern wins).
     in_pattern = set()
@@ -1101,6 +1239,7 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
     for tk in draft.get("takeaways") or []:
         if isinstance(tk, dict) and tk.get("id") in allowed and tk.get("id") not in in_pattern \
                 and tk.get("id") not in (sel.get("seen") or {}) \
+                and tk.get("id") not in {sel["lead"], *sel["frontpage"]} \
                 and str(tk.get("line") or "").strip() and tk["id"] not in {x["id"] for x in tks}:
             row = {"id": tk["id"], "line": str(tk["line"]).strip()}
             if str(tk.get("context") or "").strip():
@@ -1109,6 +1248,18 @@ def validate_draft(draft: dict, sel: dict, ledger: list | None = None) -> dict:
     draft["takeaways"] = tks[:MAX_TAKEAWAYS]
     if not draft["takeaways"]:
         draft.pop("takeaways")
+    # v13: "Still running" lines, unless Undercurrents already tells that step today
+    lines = {x.get("id"): str(x.get("line") or "").strip() for x in draft.get("running") or [] if isinstance(x, dict)}
+    draft["running"] = [{"id": i, "line": lines[i], "story": (tags.get(i) or {}).get("name", "")}
+                        for i in running if lines.get(i) and i not in in_pattern]
+    if not draft["running"]:
+        draft.pop("running")
+    for card in sm.cards(draft):
+        tg = tags.get(card.get("id")) or {}
+        if tg.get("id"):
+            card["storyline"] = {"id": tg["id"], "name": tg["name"]}
+            if tg["tag"] == "next" and not str(card.get("badge") or "").strip():
+                card["badge"] = "Update"
     # v11: stories that add to a known thread without a Big Picture item (feeds
     # the thread's day count, not shown on the page)
     known = {t["id"] for t in ledger or []}
@@ -1177,13 +1328,25 @@ def main():
     print(f"[newsroom] {date} mode={a.mode} editor={a.editor_model}/{a.editor_effort} "
           f"writer={a.writer_model}/{a.writer_effort}")
 
+    # v13 story memory: STORYLINES = off | shadow | on | auto (shadow until two papers are well tagged)
+    mode = sl.mode(os.environ.get("STORYLINES", ""), date, sel_dir)
+    memory = None
+    if mode != "off":
+        try:
+            memory = sl.load_memory(date, os.environ.get("EDITIONS_DIR") or None, base / "drafts", sel_dir,
+                                    ROOT / "feeds" / "storylines_seed.json")
+        except Exception as ex:                                  # noqa: BLE001  (never costs the paper)
+            print(f"  story memory failed, going on without it ({ex})")
+            mode = "off"
+    print(f"  story memory: {mode}" + (f", {len(memory['cards'])} cards, {len(memory['stories'])} running stories" if memory else ""))
+
     # 1 — page-one meeting
     try:
-        raw = call_with_retry("editor", (PROMPTS / "editor.md").read_text(), editor_input(digest),
+        raw = call_with_retry("editor", (PROMPTS / "editor.md").read_text(), editor_input(digest, memory),
                               a.editor_model, a.editor_effort, date=date)
     except Exception as ex:                                      # noqa: BLE001
         no_paper(date, "editor", ex)
-    sel = validate_selection(raw, digest)
+    sel = validate_selection(raw, digest, memory, mode)
     (sel_dir / f"{date}.json").write_text(json.dumps(
         {k: v for k, v in sel.items() if not k.startswith("_")}, indent=2, ensure_ascii=False))
     (sel_dir / f"{date}.scores.json").write_text(json.dumps(raw.get("scores") or {}, ensure_ascii=False))
@@ -1201,7 +1364,9 @@ def main():
     sys.argv = ["fetch_selected.py", date]
     fs.main()
     selected = json.loads((fs.SELECTED_DIR / f"{date}.json").read_text())
-    promote_readable_lead(sel, selected)
+    for _ in range(2):                       # v13: a swapped-in lead gets the same help
+        strengthen_lead(sel, selected, fs)
+        promote_readable_lead(sel, selected)
     replace_unreadable_cards(sel, selected, fs)
     (fs.SELECTED_DIR / f"{date}.json").write_text(json.dumps(selected, indent=2, ensure_ascii=False))
     (sel_dir / f"{date}.json").write_text(json.dumps(
