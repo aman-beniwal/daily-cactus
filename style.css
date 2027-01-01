@@ -595,3 +595,31 @@ html{scroll-behavior:smooth}
 .recap-card .rc-q{border-bottom:1px solid var(--rule);padding:6px 0;font-size:15px}
 .recap-card .rc-q summary{cursor:pointer}
 .recap-card .rc-q p{margin:6px 0 2px 18px;font-weight:600}
+
+/* ---------- v13 (Jan 2027): "Still running" strip ---------- */
+.alsotop.running ul{margin:6px 0 0;padding-left:18px}
+.alsotop.running li{margin-bottom:5px;line-height:1.4}
+.alsotop.running strong{font-weight:600}
+
+/* ---------- v13: Save button, days read, catch-up, connect panel ---------- */
+.iconbar .ib.on{color:var(--ink)}
+.iconbar .ib.on svg{fill:currentColor}
+@media(max-width:429px){.meta.iconbar{gap:2px}.iconbar .ib-left,.iconbar .thumbs{gap:0}
+  .iconbar .ib{min-width:40px;padding:4px 2px;font-size:10px}}
+.whyrow{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 0}
+.whyrow button,#inbox-line button,#inbox-panel button{font:inherit;font-size:13px;padding:6px 10px;border:1.2px solid var(--faded);
+  border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.whyrow button:hover,#inbox-line button:hover,#inbox-panel button:hover{background:var(--hl)}
+#inbox-line{text-align:center;font-size:13px;color:var(--faded);margin:4px 0 8px}
+#inbox-line a{color:var(--brown)}
+#catchup{position:relative}
+#catchup ul{margin:6px 0 0;padding-left:18px}
+#catchup a{color:var(--brown)}
+#catchup>button{position:absolute;top:4px;right:6px;width:32px;height:32px;border:0;background:none;font-size:20px;color:var(--faded);cursor:pointer}
+#inbox-panel{max-width:min(420px,92vw);border:1.5px solid var(--ink);border-radius:6px;padding:20px;color:var(--ink);font-family:var(--body)}
+#inbox-panel::backdrop{background:#0006}
+#inbox-panel h3{margin:0 0 8px}
+#inbox-panel label{display:block;margin:10px 0;font-size:14px}
+#inbox-panel input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;font-size:16px;border:1.2px solid var(--faded);border-radius:4px}
+#inbox-panel .ib-msg{min-height:1.3em;font-size:14px}
+#inbox-panel .ib-row{display:flex;gap:8px;flex-wrap:wrap}

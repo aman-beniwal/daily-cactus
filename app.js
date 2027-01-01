@@ -106,7 +106,7 @@ function writeVote(v) {
   try {
     const all = readVotes().filter((x) => x.id !== v.id);
     all.push(v);
-    localStorage.setItem(VOTE_KEY, JSON.stringify(all.slice(-500)));
+    localStorage.setItem(VOTE_KEY, JSON.stringify(all.slice(-3000)));
   } catch (e) { /* private mode / quota — the vote is simply not kept */ }
 }
 
@@ -133,40 +133,50 @@ window.daily.thumb = function (btn) {
     fetch(`${FEEDBACK_FORM.url}?${p.toString()}`, { mode: "no-cors" }).catch(() => {});
   }
   renderVoteBar();
+  if (window.daily.onVote) window.daily.onVote(btn, vote);     // v13 mailbox (inbox.js)
 };
 
-// One prefilled issue carrying the whole batch, instead of one issue per vote.
-// v12 (30 Nov 2026): the button failed for the owner with ~20 votes. Now: no
-// `labels=` (the label never existed; taste.yml matches the title), the batch is
-// ALWAYS copied to the clipboard as a backup, and a batch too long for a link
-// opens an issue that asks for a paste. The page opens in the same tab on phones
-// (pop-up blockers), a new tab elsewhere.
-window.daily.exportVotes = function () {
+// One prefilled issue carrying the whole batch. v13: ids only (the headline is looked
+// up in the printed paper), so 150 votes fit in the link. 37 votes used to overflow it
+// and GitHub received an empty message. The batch is also copied as a backup.
+const VOTE_BATCH = 150;
+function voteBatch(votes) {
+  const v = votes.slice(-VOTE_BATCH);
+  const ids = (k) => v.filter((x) => x.vote === k).map((x) => x.id);
+  return { v: 2, up: ids("up"), down: ids("down") };
+}
+function voteIssueURL(votes) {
+  const title = `feedback batch — ${Math.min(votes.length, VOTE_BATCH)} votes`;
+  const body = "```json\n" + JSON.stringify(voteBatch(votes)) + "\n```";
+  return "https://github.com/aman-beniwal/daily-cactus/issues/new?title=" + encodeURIComponent(title) +
+    "&body=" + encodeURIComponent(body).replace(/%2F/g, "/").replace(/%2C/g, ",").replace(/%3A/g, ":");
+}
+window.daily.exportVotes = async function () {
   const votes = readVotes();
   if (!votes.length) return;
-  const json = "```json\n" + JSON.stringify(votes) + "\n```";
-  const title = encodeURIComponent(`feedback batch — ${votes.length} votes`);
-  const base = `https://github.com/aman-beniwal/daily-cactus/issues/new?title=${title}&body=`;
-  let url = base + encodeURIComponent(json);
-  const tooLong = url.length > 6000;
-  if (tooLong) url = base + encodeURIComponent("Paste the copied votes here (they are on your clipboard), then press Create.\n\n");
-  try { if (navigator.clipboard) navigator.clipboard.writeText(json).catch(() => {}); } catch (e) { /* ignore */ }
+  const url = voteIssueURL(votes);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText("```json\n" + JSON.stringify(voteBatch(votes)) + "\n```"); } catch (e) { /* ignore */ }
+  };
   const phone = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
-  if (phone) { window.location.href = url; return; }
-  const w = window.open(url, "_blank");
-  if (!w) window.location.href = url;        // pop-up blocked: go there in this tab
-  else if (tooLong) alert(`${votes.length} votes copied. Paste them into the GitHub page that just opened.`);
+  if (!phone && window.open(url, "_blank")) { copy(); return; }
+  await Promise.race([copy(), new Promise((r) => setTimeout(r, 800))]);   // finish copying before leaving
+  window.location.href = url;
 };
 
+// v13: "done" only hides votes from the bar. They are never deleted: 37 votes were lost in
+// Dec 2026 because the message to GitHub arrived empty and the only copy was then cleared.
+// The next "send" includes the newest 150 again, and a connected mailbox gets them all.
 window.daily.clearVotes = function () {
-  try { localStorage.removeItem(VOTE_KEY); } catch (e) { /* ignore */ }
+  try { localStorage.setItem(VOTE_KEY, JSON.stringify(readVotes().map((v) => ({ ...v, hidden: 1 })))); } catch (e) { /* ignore */ }
   renderVoteBar();
 };
 
 function renderVoteBar() {
   const el = document.getElementById("votebar");
   if (!el) return;
-  const n = readVotes().length;
+  if (window.daily.inboxOn && window.daily.inboxOn()) { el.innerHTML = ""; return; }   // v13: sent by itself
+  const n = readVotes().filter((v) => !v.hidden).length;
   // v9: votes only teach the paper once sent; nudge when they pile up.
   // Re-sending is harmless (the weekly fold dedupes by story + time).
   el.classList.toggle("nudge", n >= 5);
@@ -174,7 +184,7 @@ function renderVoteBar() {
     ? `${n} vote${n === 1 ? "" : "s"} saved on this device` +
       (n >= 5 ? " (the paper only learns from votes you send) " : " ") +
       `<button type="button" onclick="daily.exportVotes()">send to GitHub</button>` +
-      `<button type="button" onclick="daily.clearVotes()">clear</button>`
+      `<button type="button" onclick="daily.clearVotes()">done</button>`
     : "";
 }
 
@@ -244,11 +254,12 @@ window.daily.askCopy = function (btn) {
   }
 };
 
-// v10.1 icon bar: Source · ChatGPT · Claude · Copy, thumbs on the right.
+// v10.1 icon bar: Source · ChatGPT · Claude · Save (v13) · Copy, thumbs on the right.
 const IC = {
   src: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   gpt: '<path d="M4 5h16v11H9l-5 4z"/>',
   cld: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.9 2.9M15.5 15.5l2.9 2.9M18.4 5.6l-2.9 2.9M8.5 15.5l-2.9 2.9"/>',
+  sav: '<path d="M6 4h12v16l-6-4.5L6 20z"/>',
   cpy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
 };
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -262,7 +273,8 @@ function askAIHTML(s) {
     ? `<a class="ib" href="https://chatgpt.com/?q=${q}&hints=search" target="_blank" rel="noopener" title="Ask ChatGPT about this story">${icon("gpt")}<span class="ib-lab">ChatGPT</span></a>` +
       `<a class="ib" href="${claudeHref}" target="_blank" rel="noopener" title="Ask Claude about this story">${icon("cld")}<span class="ib-lab">Claude</span></a>`
     : "";
-  return links + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
+  const save = `<button type="button" class="ib ib-save" onclick="daily.save && daily.save(this)" title="Save this story to my notes">${icon("sav")}<span class="ib-lab">Save</span></button>`;
+  return links + save + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
 }
 function iconBarHTML(s, id, date) {
   const src = s.url
@@ -658,16 +670,14 @@ function moneyHTML(money) {
     `<tbody>${rows}</tbody></table></div></section>`;
 }
 
+function alsoItemHTML(a) {
+  const line = esc(a.line || "");
+  const src = a.source ? ` <span style="opacity:.7">&mdash; ${esc(cleanSource(a.source, a.url))}</span>` : "";
+  return (a.url ? `<a class="sk" href="${esc(a.url)}" target="_blank" rel="noopener">${line}</a>` : line) + src;
+}
 function alsoRailHTML(also) {
   if (!also || !also.length) return "";
-  const items = also.map((a) => {
-    const url = a.url ? esc(a.url) : "";
-    const line = esc(a.line || "");
-    const src = a.source ? ` <span style="opacity:.7">&mdash; ${esc(cleanSource(a.source, a.url))}</span>` : "";
-    return url
-      ? `<li><a class="sk" href="${url}" target="_blank" rel="noopener">${line}</a>${src}</li>`
-      : `<li>${line}${src}</li>`;
-  }).join("");
+  const items = also.map((a) => `<li>${alsoItemHTML(a)}</li>`).join("");
   return `<div class="also-rail"><h6>Also worth knowing</h6><ul>${items}</ul></div>`;
 }
 
@@ -686,6 +696,9 @@ function collapseToggles(collapseId) {
 
 // Renders one story <article>. `opts`: {lead, slug, sectionName, id, showTab}
 function storyCardHTML(s, opts) {
+  // v13: card data by anchor id, for the Save button and the mailbox (inbox.js)
+  window.daily.cards[opts.anchorId] = { s, date: opts.date, slug: opts.slug, fb: opts.id,
+    place: opts.lead ? "lead" : String(opts.anchorId).includes("/front/") ? "front" : "section" };
   const image = usableImage(s.image, opts.seenImages);
   const tabVar = colorVar(opts.slug);
   const tag = opts.lead ? "article" : "article";
@@ -823,9 +836,31 @@ const SECTION_ORDER = ["ai", "indian-startups", "deep-tech", "india-deep-tech",
   "climate-energy", "agritech", "health-tech", "global-economics", "india",
   "rajasthan", "world", "science-mind", "sport", "work-careers", "other-interests", "beyond-your-beat"];
 
+// v13: older papers store "104 sources scanned · 99 ok · 5 failed".
+function colophonText(c) {
+  const m = /^(\d+) sources scanned · (\d+) ok · \d+ failed$/.exec(c || "");
+  return m ? `${m[2]} sources read` : (c || "");
+}
+
+// v13: one-liners of sections that have no full card today, in one block.
+// (No .sec-head here: the menu anchors count those.)
+function inBriefHTML(sections) {
+  const rows = (sections || []).filter((s) => !(s.stories || []).length && (s.also || []).length)
+    .flatMap((s) => s.also.map((a) => `<li><b>${esc(s.name)}:</b> ${alsoItemHTML(a)}</li>`));
+  return rows.length ? `<div class="also-rail"><h6>In brief</h6><ul>${rows.join("")}</ul></div>` : "";
+}
+
+// v13: long-running stories whose step today did not earn a card, one line each.
+function stillRunningHTML(rows) {
+  if (!rows || !rows.length) return "";
+  return `<div class="alsotop running"><b>Still running</b><ul>${rows.map((r) =>
+    `<li>${r.story ? `<strong>${esc(r.story)}:</strong> ` : ""}${alsoItemHTML(r)}</li>`).join("")}</ul></div>`;
+}
+
 // ---------- main render ----------
 function renderEdition(ed) {
   const date = ed.date || "";
+  window.daily.cards = {};
   const seenImages = new Set();
   // Reorder sections to the fixed running order (nav + body both follow this,
   // since both iterate ed.sections). Stable for any unlisted/future slug.
@@ -939,6 +974,7 @@ function renderEdition(ed) {
   }
   html += moneyHTML(ed.money);
 
+  html += stillRunningHTML(ed.running);
   (ed.sections || []).forEach((sec, si) => {
     if (!sec.stories || !sec.stories.length) return;
     html += sectionHeadHTML(sec.name, sec.slug, si);
@@ -960,6 +996,7 @@ function renderEdition(ed) {
     }
     html += alsoRailHTML(sec.also);
   });
+  html += inBriefHTML(ed.sections);
 
   if (ed.opportunities && ed.opportunities.length) {
     html += sectionHeadHTML("Opportunities & Events", "opportunities", (ed.sections || []).length);
@@ -986,10 +1023,11 @@ function renderEdition(ed) {
     if (heads[secIdx]) heads[secIdx].id = "sec-opportunities";
   }
 
-  $("#colophon").innerHTML = `${esc(ed.colophon || "")} &middot; assembled by hand every morning
+  $("#colophon").innerHTML = `${[esc(colophonText(ed.colophon)), "picked and written by AI, checked by code"].filter(Boolean).join(" &middot; ")}
     <img class="colo-logo" src="assets/logo-cactus.png" alt="" aria-hidden="true">`;
 
   packAll();
+  document.dispatchEvent(new CustomEvent("dc:edition", { detail: ed }));
 }
 
 // ---------- fixed-column rows ----------
@@ -1114,6 +1152,7 @@ async function init() {
   const eds = (manifest.editions || []).slice().sort((a, b) =>
     a.date < b.date ? 1 : -1); // newest first
 
+  window.daily.editions = eds;
   if (eds.length) {
     const sel = $("#datepick");
     sel.innerHTML = eds.map((e) =>
