@@ -273,7 +273,7 @@ function askAIHTML(s) {
     ? `<a class="ib" href="https://chatgpt.com/?q=${q}&hints=search" target="_blank" rel="noopener" title="Ask ChatGPT about this story">${icon("gpt")}<span class="ib-lab">ChatGPT</span></a>` +
       `<a class="ib" href="${claudeHref}" target="_blank" rel="noopener" title="Ask Claude about this story">${icon("cld")}<span class="ib-lab">Claude</span></a>`
     : "";
-  const save = `<button type="button" class="ib ib-save" onclick="daily.save && daily.save(this)" title="Save this story to my notes">${icon("sav")}<span class="ib-lab">Save</span></button>`;
+  const save = `<button type="button" class="ib ib-save" onclick="daily.save && daily.save(this)" title="Save this story to my library (opens Obsidian)">${icon("sav")}<span class="ib-lab">Save</span></button>`;
   return links + save + `<button type="button" class="ib" onclick="daily.askCopy(this)" title="Copy this story's link and summary">${icon("cpy")}<span class="ib-lab">Copy</span></button>`;
 }
 function iconBarHTML(s, id, date) {

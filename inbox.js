@@ -1,4 +1,4 @@
-/* v13 private mailbox: saves, days read, votes and a reading log.
+/* Save button (straight to the reader's Obsidian) and the v13 private mailbox: days read, votes and a reading log.
    The page is a public static file with nowhere private to write, so a connected device
    writes small files into a PRIVATE GitHub repo with a token that reaches only that repo.
    Repo name and token live in this browser's storage only (never in code or the address).
@@ -6,7 +6,7 @@
 (() => {
   const params = new URLSearchParams(location.search);
   const OFF = params.get("trial") || params.get("fixture");
-  const K = { cfg: "cactus.inbox.cfg", q: "cactus.inbox.q", opens: "cactus.opens.v1", saved: "cactus.saved.v1",
+  const K = { cfg: "cactus.inbox.cfg", q: "cactus.inbox.q", opens: "cactus.opens.v1", sent: "cactus.sent.v1",
               dev: "cactus.device", hide: "cactus.catchup.hide", bad: "cactus.inbox.bad" };
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
@@ -50,7 +50,7 @@
   function enqueue(path, text, replaces) {      // `replaces`: unsent files this one makes pointless
     const q = get(K.q, []).filter((x) => x.path !== path && !(replaces && x.path.startsWith(replaces)));
     q.push({ path, text });
-    while (q.length > 400) {                     // full: reading logs go first, never saves or votes
+    while (q.length > 400) {                     // full: reading logs go first, never votes
       const i = q.findIndex((x) => x.path.startsWith("reading/"));
       q.splice(i < 0 ? 0 : i, 1);
     }
@@ -65,7 +65,7 @@
     d.id = "inbox-panel";
     d.innerHTML = `<form method="post" action="#">
       <h3>${c ? "Mailbox" : "Connect this device"}</h3>
-      <p>${esc(msg || "Saves, votes and the days you read go to your own private GitHub repository. Nothing is sent anywhere else.")}</p>
+      <p>${esc(msg || "Votes and the days you read go to your own private GitHub repository. Nothing is sent anywhere else.")}</p>
       <label>Private repository<input name="username" autocomplete="username" placeholder="owner/name" required value="${esc(c ? c.repo : "")}"></label>
       <label>Token<input name="password" type="password" autocomplete="current-password" required value="${esc(c ? c.token : "")}"></label>
       <p class="ib-msg" role="status"></p>
@@ -199,7 +199,7 @@
   window.daily.inboxOn = () => Boolean(cfg()) && !OFF;
 
   // ---------- save button ----------
-  const pending = {};
+  const saveKey = (c) => `${c.date}__${String(c.s.id || c.fb).replace(/[^\w-]+/g, "-")}`;
   function note(c) {
     const s = c.s, q = (v) => JSON.stringify(clean(v));
     const line = (k, v) => (v ? `${k}: ${q(v)}\n` : "");
@@ -210,20 +210,17 @@
       line("section", SECTION_NAMES[slugFromId(s) || c.slug] || c.slug) + line("where", s.where) +
       line("running_story", s.storyline && s.storyline.name) + line("running_story_id", s.storyline && s.storyline.id) + line("key_stat", s.key_stat) + `---\n${body}\n`;
   }
+  // Save goes straight into the reader's own notes: Obsidian's link makes one file in the Inbox of the
+  // "KMS Library" vault, which has the same name on the phone and on the Mac. No server, no token, no mailbox.
+  window.daily.openSave = (url) => { location.href = url; };
   window.daily.save = function (btn) {
     const card = window.daily.cards?.[btn.closest(".story")?.id], lab = btn.querySelector(".ib-lab");
     if (!card) return;
-    const key = `${card.date}__${String(card.s.id || card.fb).replace(/[^\w-]+/g, "-")}`, saved = get(K.saved, []);
-    if (pending[key]) { clearTimeout(pending[key]); delete pending[key]; lab.textContent = "Save"; btn.classList.remove("on"); return; }
-    if (saved.includes(key)) return;
-    lab.textContent = "Saved"; btn.classList.add("on");
-    const text = note(card);
-    pending[key] = setTimeout(() => {                                // 5 seconds to change your mind
-      delete pending[key];
-      set(K.saved, [...get(K.saved, []), key].slice(-1000));
-      enqueue(`saves/${card.date.slice(0, 7)}/${key}.md`, text);
-    }, 5000);
-    if (!cfg()) panel("Kept on this device. Connect your private mailbox once, and this and every later save goes to your notes.");
+    const key = saveKey(card), q = encodeURIComponent;
+    window.daily.openSave(`obsidian://new?vault=${q("KMS Library")}&file=${q("Inbox/news " + key)}&content=${q(note(card))}`);
+    lab.textContent = "Sent"; btn.classList.add("on");               // a second tap sends again; the library keeps one copy
+    const sent = get(K.sent, []);
+    if (!sent.includes(key)) set(K.sent, [...sent, key].slice(-1000));
   };
 
   // ---------- reading log (kept on the device until a mailbox is connected) ----------
@@ -270,10 +267,10 @@
   // ---------- start ----------
   function refresh() {
     renderVoteBar(); days(); pullOpens();
-    const saved = new Set(get(K.saved, []));
+    const sent = new Set(get(K.sent, []));
     for (const [id, c] of Object.entries(window.daily.cards || {})) {
       const b = document.getElementById(id)?.querySelector(".ib-save");
-      if (b && saved.has(`${c.date}__${String(c.s.id || c.fb).replace(/[^\w-]+/g, "-")}`)) { b.classList.add("on"); b.querySelector(".ib-lab").textContent = "Saved"; }
+      if (b && sent.has(saveKey(c))) { b.classList.add("on"); b.querySelector(".ib-lab").textContent = "Sent"; }
     }
   }
   document.addEventListener("dc:edition", (e) => {
@@ -284,7 +281,7 @@
     refresh();
   });
   if (!OFF) {
-    navigator.storage?.persist?.().catch(() => {});     // ask the browser not to clear votes and saves
+    navigator.storage?.persist?.().catch(() => {});     // ask the browser not to clear votes
     setInterval(tick, 1000);
     addEventListener("DOMContentLoaded", () => { sendVotes(); flush(); if (params.has("connect")) panel(); });
   }
