@@ -462,6 +462,7 @@ def test_a_section_split_in_two_is_printed_as_one(tmp_path, monkeypatch):
     monkeypatch.setattr(ae, "load_refs_for_date", lambda d: {i: {"url": f"https://e.com/{i}", "source": "S", "title": i} for i in ids})
     for k in ("OUT_DIR", "EXISTING_EDITIONS_DIR", "DRAFTS"):
         monkeypatch.setattr(ae, k, tmp_path / k)
+    monkeypatch.setenv("DC_QUALITY_DIR", str(tmp_path / "quality"))      # keep test output out of the repo
     card = lambda i, h: {"id": i, "headline": h, "hook": h + ".", "points": ["p"]}
     d = tmp_path / "2027-01-02.json"
     d.write_text(json.dumps({"date": "2027-01-02", "lead": card(ids[2], "Ministers meet in Geneva"), "sections": [
