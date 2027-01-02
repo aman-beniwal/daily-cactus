@@ -404,7 +404,9 @@ Plan and evidence: `docs/V13_PLAN.md`. Tests: `tests/test_v13.py`; page: `tests/
   looks for lasting routes (`feeds/source_overrides.json`). Test it: run "Fetch RSS Feeds" with `test_refusal`.
 - **Alarms.** Two issues that open, edit and close themselves: "Source health" and "Paper health"
   (`scripts/self_check.py`, numbers in `feeds/checks.jsonl`). One email per problem.
-- **Private mailbox** (`site/inbox.js`): Save button, days read and missed, votes, reading time. Connect a device at
+- **Save button** (`site/inbox.js`): opens Obsidian with the story as a new file in the Inbox of the `KMS Library` vault, on the
+  phone and on the Mac. No mailbox or token; the library sorts it into a topic the next day at 13:10.
+- **Private mailbox** (`site/inbox.js`, optional): days read and missed, votes, reading time. Connect a device at
   `?connect` with a private repo's name and a token that reaches only that repo. Without it everything, reading time included, waits on the device. Votes are never deleted from a device; "done" only hides them.
   For the pipeline: secrets `INBOX_TOKEN` and `INBOX_REPO`. **Never print, commit or name anything from it: this repo is public.**
 - **Learning.** `scripts/reader_signals.py` gives the editor a private tie-breaker hint after 14 opened papers

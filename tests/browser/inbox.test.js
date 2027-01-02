@@ -45,19 +45,15 @@ async function open(browser, port, opt = {}) {
 const click = (p, sel, n = 0) => p.evaluate(([s, i]) => document.querySelectorAll(s)[i].click(), [sel, n]);
 
 const tests = {
-  async "not connected: no requests, save is kept, days start counting"(b, port) {
+  async "not connected: no requests, days start counting, a later mailbox gets them"(b, port) {
     const p = await open(b, port);
     await p.go(); await p.clock.runFor(12000);
-    await click(p, ".ib-save"); await p.clock.runFor(6000);
-    assert(await p.isVisible("#inbox-panel"));
     assert.equal(p.calls.length, 0);
     const q = await p.evaluate(() => JSON.parse(localStorage.getItem("cactus.inbox.q")).map((x) => x.path));
-    assert(q.some((x) => x === `opens/${NEW.slice(0, 7)}/${NEW}__${NEW}.json`) && q.some((x) => x.startsWith("saves/")), q.join());
+    assert(q.some((x) => x === `opens/${NEW.slice(0, 7)}/${NEW}__${NEW}.json`), q.join());
     assert.equal(await p.locator("#inbox-line").count(), 0);
-    await p.api; p.api.status = 201;                     // connect now: everything waiting is sent
-    await p.fill("#inbox-panel input[name=username]", "o/box"); await p.fill("#inbox-panel input[name=password]", "tok");
-    await p.click("#inbox-panel button[type=submit]"); await p.waitForTimeout(300); await p.clock.runFor(3000);
-    assert(p.puts("saves").length === 1 && p.puts("opens").length === 1);
+    await p.connect(); await p.waitForTimeout(300); await p.clock.runFor(3000);
+    assert.equal(p.puts("opens").length, 1);
     return p;
   },
   async "connect: exact headers, private only, token never in the address"(b, port) {
@@ -71,16 +67,21 @@ const tests = {
     assert(!p.url().includes("tok") && !p.url().includes("connect"));
     return p;
   },
-  async "save file as printed, undo within 5 seconds, still Saved after reload"(b, port) {
-    const p = await open(b, port); await p.connect(); await p.clock.runFor(2000);
-    await click(p, ".ib-save", 1); await click(p, ".ib-save", 1); await p.clock.runFor(6000);
-    assert.equal(p.puts("saves").length, 0);
-    await click(p, ".ib-save", 0); await p.clock.runFor(6000); await p.waitForTimeout(100);
-    const [s] = p.puts("saves");
-    assert.match(s.url, new RegExp(`^saves/${NEW.slice(0, 7)}/${NEW}__[a-z-]+[0-9a-f]{10}\\.md$`));
-    assert.match(s.text, /^---\nkind: news\nfrom: daily-cactus\nid: "[a-z-]+[0-9a-f]{10}"\nedition: /);
-    assert(s.text.includes('\nheadline: "') && s.text.includes("\n- ") && !/==|__/.test(s.text.split("---\n").pop()));
-    await p.go(); assert.equal(await p.evaluate(() => document.querySelector(".ib-save .ib-lab").textContent), "Saved");
+  async "save opens Obsidian with the card as printed, needs no mailbox, still Sent after reload"(b, port) {
+    const p = await open(b, port); await p.go();
+    await p.evaluate(() => { window.sent = []; daily.openSave = (u) => window.sent.push(u); });
+    await click(p, ".ib-save", 0); await click(p, ".ib-save", 0);
+    const sent = await p.evaluate(() => window.sent);
+    assert.equal(sent.length, 2); assert.equal(p.calls.length, 0);
+    assert.equal(await p.locator("#inbox-panel").count(), 0);
+    const u = new URL(sent[0]), v = (k) => u.searchParams.get(k);
+    assert.equal(u.protocol + "//" + u.host, "obsidian://new"); assert.equal(v("vault"), "KMS Library");
+    assert.match(v("file"), new RegExp(`^Inbox/news ${NEW}__[a-z-]+[0-9a-f]{10}$`));
+    assert(!sent[0].includes("+"), "spaces must be %20 for Obsidian");
+    assert.match(v("content"), /^---\nkind: news\nfrom: daily-cactus\nid: "[a-z-]+[0-9a-f]{10}"\nedition: /);
+    assert(v("content").includes('\nheadline: "') && v("content").includes("\n- ") && !/==|__/.test(v("content").split("---\n").pop()));
+    if (process.env.SAVED) fs.writeFileSync(process.env.SAVED, v("content"));
+    await p.go(); assert.equal(await p.evaluate(() => document.querySelector(".ib-save .ib-lab").textContent), "Sent");
     return p;
   },
   async "votes: sent by themselves, with the reason; the send bar is gone"(b, port) {
@@ -112,7 +113,7 @@ const tests = {
   async "token refused: reconnect notice, nothing lost, survives reload"(b, port) {
     const p = await open(b, port); await p.connect(); await p.clock.runFor(2000);
     p.api.status = 401; await p.clock.runFor(10000); await p.waitForTimeout(200);
-    await click(p, ".ib-save"); await p.clock.runFor(6000);
+    await click(p, '.thumbs button[data-vote="up"]'); await p.clock.runFor(9000);
     assert.match(await p.textContent("#inbox-line"), /reconnecting/);
     await p.go();
     const q = await p.evaluate(() => JSON.parse(localStorage.getItem("cactus.inbox.q")).length);
