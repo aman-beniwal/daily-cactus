@@ -453,3 +453,19 @@ def test_listen_pages_plain_text_every_format_and_never_fatal(tmp_path):
     (tmp_path / "2027-01-02.json").write_text(json.dumps(ed)); (tmp_path / "2027-01-03.json").write_text("{bad")
     (tmp_path / "index.json").write_text("{}")
     assert lp.build([None, tmp_path], tmp_path / "listen") == 1
+
+
+def test_a_section_split_in_two_is_printed_as_one(tmp_path, monkeypatch):
+    import json
+    import assemble_edition as ae
+    ids = ["longform-0000000001", "longform-0000000002", "world-0000000003"]
+    monkeypatch.setattr(ae, "load_refs_for_date", lambda d: {i: {"url": f"https://e.com/{i}", "source": "S", "title": i} for i in ids})
+    for k in ("OUT_DIR", "EXISTING_EDITIONS_DIR", "DRAFTS"):
+        monkeypatch.setattr(ae, k, tmp_path / k)
+    card = lambda i, h: {"id": i, "headline": h, "hook": h + ".", "points": ["p"]}
+    d = tmp_path / "2027-01-02.json"
+    d.write_text(json.dumps({"date": "2027-01-02", "lead": card(ids[2], "Ministers meet in Geneva"), "sections": [
+        {"slug": "longform", "stories": [card(ids[0], "Babies and awareness")]},
+        {"slug": "longform-2", "stories": [card(ids[1], "Brazil turns critic")]}]}))
+    out = json.loads(ae.assemble_one(d, {"longform": "Weekend Longform"}, "", None).read_text())
+    assert [(x["name"], len(x["stories"])) for x in out["sections"]] == [("Weekend Longform", 2)]

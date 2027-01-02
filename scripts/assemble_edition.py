@@ -696,12 +696,21 @@ def assemble_one(draft_path, names, colophon, markets, warnings_out=None):
     sections = []
     for sec in draft.get("sections", []) or []:
         slug = sec.get("slug", "")
+        # 2 Jan 2027: the writer split one section into "longform" and "longform-2"; they are one.
+        base = re.sub(r"-\d+$", "", slug)
+        slug = base if slug not in names and (base in names or any(x["slug"] == base for x in sections)) else slug
         stories = [s for s in (
             build_story(x, refs, warnings, False, ts) for x in sec.get("stories", []) or []
         ) if s]
         # v13: a section with only one-liners is kept (59 of 262 were lost in Dec 2026)
         rail = build_also_rail(sec.get("also"), refs, warnings)
         if not stories and not rail:
+            continue
+        same = next((x for x in sections if x["slug"] == slug), None)
+        if same:
+            same["stories"] += stories
+            if rail:
+                same["also"] = (same.get("also") or []) + rail
             continue
         out_sec = {
             "name": names.get(slug, slug.replace("-", " ").title()),
